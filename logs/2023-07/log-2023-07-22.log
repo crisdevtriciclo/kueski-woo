@@ -1,0 +1,759 @@
+
+----- 2023-07-22 01:38:21 -----
+set_metadata [order:0]: [mp_me_3e99d7c875c5e32b2086807fef88e6fe]=>Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1689989901
+)
+ Result: 1
+----- 2023-07-22 01:38:21 -----
+Result get_kueski_data: Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1689989901
+)
+
+----- 2023-07-22 01:38:21 -----
+get_kueski_data: new cache mp_me_3e99d7c875c5e32b2086807fef88e6fe -> Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1689989901
+)
+
+----- 2023-07-22 09:36:18 -----
+set_metadata [order:0]: [mp_me_3e99d7c875c5e32b2086807fef88e6fe]=>Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690018578
+)
+ Result: 1
+----- 2023-07-22 09:36:18 -----
+Result get_kueski_data: Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690018578
+)
+
+----- 2023-07-22 09:36:18 -----
+get_kueski_data: new cache mp_me_3e99d7c875c5e32b2086807fef88e6fe -> Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690018578
+)
+
+----- 2023-07-22 10:10:59 -----
+set_metadata [order:0]: [mp_me_3e99d7c875c5e32b2086807fef88e6fe]=>Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020659
+)
+ Result: 1
+----- 2023-07-22 10:10:59 -----
+Result get_kueski_data: Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020659
+)
+
+----- 2023-07-22 10:10:59 -----
+get_kueski_data: new cache mp_me_3e99d7c875c5e32b2086807fef88e6fe -> Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020659
+)
+
+----- 2023-07-22 10:11:01 -----
+set_metadata [order:0]: [mp_me_3e99d7c875c5e32b2086807fef88e6fe]=>Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020661
+)
+ Result: 1
+----- 2023-07-22 10:11:01 -----
+Result get_kueski_data: Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020661
+)
+
+----- 2023-07-22 10:11:01 -----
+get_kueski_data: new cache mp_me_3e99d7c875c5e32b2086807fef88e6fe -> Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020661
+)
+
+----- 2023-07-22 10:11:04 -----
+set_metadata [order:0]: [mp_me_3e99d7c875c5e32b2086807fef88e6fe]=>Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020664
+)
+ Result: 1
+----- 2023-07-22 10:11:04 -----
+Result get_kueski_data: Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020664
+)
+
+----- 2023-07-22 10:11:04 -----
+get_kueski_data: new cache mp_me_3e99d7c875c5e32b2086807fef88e6fe -> Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020664
+)
+
+----- 2023-07-22 10:11:06 -----
+set_metadata [order:0]: [mp_me_3e99d7c875c5e32b2086807fef88e6fe]=>Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020666
+)
+ Result: 1
+----- 2023-07-22 10:11:06 -----
+Result get_kueski_data: Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020666
+)
+
+----- 2023-07-22 10:11:06 -----
+get_kueski_data: new cache mp_me_3e99d7c875c5e32b2086807fef88e6fe -> Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690020666
+)
+
+----- 2023-07-22 13:47:32 -----
+set_metadata [order:0]: [mp_me_3e99d7c875c5e32b2086807fef88e6fe]=>Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690033652
+)
+ Result: 1
+----- 2023-07-22 13:47:32 -----
+Result get_kueski_data: Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690033652
+)
+
+----- 2023-07-22 13:47:32 -----
+get_kueski_data: new cache mp_me_3e99d7c875c5e32b2086807fef88e6fe -> Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690033652
+)
+
+----- 2023-07-22 13:47:33 -----
+set_metadata [order:0]: [mp_me_3e99d7c875c5e32b2086807fef88e6fe]=>Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690033653
+)
+ Result: 1
+----- 2023-07-22 13:47:33 -----
+Result get_kueski_data: Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690033653
+)
+
+----- 2023-07-22 13:47:33 -----
+get_kueski_data: new cache mp_me_3e99d7c875c5e32b2086807fef88e6fe -> Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690033653
+)
+
+----- 2023-07-22 13:47:34 -----
+set_metadata [order:0]: [mp_me_3e99d7c875c5e32b2086807fef88e6fe]=>Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690033654
+)
+ Result: 1
+----- 2023-07-22 13:47:34 -----
+Result get_kueski_data: Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690033654
+)
+
+----- 2023-07-22 13:47:34 -----
+get_kueski_data: new cache mp_me_3e99d7c875c5e32b2086807fef88e6fe -> Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690033654
+)
+
+----- 2023-07-22 20:52:09 -----
+set_metadata [order:0]: [mp_me_3e99d7c875c5e32b2086807fef88e6fe]=>Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690059129
+)
+ Result: 1
+----- 2023-07-22 20:52:09 -----
+Result get_kueski_data: Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690059129
+)
+
+----- 2023-07-22 20:52:09 -----
+get_kueski_data: new cache mp_me_3e99d7c875c5e32b2086807fef88e6fe -> Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690059129
+)
+
+----- 2023-07-22 21:44:59 -----
+set_metadata [order:0]: [mp_me_3e99d7c875c5e32b2086807fef88e6fe]=>Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690062299
+)
+ Result: 1
+----- 2023-07-22 21:44:59 -----
+Result get_kueski_data: Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690062299
+)
+
+----- 2023-07-22 21:44:59 -----
+get_kueski_data: new cache mp_me_3e99d7c875c5e32b2086807fef88e6fe -> Array
+(
+    [status] => success
+    [data] => Array
+        (
+            [app_id] => be438c3d-0f15-4280-8e26-d3d2c82c2434
+            [industry] => Events
+            [name] => LIEVANT MIDDLEWARE
+            [merchant_id] => 604093975449633
+            [merchant_limits] => Array
+                (
+                    [min_amount] => 60
+                    [max_amount] => 5000
+                )
+
+            [zero_interest] => 
+            [callback_url] => https://testing.kueskipay.com
+        )
+
+    [time] => 1690062299
+)
