@@ -107,6 +107,8 @@ if ( ! class_exists( 'WC_Kueski_Gateway' ) ) :
 				if ( ! $this->using_supported_currency() ) {
 					add_action( 'admin_notices', array( $this, 'currency_not_supported_message' ) );
 				}
+                
+                add_action( 'init', array( $this, 'sync_orders' ) );
 
 				// Load the form fields.
 				$this->init_form_fields();
@@ -1043,5 +1045,93 @@ if ( ! class_exists( 'WC_Kueski_Gateway' ) ) :
 				
 			}
 		}
+
+        static public function sync_orders()
+        {
+            $args = array(
+                'payment_method' => 'kueski-gateway',
+                'status' => 'wait-kueski-payment',
+                'limit' => 3,
+            );
+            $orders = wc_get_orders( $args );
+            if( count( $orders ) == 0){
+                return;
+            }
+
+            $payment_ids = array();
+            $order_collection = array();
+
+            foreach ($orders as $order) {
+                $order_id  = $order->get_id();
+                $order_payment = $order->get_payment_method();
+                $order_status  = $order->get_status();
+                $payment_id = self::get_metadata( $order_id, 'payment_id' );
+                array_push($payment_ids, $payment_id);
+                $order_collection[$order_id] = $payment_id;
+            }
+            
+            $ids = implode(',', $payment_ids);
+            
+            $url = 'https://dic28kp.free.beeceptor.com/payments';
+            $api_key = self::get_client_id();
+
+            $fields = array('payment_ids' => $ids, 'key' => $api_key);
+            $post = json_encode($fields);
+
+            $header = array(
+                "Authorization: Bearer {$api_key}",
+                'Content-Type: application/json',
+            );
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, $url);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
+            curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
+            //curl_setopt($ch, CURLOPT_PORT, 8080);
+            //curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 0); 
+            curl_setopt($ch, CURLOPT_TIMEOUT, 20);
+            //curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+            $result = curl_exec($ch);
+
+            if (curl_errno($ch)) {
+                self::debug("Error Sync Orders " . curl_error($ch));
+                return;
+            }
+
+		    curl_close($ch);
+
+            $result = json_decode($result, true);
+
+            if( $result['code'] == 200 ){
+                $payment_status = $result['data'];
+                foreach ($orders as $order) {
+                    $order_id  = $order->get_id();
+                    $payment_id = $order_collection[$order_id];
+                    $status = $payment_status[$payment_id];
+                    $new_status = '';
+                    
+                    switch ( $status ) {
+                        case 'canceled':
+                        case 'reject':
+                        case 'denied':
+                            $new_status = 'cancelled';
+                            break;
+                        case 'failed':
+                            $new_status = 'failed';
+                            break;
+                    }
+
+                    if( $status == 'approved'){
+                        $order->add_order_note( __( 'Kueski: Payment approved.', 'woocommerce-kueski' ) );
+					    $order->payment_complete();
+                    }else{
+                        if( $new_status != '' ){
+                            $order->update_status( $new_status, __( 'Kueski: Transaction was declined.', 'woocommerce-kueski' ) );
+                        }
+                    }
+                }
+            }
+        }
 	}
 endif;

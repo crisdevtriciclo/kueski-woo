@@ -239,9 +239,25 @@ if ( ! class_exists( 'WC_Kueski' ) ) :
 				'interval' => 129600,
 				'display'  => __( 'Every 36h' ),
 			);
+            $schedules['every_kueski_sync'] = array(
+				'interval' => 7200,
+				'display'  => __( 'Once Every 3min' ),
+			);
 			return $schedules;
 		}
 	);
+
+    if ( ! wp_next_scheduled( 'isa_add_every_kueski_sync' ) ) {
+        wp_schedule_event( time(), 'every_kueski_sync', 'isa_add_every_kueski_sync' );
+    }
+    
+    // Hook into that action that'll fire every three minutes
+    add_action( 'isa_add_every_kueski_sync', 'every_kueski_sync_event_func' );
+    function every_kueski_sync_event_func() {
+        WC_Kueski_Gateway::debug("Sync orders another file 6...");
+        WC_Kueski_Gateway::sync_orders();
+        wp_clear_scheduled_hook('isa_add_every_kueski_sync');
+    }
 
 	add_action(
 		'do_kueski_check_payment',
