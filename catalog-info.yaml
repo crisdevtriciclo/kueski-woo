@@ -18,6 +18,7 @@ metadata:
   # Description. A human readable description of the service,
   # to be shown in Backstage
   description: A PHP Plugin to integarte Kueski Pay on WooCommerce Merchants
+  root: KueskiPay Integrations
   supportlvl: standard #[deprecated, legacy, standard]
   maintainer: oscar.barbabosa@kueski.com
   visibility: private #[public,protected,private]
@@ -36,11 +37,12 @@ spec:
   # -> owner: platform (Requires to be a registered backstage team)
   # To know how to add a new team to backstage, check the FAQs section.
   # https://kueski.atlassian.net/wiki/spaces/TSDK/pages/2632941631/Backstage+User+Doc#Frequently-Asked-Questions-(FAQs)
-  owner: integrations
+  owner: group:default/partners-integrations
   lifecycle: development
   # The domain is the business domain that the repository is a part of.
   # Check the domain list https://kueski.atlassian.net/wiki/spaces/TSDK/pages/2549186971/Backstage+service+information
-  domain: kueskipay
+  domain: integrations
+  system: payment_channels
   dependsOn: []
   providesApis: []
   consumesApis: []
