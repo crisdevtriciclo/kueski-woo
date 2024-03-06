@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: KueskiPay Gateway\n"
+"Project-Id-Version: KueskiPay Gateway\n" 
 "POT-Creation-Date: 2021-07-06 01:16-0400\n"
 "PO-Revision-Date: 2021-07-06 01:19-0400\n"
 "Last-Translator: \n"

@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: KueskiPay Gateway
+ * Plugin Name: KueskiPay Gateway 
  * Plugin URI: http://lievant.com/
  * Description: Kueski plugin for WooCommerce
  * Author: Lievant
