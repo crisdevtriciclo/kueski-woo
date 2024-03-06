@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin Name: KueskiPay Gateway 
- * Plugin URI: http://lievant.com/
+ * Plugin URI: https://www.kueskipay.com/
  * Description: Kueski plugin for WooCommerce
  * Author: Lievant
  * Author URI: http://lievant.com/
- * Version: 1.2.7
+ * Version: 1.3.0
  * License: Commercial use allowed (Non-assignable & non-transferable), can modify source-code but cannot distribute modifications (derivative works).
  * Text Domain: woocommerce-kueski
  * Domain Path: /languages/
@@ -28,7 +28,7 @@ if ( ! class_exists( 'WC_Kueski' ) ) :
 		 *
 		 * @var string
 		 */
-		const VERSION = '1.2.7';
+		const VERSION = '1.3.0';
 		/**
 		 * Instance of this class.
 		 *
