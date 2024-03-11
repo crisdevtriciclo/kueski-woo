@@ -152,15 +152,7 @@ if ( ! class_exists( 'WC_Kueski_Gateway' ) ) :
 			if (!$force_reload && !is_null($this->api_me)) {
 				return $this->api_me;
 			}
-			$api = new KueskiLib(
-				self::get_client_id(),
-				self::get_client_secret(),
-				'kueski_woocommerce',
-				'v'.WC_Kueski::VERSION,
-				'checkout_button',
-				self::wp_is_mobile() ? "mobile" : "web",
-				(bool)self::$sandbox
-			);
+			$api = self::get_api_instance();
 			$cache_id = 'mp_me_'.md5(self::get_client_id().'-'.self::get_client_secret());
 			$me = false;
 			if (!$force_reload && $me = self::get_metadata(0, $cache_id)) {
@@ -706,15 +698,7 @@ if ( ! class_exists( 'WC_Kueski_Gateway' ) ) :
                     }
 
 					self::debug("createOrder: ".json_encode($data));
-					$api = new KueskiLib(
-						self::get_client_id(),
-						self::get_client_secret(),
-						'kueski_woocommerce',
-						'v'.WC_Kueski::VERSION,
-						'checkout_button',
-						self::wp_is_mobile() ? "mobile" : "web",
-						(bool)self::$sandbox
-					);
+					$api = self::get_api_instance();
 					try {
 						$payment = $api->createOrder($data);
 						$this->check_htaccess();
@@ -757,15 +741,7 @@ if ( ! class_exists( 'WC_Kueski_Gateway' ) ) :
 			if (isset($input['order_id'])) {
 				$headers = kueskiGetAllHeaders();
 				WC_Kueski_Gateway::debug("checkIpn: POST: ".var_export($input, true).' - Header:'.var_export($headers, true));
-				$api = new KueskiLib(
-					self::get_client_id(),
-					self::get_client_secret(),
-					'kueski_woocommerce',
-					'v'.WC_Kueski::VERSION,
-					'checkout_button',
-					self::wp_is_mobile() ? "mobile" : "web",
-					(bool)self::$sandbox
-				);
+				$api = self::get_api_instance();
 				if (!isset($headers['Authorization']) || empty($headers['Authorization'])) {
 					if (!isset($headers['Kueski-Authorization']) || empty($headers['Kueski-Authorization'])) {
 						WC_Kueski_Gateway::debug("Result: 'reject' Authorization is empty");
@@ -1128,5 +1104,19 @@ if ( ! class_exists( 'WC_Kueski_Gateway' ) ) :
 		public function currency_not_supported_message() {
 			echo '<div class="error"><p><strong>' . __( 'Kueski', 'woocommerce-kueski' ) . '</strong>: ' . sprintf( __( 'Unsupported currency <code>%s</code>. Please activate a conversion rate in the module configuration or use one of the following currencies: USD, EUR.', 'woocommerce-kueski' ), get_woocommerce_currency() ) . '</p></div>';
 		}
+
+        public function get_api_instance(){
+
+            return new KueskiLib(
+                self::get_client_id(),
+                self::get_client_secret(),
+                'kueski_woocommerce',
+                'v'.WC_Kueski::VERSION,
+                'checkout_button',
+                self::wp_is_mobile() ? "mobile" : "web",
+                (bool)self::$sandbox
+            );
+            
+        }
 	}
 endif;

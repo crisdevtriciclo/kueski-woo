@@ -42,6 +42,8 @@ if ( ! class_exists( 'WC_Kueski' ) ) :
 		private function __construct() {
 			// Load plugin text domain
 			add_action( 'init', array( $this, 'load_plugin_textdomain' ) );
+            add_action( 'init', array( $this, 'load_monitoring_endpoint' ) );
+            
 
 			// Checks with WooCommerce is installed.
 			if ( class_exists( 'WC_Payment_Gateway' ) ) {
@@ -127,6 +129,15 @@ if ( ! class_exists( 'WC_Kueski' ) ) :
 				return $woocommerce;
 			}
 		}
+
+        /**
+		 * Load monitoring endpoint logic.
+		 *
+		 * @return void
+		 */
+        public function load_monitoring_endpoint(){
+            require_once plugin_dir_path( __FILE__ ) . 'includes/monitoring-endpoint.php';
+        }
 	}
 	
 	function kueskiGetAllHeaders()
@@ -223,5 +234,5 @@ if ( ! class_exists( 'WC_Kueski' ) ) :
 			return $schedules;
 		}
 	);
-	
+
 endif;
