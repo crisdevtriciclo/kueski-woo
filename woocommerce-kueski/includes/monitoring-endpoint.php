@@ -1,6 +1,4 @@
 <?php
-// include_once( dirname( __FILE__ ) . '/kueskilib.php' );
-// include_once( dirname( __FILE__ ) . '/class-wc-kueski-gateway.php' );
 
 function kueski_register_endpoint(){
     register_rest_route('kueski/v1', '/monitoring', array(
