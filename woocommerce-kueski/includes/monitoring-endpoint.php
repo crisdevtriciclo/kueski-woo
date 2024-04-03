@@ -14,11 +14,6 @@ function kueski_monitoring_handler( $data ){
     $instance = WC_Kueski_Gateway::get_instance();
     $api = $instance->get_api_instance();
 
-    $headers = kueskiGetAllHeaders();
-    if (!isset($headers['Kueski-Authorization']) || empty($headers['Kueski-Authorization'])) {
-        return kueski_monitoring_response(403);
-    }
-
     try {
         $me = $api->isApiKeyValid();
         WC_Kueski_Gateway::debug('Result verifyKueski: '.WC_Kueski_Gateway::pL($me, true));
@@ -46,10 +41,6 @@ function kueski_monitoring_response( $code ){
         case 401:
             $status = 'error';
             $message = 'Invalid Api Credentials';
-            break;
-        case 403:
-            $status = 'error';
-            $message = 'Unauthorized';
             break;
         case 503:
         default:
