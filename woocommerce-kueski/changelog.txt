@@ -1,7 +1,10 @@
 *** Changelog ***
+= 1.3.2 - 2024-04-03 =
+* Update - Remove Kueski-Authorization header in monitoring endpoint
+
 = 1.3.1 - 2024-03-06 =
 * Update - Create monitoring endpoint to check integration status
-*** Changelog ***
+
 = 1.3.0 - 2024-03-06 =
 * Update - Change Plugin name and Plugin URI
 = 1.2.7 - 2024-02-29 =
