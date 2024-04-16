@@ -5,7 +5,7 @@ use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodTyp
 final class WC_Kueski_Gateway_Blocks extends AbstractPaymentMethodType {
 
     private $gateway;
-    protected $name = 'kueski-gateway';// your payment gateway name
+    protected $name = 'kueski-gateway';
 
     public function initialize() {
         $this->settings = get_option( 'woocommerce_kueski-gateway_settings', [] );

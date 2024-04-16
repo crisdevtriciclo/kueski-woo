@@ -1,9 +1,9 @@
 === KueskiPay Gateway ===
-Contributors: Lievant 
+Contributors: Kueski 
 Tags: woocommerce, kueski, payment, shipping
 Requires at least: 3.9
-Tested up to: 4.4
-Stable tag: 1.3.2
+Tested up to: 6.4.3
+Stable tag: 2.0.0
 License: Commercial
 
 Adds Kueski gateway to the WooCommerce plugin
@@ -13,18 +13,6 @@ Adds Kueski gateway to the WooCommerce plugin
 ### Add Kueski gateway to WooCommerce ###
 
 This plugin adds Kueski gateway to WooCommerce.
-
-= Contribute =
-
-You can contribute to the source code in our [Personal](http://lievant.com/) page.
-
-### Descripción en Español: ###
-
-Este plugins agrega la plataforma de Kueski y Kueski a su tienda WooCommerce.
-
-= Contribute =
-
-Tu puedes contribuir en el codigo en nuestra pagina [Personal](http://lievant.com/).
 
 == License ==
 
