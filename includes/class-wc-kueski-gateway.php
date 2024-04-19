@@ -58,24 +58,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
     public function init_form_fields()
     {
         $this->form_fields = include plugin_dir_path(dirname(__FILE__)) . 'admin/data-settings-kueski.php';
-        
-        // $this->form_fields = apply_filters('wc_offline_form_fields', array(
-        //     'img' => array(
-        //         'title' => __('', 'woocommerce-kueski'),
-        //         'type' => 'html',
-        //         'description' => '
-        //             <a href="https://www.kueskipay.com/para-comercios/como-funciona?utm_source%3Dwocmce%26utm_medium%3Do_web%26utm_campaign%3Dpro_bis_prt__20_2_2023%26utm_term%3Dcnn%26utm_content%3Dnh%23form-registro-merchant&hl=es&sa=D&source=meet" target="_blank">
-        //                 <img style="max-width:100%;" src="/wp-content/plugins/woocommerce-kueski/images/KP_Prestashop_banner.jpg" >
-        //             </a>',
-        //     ),
-
-        //     'enabled' => array(
-        //         'title' => __('Activate', 'woocommerce-kueski'),
-        //         'type' => 'checkbox',
-        //         'label' => __('Activate Kueski', 'woocommerce-kueski'),
-        //         'default' => 'yes',
-        //     ),
-        // ));
     }
 
 
