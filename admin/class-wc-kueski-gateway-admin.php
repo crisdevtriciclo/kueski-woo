@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The admin functionality of the plugin.
  *
@@ -32,18 +33,46 @@ class WC_Kueski_Gateway_Admin
     }
 
     /**
-	 * Add the Kueski Gateway to WC Available Gateways
-	 */
+     * Add the Kueski Gateway to WC Available Gateways
+     */
     function wc_kueski_add_gateways($gateways)
     {
         $gateways[] = 'WC_Kueski_Gateway';
         return $gateways;
     }
     /**
-	 * Require Kueski Gateway Class
-	 */
+     * Require Kueski Gateway Class
+     */
     function wc_kueski_gateway_init()
     {
         require_once KUESKI_PATH_ORDER . 'includes/class-wc-kueski-gateway.php';
+    }
+
+    public function kueski_links_below_title_begin($links)
+    {
+        $link_list = array(
+            'settings' => array(
+                "name" => __('Setting', 'woocommerce-kueski'),
+                "classList" => "",
+                "link" => admin_url('admin.php?page=wc-settings&tab=checkout&section=kueski-gateway')
+            )
+        );
+        return $this->kueski_merge_links($links, $link_list, "start");
+    }
+
+    public function kueski_merge_links($old_list, $new_list, $position = "end")
+    {
+        $settings = array();
+        foreach ($new_list as $name => $item) {
+            $target = (array_key_exists("target", $item)) ? $item['target'] : '';
+            $classList = (array_key_exists("classList", $item)) ? $item['classList'] : '';
+            $settings[$name] = sprintf('<a href="%s" target="' . $target . '" class="' . $classList . '">%s</a>', esc_url($item['link'], $this->plugin_name), esc_html__($item['name'], $this->plugin_name));
+        }
+        if ($position !== "start") {
+            // push into $links array at the end
+            return array_merge($old_list, $settings);
+        } else {
+            return array_merge($settings, $old_list);
+        }
     }
 }

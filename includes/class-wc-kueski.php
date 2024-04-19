@@ -72,6 +72,8 @@ class WC_Kueski
         $plugin_admin = new WC_Kueski_Gateway_Admin($this->get_plugin_name(), $this->get_version());
         $this->loader->add_filter('woocommerce_payment_gateways', $plugin_admin, 'wc_kueski_add_gateways');
         $this->loader->add_action('plugins_loaded', $plugin_admin, 'wc_kueski_gateway_init', 11);
+
+        $this->loader->add_filter('plugin_action_links_' . KUESKI_BASE_ORDER, $plugin_admin, 'kueski_links_below_title_begin');
     }
 
     public function run()
