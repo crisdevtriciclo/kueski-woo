@@ -18,6 +18,13 @@ class WC_Kueski
      * @var      WC_Kueski_Gateway_Loader $loader
      */
     protected $loader;
+    /** 
+     * Class options which contains all the plugin settings
+     * 
+     * @access   protected
+     * @var      WC_Kueski_Gateway_Options $loader
+     */
+    protected $options;
     /**
      * The plugin ID.
      *
@@ -48,15 +55,19 @@ class WC_Kueski
         $this->load_dependencies();
         $this->set_locale();
         $this->define_admin_hooks();
+        $this->define_public_hooks();
     }
 
     private function load_dependencies()
     {
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-loader.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-i18n.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-options.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-wc-kueski-gateway-admin.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'public/class-wc-kueski-gateway-public.php';
 
         $this->loader = new WC_Kueski_Gateway_Loader();
+        $this->options = new WC_Kueski_Gateway_Options();
     }
 
     private function set_locale()
@@ -74,6 +85,14 @@ class WC_Kueski
         $this->loader->add_action('plugins_loaded', $plugin_admin, 'wc_kueski_gateway_init', 11);
 
         $this->loader->add_filter('plugin_action_links_' . KUESKI_BASE_ORDER, $plugin_admin, 'kueski_links_below_title_begin');
+    }
+
+    private function define_public_hooks(){
+        $plugin_public = new WC_Kueski_Gateway_Public($this->get_plugin_name(), $this->get_version(), $this->get_options());
+
+        $this->loader->add_action('woocommerce_before_add_to_cart_form', $plugin_public, 'show_widget_product', 11);
+        $this->loader->add_action('wp_footer', $plugin_public, 'add_widget_init', 11);
+        // add_action( 'wp_footer', array($this, 'add_product_widget_init') );
     }
 
     public function run()
@@ -94,5 +113,9 @@ class WC_Kueski
     public function get_loader()
     {
         return $this->loader;
+    }
+
+    public function get_options(){
+        return $this->options->get_settings();
     }
 }
