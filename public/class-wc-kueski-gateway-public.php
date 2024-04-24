@@ -43,8 +43,8 @@ class WC_Kueski_Gateway_Public
 
     public function show_widget_product()
     {
-
-        echo 'widget product <br />';
+        
+        // echo 'widget product <br />';
         $this->show_widget('200', 'product', 'nombre');
     }
 
@@ -71,10 +71,9 @@ class WC_Kueski_Gateway_Public
             $color_schema = $this->options['color_scheme_checkout'];
         }
         $font_size = $this->options['font_size'];
-        $text_aling = $this->options['text_align'];;
-
-        ob_start();
-?>
+        $text_aling = $this->options['text_align'];
+?>  
+        <span>widget</span>
         <div class="row">
             <div class="col-md-12" class="woo-kueskipay-widget">
                 <kueskipay-widget 
@@ -89,13 +88,12 @@ class WC_Kueski_Gateway_Public
                 }
                 ?>
                 ></kueskipay-widget>
-                
+                <script id="kpay-advertising-script"
+						src="https://<?php echo $cdn; ?>cdn.kueskipay.com/widgets.js?authorization=<?php echo $client_id.$sandbox; ?>&integration=woocommerce&version=v<?php echo $this->version; ?>">
+						</script>
             </div>
         </div>
     <?php
-        $out = ob_get_contents();
-        ob_end_clean();
-        return $out;
     }
 
     public function add_widget_init()
@@ -103,12 +101,11 @@ class WC_Kueski_Gateway_Public
     ?>
         <script type="">
             addEventListener("DOMContentLoaded", function(){
-
-                // setTimeout(function() {
-                //     if (typeof KueskipayAdvertising === 'function') {
-                //         new KueskipayAdvertising().init();
-                //     }
-                // }, 1000)
+                setTimeout(function() {
+                    if (typeof KueskipayAdvertising === 'function') {
+                        new KueskipayAdvertising().init();
+                    }
+                }, 1000)
             });
         </script>
 <?php

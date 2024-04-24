@@ -36,6 +36,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
     public function __construct()
     {
         $this->id                       = 'kueski-gateway';
+        $this->icon                     = apply_filters( 'woocommerce_kueski_icon', plugins_url( 'images/kueski.png', plugin_dir_path( __FILE__ ) ) );
         $this->method_title             = __('Kueski', 'woocommerce-kueski');
         $this->method_description       = __('Kueski Gateway Description', 'woocommerce-kueski');
 
