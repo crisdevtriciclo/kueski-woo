@@ -7,7 +7,7 @@
  * @license   Commercial use allowed (Non-assignable & non-transferable), can modify source-code but cannot distribute modifications (derivative works).
  */
 
-include_once( dirname( __FILE__ ) . '/class-wc-override-payment-gateway.php' );
+// include_once( dirname( __FILE__ ) . '/class-wc-override-payment-gateway.php' );
 include_once( dirname( __FILE__ ) . '/kueskilib.php' );
 /**
  * WC Kueski Gateway Class.
@@ -15,7 +15,7 @@ include_once( dirname( __FILE__ ) . '/kueskilib.php' );
  * Built the Kueski method.
  */
 if ( ! class_exists( 'WC_Kueski_Gateway' ) ) :
-	class WC_Kueski_Gateway extends WC_Payment_Gateway_Kueski {
+	class WC_Kueski_Gateway extends WC_Payment_Gateway {
 
 		static private $client_id       		 = null;
 		static private $client_secret   		 = null;
@@ -1132,5 +1132,30 @@ if ( ! class_exists( 'WC_Kueski_Gateway' ) ) :
             );
             
         }
+
+        public function generate_html_html( $key, $data ) {
+			$field_key = $this->get_field_key( $key );
+			$defaults  = array(
+			'title'             => '',
+			'type'              => 'html',
+			'description'       => '',
+			);
+
+			$data = wp_parse_args( $data, $defaults );
+
+			ob_start();
+			?>
+			<tr valign="top">
+			<th scope="row" class="titledesc">
+				<label for="<?php echo esc_attr( $field_key ); ?>"><?php echo wp_kses_post( $data['title'] ); ?></label>
+			</th>
+			<td class="forminp">
+				<?php echo $data['description']; ?>
+			</td>
+		</tr>
+		<?php
+
+		return ob_get_clean();
+		}
 	}
 endif;
