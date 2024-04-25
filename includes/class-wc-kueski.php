@@ -65,6 +65,9 @@ class WC_Kueski
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-options.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-wc-kueski-gateway-admin.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'public/class-wc-kueski-gateway-public.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-helper.php';
+
+
 
         $this->loader = new WC_Kueski_Gateway_Loader();
         $this->options = new WC_Kueski_Gateway_Options();

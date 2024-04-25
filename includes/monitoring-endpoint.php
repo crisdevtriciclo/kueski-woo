@@ -3,7 +3,8 @@
 function kueski_register_endpoint(){
     register_rest_route('kueski/v1', '/monitoring', array(
         'methods' => 'GET',
-        'callback' => 'kueski_monitoring_handler'
+        'callback' => 'kueski_monitoring_handler',
+        'permission_callback' => '__return_true'
     ));
 }
 
