@@ -41,7 +41,7 @@ class WC_Kueski_Gateway_Public
         $this->options = $options;
     }
 
-    public function show_widget_product()
+    public function display_widget_product()
     {
         global $product;
         
@@ -58,19 +58,19 @@ class WC_Kueski_Gateway_Public
             }
         }
         
-        $this->show_widget($price, 'product', $product->get_title());
+        $this->display_widget($price, 'product', $product->get_title());
+    }
+
+    public function display_widget_cart(){
+        $this->display_widget(WC()->cart->total);
+    }
+
+    public function display_widget_checkout(){
+        $this->display_widget(WC()->cart->total);
     }
 
 
-
-
-
-
-
-
-
-
-    public function show_widget($price, $type = 'cart', $name = false)
+    public function display_widget($price, $type = 'cart', $name = false)
     {
         $price = (int)($price * 100.0);
         $cdn = $this->options['sandbox'] ? 'sandbox-' : '';
@@ -85,8 +85,7 @@ class WC_Kueski_Gateway_Public
         }
         $font_size = $this->options['font_size'];
         $text_aling = $this->options['text_align'];
-?>  
-        <span>widget</span>
+?> 
         <div class="row">
             <div class="col-md-12" class="woo-kueskipay-widget">
                 <kueskipay-widget 

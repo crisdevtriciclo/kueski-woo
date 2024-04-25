@@ -90,9 +90,13 @@ class WC_Kueski
     private function define_public_hooks(){
         $plugin_public = new WC_Kueski_Gateway_Public($this->get_plugin_name(), $this->get_version(), $this->get_options());
 
-        $this->loader->add_action('woocommerce_before_add_to_cart_form', $plugin_public, 'show_widget_product', 11);
+        //Widgets
+        $this->loader->add_action('woocommerce_before_add_to_cart_form', $plugin_public, 'display_widget_product', 11);
+        $this->loader->add_action('woocommerce_proceed_to_checkout', $plugin_public, 'display_widget_cart', 11);
+        $this->loader->add_action('woocommerce_review_order_before_payment', $plugin_public, 'display_widget_checkout', 11);
+        
         $this->loader->add_action('wp_footer', $plugin_public, 'add_widget_init', 11);
-        // add_action( 'wp_footer', array($this, 'add_product_widget_init') );
+        
     }
 
     public function run()
