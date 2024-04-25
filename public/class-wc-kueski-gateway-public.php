@@ -43,9 +43,22 @@ class WC_Kueski_Gateway_Public
 
     public function show_widget_product()
     {
+        global $product;
         
-        // echo 'widget product <br />';
-        $this->show_widget('200', 'product', 'nombre');
+        $price = 0;
+        if ( function_exists( 'wc_get_price_to_display' ) ) {
+            $price = wc_get_price_to_display( $product );
+        } else {
+            $display_price         = $product->get_display_price();
+            $display_regular_price = $product->get_display_price( $product->get_regular_price() );
+            if ( $display_regular_price > 0 ) {
+                $price = $display_regular_price;
+            } else {
+                $price = $display_price;
+            }
+        }
+        
+        $this->show_widget($price, 'product', $product->get_title());
     }
 
 
