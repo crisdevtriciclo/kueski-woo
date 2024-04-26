@@ -32,6 +32,9 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
     static private $cache_metadata           = array();
 
     private $api_me                 = null;
+    private $helper                          = null;
+    private $api                             = null;
+    
 
     public function __construct()
     {
@@ -57,6 +60,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         self::$decimals                 = (int)$this->get_option('decimals', 2);
         self::$is_load                  = $this;
 
+        $this->helper = new WC_Kueski_Gateway_Helper();
 
         if (is_admin()) {
             $this->init_form_fields();
@@ -68,8 +72,27 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
         $this->run_admin_validators();
         
+        $this->helper->debug("mensaje 1222");
 
-        WC_Kueski_Gateway_Helper::debug("el mensajejsaghjsa");
+    }
+
+    public function is_available(){
+        $available = true;
+
+        // echo $this->settings['enabled'];
+        
+        // if ( WC()->cart && $this->get_kueski_data( ) ) {
+        //     $ordertotal = (float)wp_kses_data( WC()->cart->total );
+        //     // Test if is valid for use.
+        //     $available = ( 'yes' == $this->settings['enabled'] ) &&
+        //             ! empty( self::$client_id ) &&
+        //             ! empty( self::$client_secret ) &&
+        //             $this->using_supported_currency() &&
+        //             $ordertotal >= (float)$this->api_me['data']['merchant_limits']['min_amount'] && 
+        //             $ordertotal <= (float)$this->api_me['data']['merchant_limits']['max_amount'];
+        // }
+        return $available;
+
     }
 
     protected function run_admin_validators()

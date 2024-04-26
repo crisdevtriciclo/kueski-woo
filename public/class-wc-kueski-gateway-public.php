@@ -27,18 +27,18 @@ class WC_Kueski_Gateway_Public
     private $version;
 
     /**
-     * The plugin options.
+     * The plugin settings.
      *
      * @access   private
-     * @var      array    $options
+     * @var      array    $settings
      */
-    private $options;
+    private $settings;
 
-    public function __construct($plugin_name, $version, $options)
+    public function __construct($plugin_name, $version, $settings)
     {
         $this->plugin_name = $plugin_name;
         $this->version = $version;
-        $this->options = $options;
+        $this->settings = $settings;
     }
 
     public function display_widget_product()
@@ -73,18 +73,18 @@ class WC_Kueski_Gateway_Public
     public function display_widget($price, $type = 'cart', $name = false)
     {
         $price = (int)($price * 100.0);
-        $cdn = $this->options['sandbox'] ? 'sandbox-' : '';
-        $sandbox = $this->options['sandbox'] ? '&sandbox=true' : '';
-        $client_id = $this->options['client_id'];
+        $cdn = $this->settings['sandbox'] ? 'sandbox-' : '';
+        $sandbox = $this->settings['sandbox'] ? '&sandbox=true' : '';
+        $client_id = $this->settings['client_id'];
         if ($type == 'product') {
-            $color_schema = $this->options['color_scheme'];
+            $color_schema = $this->settings['color_scheme'];
         } else if ($type == 'cart') {
-            $color_schema = $this->options['color_scheme_cart'];
+            $color_schema = $this->settings['color_scheme_cart'];
         } else if ($type == 'checkout') {
-            $color_schema = $this->options['color_scheme_checkout'];
+            $color_schema = $this->settings['color_scheme_checkout'];
         }
-        $font_size = $this->options['font_size'];
-        $text_aling = $this->options['text_align'];
+        $font_size = $this->settings['font_size'];
+        $text_aling = $this->settings['text_align'];
 ?> 
         <div class="row">
             <div class="col-md-12" class="woo-kueskipay-widget">

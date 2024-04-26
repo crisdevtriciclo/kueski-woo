@@ -1,6 +1,6 @@
 <?php
 
-class WC_Kueski_Gateway_Options
+class WC_Kueski_Gateway_Settings
 {
 
     private $settings ;
@@ -10,7 +10,6 @@ class WC_Kueski_Gateway_Options
         $this->settings = get_option( 'woocommerce_kueski-gateway_settings', [] );
         $this->settings['sandbox'] = $this->settings['sandbox'] == 'yes';
         $this->settings['show_debug'] = $this->settings['debug'] == 'yes';
-        // var_dump($this->settings);
     }
 
     public function get_client_id(){
