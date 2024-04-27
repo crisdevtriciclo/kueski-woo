@@ -2,10 +2,196 @@
 
 class WC_Kueski_Gateway_Api
 {
+    const URL_PRODUCTION = "https://api.kueskipay.com/";
+    const URL_SANDBOX = "https://testing.kueskipay.com/";
+
+    private $settings;
+    private $cache_metadata = array();
+
     public function __construct($settings)
     {
-        
+        $this->settings = $settings;
     }
 
+    public function is_api_key_valid($force_reload = false)
+    {
+        $merchant_data = $this->get_merchant_data($force_reload);
+        if (!$merchant_data) {
+            return false;
+        }
 
+        $status =  (isset($merchant_data['status']))
+            ? $merchant_data['status']
+            : false;
+
+        if ($status != 'success') {
+            return false;
+        }
+
+        return true;
+    }
+
+    public function get_url()
+    {
+
+        if ($this->settings['is_sandbox'] == true) {
+            return self::URL_SANDBOX;
+        } else {
+            return self::URL_PRODUCTION;
+        }
+    }
+
+    public function validate_keys()
+    {
+        $ch = curl_init();
+
+        $url = $this->get_url() . "v1/validate-keys?api_key=" . $this->settings['client_id'];
+
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 0);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 0);
+        $result = curl_exec($ch);
+        curl_close($ch);
+
+        if (!$result) {
+            return false;
+        }
+
+        return json_decode($result, true);
+    }
+
+    public function get_merchant_data($force_reload = false)
+    {
+        if (
+            empty($this->settings['client_id'])
+            || empty($this->settings['client_secret'])
+        ) {
+            return false;
+        }
+        $response = array();
+        $client_id = $this->settings['client_id'];
+        $client_secret = $this->settings['client_secret'];
+
+        $cache_id = 'mp_me_' . md5($client_id . '-' . $client_secret);
+
+        if (!$force_reload) {
+            //Check for valid cache data
+            $metadata = $this->get_metadata(0, $cache_id);
+            if (isset($metadata['status'])) {
+                if (time() - $metadata['time'] < 10) {
+                    return $metadata;
+                }
+            }
+        }
+
+        try {
+            $response = $this->validate_keys();
+            $response['time'] = time();
+            $this->set_metadata(0, $cache_id, $response);
+        } catch (Exception $e) {
+            return false;
+        }
+
+        return $response;
+    }
+
+    public function check_database()
+    {
+        global $wpdb;
+        $table_name = $wpdb->prefix . 'woo_kueski';
+        if ($wpdb->get_var("SHOW TABLES LIKE '$table_name'") != $table_name) {
+            $charset_collate = $wpdb->get_charset_collate();
+            $sql = "CREATE TABLE $table_name (
+                `id` int(11) NOT NULL AUTO_INCREMENT,
+                `order_id` bigint NOT NULL,
+                `key` varchar(255) NOT NULL,
+                `data` longtext NOT NULL,
+                PRIMARY KEY  (`id`),
+                INDEX (`order_id`),
+                INDEX (`key`)
+            ) $charset_collate;";
+
+            require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+            dbDelta($sql);
+        }
+    }
+
+    public function set_metadata($order_id, $key, $value)
+    {
+        global $wpdb;
+        $this->cache_metadata[$order_id . '-' . $key] = $value;
+        $table_name = $wpdb->prefix . 'woo_kueski';
+        $exists = $wpdb->get_var($wpdb->prepare(
+            "SELECT `id` FROM
+					$table_name
+				WHERE
+						`order_id` = %d
+					AND
+						`key` = '%s'
+				LIMIT 1",
+            (int) $order_id,
+            $key
+        ));
+        if ($exists) {
+            $result = $wpdb->update(
+                $table_name,
+                array(
+                    'data' => serialize($value),
+                ),
+                array(
+                    'order_id' => $order_id,
+                    'key' => $key,
+                ),
+                array('%s'),
+                array('%d', '%s')
+            );
+        } else {
+            $result = $wpdb->insert(
+                $table_name,
+                array(
+                    'order_id' => $order_id,
+                    'key' => $key,
+                    'data' => serialize($value),
+                ),
+                array('%d', '%s', '%s')
+            );
+
+            var_dump($value);
+        }
+        WC_Kueski_Gateway_Helper::debug(
+            "set_metadata [order:$order_id]: [$key]=>" .
+                WC_Kueski_Gateway_Helper::serialize($value, true) .
+                'Result: ' . WC_Kueski_Gateway_Helper::serialize($result, true)
+        );
+
+        return $result;
+    }
+
+    public function get_metadata($order_id, $key)
+    {
+        global $wpdb;
+        if (isset($this->cache_metadata[$order_id . '-' . $key])) {
+            return $this->cache_metadata[$order_id . '-' . $key];
+        }
+        $table_name = $wpdb->prefix . 'woo_kueski';
+        $data = $wpdb->get_var($wpdb->prepare(
+            "SELECT `data` FROM
+                $table_name
+            WHERE
+                    `order_id` = %d
+                AND
+                    `key` = '%s'
+            LIMIT 1",
+            (int) $order_id,
+            $key
+        ));
+
+        WC_Kueski_Gateway_Helper::debug(
+            "get_metadata [order:$order_id]: [$key]=>" .
+                'Result: ' . WC_Kueski_Gateway_Helper::serialize($data, true)
+        );
+        $this->cache_metadata[$order_id . '-' . $key] = $data ? unserialize($data) : false;
+        return $this->cache_metadata[$order_id . '-' . $key];
+    }
 }

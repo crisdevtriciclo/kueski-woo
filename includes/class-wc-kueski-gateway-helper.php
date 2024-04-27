@@ -7,12 +7,12 @@ class WC_Kueski_Gateway_Helper
     {
     }
 
-    public function debug($message)
+    static public function debug($message)
     {
 
         if (!empty($message)) {
             $path = dirname(__FILE__) . '/..';
-            $this->check_log_dirs($path);
+            self::check_log_dirs($path);
 
             $fp = @fopen($path . '/logs/' . date('Y-m') . '/log-' . date('Y-m-d') . '.log', 'a');
 
@@ -22,7 +22,7 @@ class WC_Kueski_Gateway_Helper
         }
     }
 
-    private function check_log_dirs($path)
+    static private function check_log_dirs($path)
     {
         if (!@is_dir($path . '/logs')) {
             @mkdir($path . '/logs');
@@ -31,5 +31,9 @@ class WC_Kueski_Gateway_Helper
         if (!@is_dir($path . '/logs/' . date('Y-m'))) {
             @mkdir($path . '/logs/' . date('Y-m'));
         }
+    }
+
+    static public function serialize( &$data, $return_log = false){
+        return print_r($data, $return_log);
     }
 }

@@ -38,7 +38,7 @@ class WC_Kueski_Gateway_Public
     {
         $this->plugin_name = $plugin_name;
         $this->version = $version;
-        $this->settings = $settings;
+        $this->settings = $settings->get_settings();
     }
 
     public function display_widget_product()

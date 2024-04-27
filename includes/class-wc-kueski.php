@@ -63,10 +63,11 @@ class WC_Kueski
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-loader.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-i18n.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-settings.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-api.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-wc-kueski-gateway-admin.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'public/class-wc-kueski-gateway-public.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-helper.php';
-        
+
         $this->loader = new WC_Kueski_Gateway_Loader();
         $this->settings = new WC_Kueski_Gateway_Settings();
     }
@@ -82,6 +83,7 @@ class WC_Kueski
     private function define_admin_hooks()
     {
         $plugin_admin = new WC_Kueski_Gateway_Admin($this->get_plugin_name(), $this->get_version());
+        // Add Kueski to Payment Gateways
         $this->loader->add_filter('woocommerce_payment_gateways', $plugin_admin, 'wc_kueski_add_gateways');
         $this->loader->add_action('plugins_loaded', $plugin_admin, 'wc_kueski_gateway_init', 11);
 
@@ -121,6 +123,6 @@ class WC_Kueski
     }
 
     public function get_settings(){
-        return $this->settings->get_settings();
+        return $this->settings;
     }
 }

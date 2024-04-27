@@ -34,12 +34,12 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
     private $api_me                 = null;
     private $helper                          = null;
     private $api                             = null;
-    
+
 
     public function __construct()
     {
         $this->id                       = 'kueski-gateway';
-        $this->icon                     = apply_filters( 'woocommerce_kueski_icon', plugins_url( 'images/kueski.png', plugin_dir_path( __FILE__ ) ) );
+        $this->icon                     = apply_filters('woocommerce_kueski_icon', plugins_url('images/kueski.png', plugin_dir_path(__FILE__)));
         $this->method_title             = __('Kueski', 'woocommerce-kueski');
         $this->method_description       = __('Kueski Gateway Description', 'woocommerce-kueski');
 
@@ -60,27 +60,46 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         self::$decimals                 = (int)$this->get_option('decimals', 2);
         self::$is_load                  = $this;
 
+        $this->settings['is_sandbox'] = $this->settings['sandbox'] == 'yes';
+        $this->settings['show_debug'] = $this->settings['debug'] == 'yes';
+
         $this->helper = new WC_Kueski_Gateway_Helper();
+        $this->api = new WC_Kueski_Gateway_Api($this->settings);
 
         if (is_admin()) {
             $this->init_form_fields();
         }
-        
+
         $this->init_settings();
 
         add_action('woocommerce_update_options_payment_gateways_' . $this->id, array($this, 'process_admin_options'));
 
         $this->run_admin_validators();
-        
-        $this->helper->debug("mensaje 1222");
-
     }
 
-    public function is_available(){
-        $available = true;
+    public function check_database()
+    {
+        $this->api->check_database();
+    }
 
-        // echo $this->settings['enabled'];
-        
+    public function is_available()
+    {
+        $available = false;
+
+        if (
+            $this->settings['enabled'] != 'yes' ||
+            empty($this->settings['client_id']) ||
+            empty($this->settings['client_secret'])
+        ) {
+            return false;
+        }
+
+        $api_key_valid = $this->api->is_api_key_valid();
+        if (WC()->cart && $api_key_valid) {
+
+            $available = true;
+        }
+
         // if ( WC()->cart && $this->get_kueski_data( ) ) {
         //     $ordertotal = (float)wp_kses_data( WC()->cart->total );
         //     // Test if is valid for use.
@@ -92,7 +111,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         //             $ordertotal <= (float)$this->api_me['data']['merchant_limits']['max_amount'];
         // }
         return $available;
-
     }
 
     protected function run_admin_validators()
@@ -173,13 +191,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
                 'redirect' => $this->get_return_url($order),
             );
         }
-    }
-
-    static function get_instance() {
-        if ( is_null( self::$is_load ) ) {
-            self::$is_load = new WC_Kueski_Gateway();
-        }
-        return self::$is_load;
     }
 
     public function generate_html_html($key, $data)
