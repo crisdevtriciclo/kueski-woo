@@ -3,7 +3,7 @@
 class WC_Kueski_Gateway_Api
 {
     const URL_PRODUCTION = "https://api.kueskipay.com/";
-    const URL_SANDBOX = "https://testing.kueskipay.com/";
+    const URL_SANDBOX = "https://payments-api.staging-pay.kueski.codes/";
 
     private $settings;
     private $cache_metadata = array();

@@ -11,11 +11,7 @@ class WC_Kueski_Gateway_Settings
         $this->settings['is_sandbox'] = $this->settings['sandbox'] == 'yes';
         $this->settings['show_debug'] = $this->settings['debug'] == 'yes';
     }
-
     
-
-
-
     public function get_settings(){
         return $this->settings;
     }

@@ -88,6 +88,35 @@ class WC_Kueski
         $this->loader->add_action('plugins_loaded', $plugin_admin, 'wc_kueski_gateway_init', 11);
 
         $this->loader->add_filter('plugin_action_links_' . KUESKI_BASE_ORDER, $plugin_admin, 'kueski_links_below_title_begin');
+
+        if (is_admin() && isset($_GET['section']) && $this->plugin_name == $_GET['section']) {
+            // $dt1 = dirname(__FILE__) . '/.test.txt';
+            // $dt3 = dirname(__FILE__) . '/../logs/.test.txt';
+            // @file_put_contents($dt1, 'testing');
+            // @file_put_contents($dt3, 'testing');
+            // $t1 = @file_get_contents($dt1);
+            // $t3 = @file_get_contents($dt3);
+            // @unlink($dt1);
+            // @unlink($dt3);
+            // if ($t1 != 'testing') {
+            //     add_action('admin_notices', array($this, 'directory_includes_nowrite'));
+            // }
+            // if ($t3 != 'testing') {
+            //     add_action('admin_notices', array($this, 'directory_logs_nowrite'));
+            // }
+            // if (empty(self::$client_id)) {
+            //     add_action('admin_notices', array($this, 'client_id_missing_message'));
+            // }
+            // if (empty(self::$client_secret)) {
+            //     add_action('admin_notices', array($this, 'client_secret_missing_message'));
+            // }
+            
+            // if (!$this->using_supported_currency()) {
+            //     add_action('admin_notices', array($this, 'currency_not_supported_message'));
+            // }
+        }
+
+        
     }
 
     private function define_public_hooks(){

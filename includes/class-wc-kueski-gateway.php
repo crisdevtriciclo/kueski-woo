@@ -69,15 +69,15 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         $this->helper = new WC_Kueski_Gateway_Helper();
         $this->api = new WC_Kueski_Gateway_Api($this->settings);
 
-        if (is_admin()) {
+        if ( is_admin() && isset( $_GET['section'] ) && $this->id == $_GET['section'] ) {
+            $this->run_admin_validators();
+            
             $this->init_form_fields();
         }
 
         $this->init_settings();
 
         add_action('woocommerce_update_options_payment_gateways_' . $this->id, array($this, 'process_admin_options'));
-
-        $this->run_admin_validators();
     }
 
     public function check_database()
@@ -116,35 +116,17 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         return $available;
     }
 
+    public function client_secret_invalid_message() {
+        echo '<div class="error"><p><strong>Kueski Desactivado: </strong>El Public Key o Secret Key son invalidos</p></div>';
+    }
+
     protected function run_admin_validators()
     {
         if (is_admin() && isset($_GET['section']) && $this->id == $_GET['section']) {
-            // $dt1 = dirname(__FILE__) . '/.test.txt';
-            // $dt3 = dirname(__FILE__) . '/../logs/.test.txt';
-            // @file_put_contents($dt1, 'testing');
-            // @file_put_contents($dt3, 'testing');
-            // $t1 = @file_get_contents($dt1);
-            // $t3 = @file_get_contents($dt3);
-            // @unlink($dt1);
-            // @unlink($dt3);
-            // if ($t1 != 'testing') {
-            //     add_action('admin_notices', array($this, 'directory_includes_nowrite'));
-            // }
-            // if ($t3 != 'testing') {
-            //     add_action('admin_notices', array($this, 'directory_logs_nowrite'));
-            // }
-            // if (empty(self::$client_id)) {
-            //     add_action('admin_notices', array($this, 'client_id_missing_message'));
-            // }
-            // if (empty(self::$client_secret)) {
-            //     add_action('admin_notices', array($this, 'client_secret_missing_message'));
-            // }
-            // if (!empty(self::$client_secret) && !empty(self::$client_id) && !$this->get_kueski_data()) {
-            //     add_action('admin_notices', array($this, 'client_secret_invalid_message'));
-            // }
-            // if (!$this->using_supported_currency()) {
-            //     add_action('admin_notices', array($this, 'currency_not_supported_message'));
-            // }
+            $is_available = $this->api->validate_keys();
+            if( !$is_available ){
+                add_action('admin_notices', array($this, 'client_secret_invalid_message'));
+            }
         }
     }
 
