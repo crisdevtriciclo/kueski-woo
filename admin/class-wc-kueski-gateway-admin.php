@@ -75,4 +75,28 @@ class WC_Kueski_Gateway_Admin
             return array_merge($settings, $old_list);
         }
     }
+
+    public function verify_write_directories(){
+        $dt1 = dirname(__FILE__) . '/../includes/.test.txt';
+        $dt3 = dirname(__FILE__) . '/../logs/.test.txt';
+
+        if(!is_writable(dirname($dt1))){
+            add_action('admin_notices', array($this, 'directory_includes_nowrite'));
+        }
+        if(!is_writable(dirname($dt1))){
+            add_action('admin_notices', array($this, 'directory_logs_nowrite'));
+        }
+    }
+
+    public function directory_includes_nowrite(){
+        return $this->directory_nowrite( 'includes' );
+    }
+
+    public function directory_logs_nowrite(){
+        return $this->directory_nowrite( 'logs' );
+    }
+
+    public function directory_nowrite( $name ) {
+        echo sprintf( '<div class="error"><p><strong>' . __( 'El directorio <code>/wp-content/plugins/woocommerce-kueski/%s</code> del modulo Kueski no es escribible, cambielo a chmod 777.', 'woocommerce-kueski' ) . '</strong></p></div>', $name );
+    }
 }
