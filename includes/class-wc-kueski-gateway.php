@@ -34,6 +34,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
     private $api_me                 = null;
     private $helper                          = null;
     private $api                             = null;
+    private $supported_currencies            = array();
 
 
     public function __construct()
@@ -60,6 +61,8 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         self::$decimals                 = (int)$this->get_option('decimals', 2);
         self::$is_load                  = $this;
 
+        // New attributes
+        $this->supported_currencies = ['MXN'];
         $this->settings['is_sandbox'] = $this->settings['sandbox'] == 'yes';
         $this->settings['show_debug'] = $this->settings['debug'] == 'yes';
 
@@ -94,22 +97,22 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
             return false;
         }
 
-        $api_key_valid = $this->api->is_api_key_valid();
-        if (WC()->cart && $api_key_valid) {
+        $merchant_data = $this->api->get_merchant_data();
+        
+        if (WC()->cart && $merchant_data != false) {
+            $ordertotal = (float)wp_kses_data( WC()->cart->get_cart_contents_total() );
+            $min_amount = (float)$merchant_data['data']['merchant_limits']['min_amount'];
+            $max_amount =  (float)$merchant_data['data']['merchant_limits']['max_amount'];
+
+            $supported_currency = in_array(get_woocommerce_currency(), $this->supported_currencies);
+            $available = ($this->settings['enabled']=='yes')
+                        && $ordertotal >= $min_amount
+                        && $ordertotal <= $max_amount
+                        && $supported_currency;
 
             $available = true;
         }
 
-        // if ( WC()->cart && $this->get_kueski_data( ) ) {
-        //     $ordertotal = (float)wp_kses_data( WC()->cart->total );
-        //     // Test if is valid for use.
-        //     $available = ( 'yes' == $this->settings['enabled'] ) &&
-        //             ! empty( self::$client_id ) &&
-        //             ! empty( self::$client_secret ) &&
-        //             $this->using_supported_currency() &&
-        //             $ordertotal >= (float)$this->api_me['data']['merchant_limits']['min_amount'] && 
-        //             $ordertotal <= (float)$this->api_me['data']['merchant_limits']['max_amount'];
-        // }
         return $available;
     }
 
