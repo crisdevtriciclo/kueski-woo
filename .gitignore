@@ -8,4 +8,5 @@ phpcs.xml
 /vendor/*
 /wpcs/*
 
+logs/*
 # End of https://www.toptal.com/developers/gitignore/api/phpcodesniffer
