@@ -89,6 +89,11 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
     public function is_available()
     {
+        if( is_admin() )
+        {
+            return true;
+        }
+        
         $available = false;
 
         if (
