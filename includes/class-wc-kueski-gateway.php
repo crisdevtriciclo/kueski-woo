@@ -31,10 +31,11 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
     static private $decimals                 = null;
     static private $cache_metadata           = array();
 
-    private $api_me                 = null;
+    private $api_me                          = null;
     private $helper                          = null;
     private $api                             = null;
     private $supported_currencies            = array();
+    private $order                           = null;
 
 
     public function __construct()
@@ -68,6 +69,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
         $this->helper = new WC_Kueski_Gateway_Helper();
         $this->api = new WC_Kueski_Gateway_Api($this->settings);
+        $this->order = new WC_Kueski_Gateway_Order($this->settings);
 
         if ( is_admin() && isset( $_GET['section'] ) && $this->id == $_GET['section'] ) {
             $this->run_admin_validators();
@@ -159,11 +161,34 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
     public function process_payment($order_id)
     {
-        $order = wc_get_order($order_id);
-        $order->payment_complete();
-
+        WC_Kueski_Gateway_Helper::debug(
+            "========== Process order ============"
+        );
         $success = false;
+        $order = wc_get_order($order_id);
+        $currency = get_woocommerce_currency();
+			
+        $payment = $this->api->get_metadata(
+            $order_id,
+            'payment_data'
+        );
+        
+        if( !$payment ){
+            $merchant_data = $this->api->get_merchant_data();
+            if($merchant_data != false){
+                $data = $this->order->getOrderPayload($order, $merchant_data);
 
+                if( !$data ){
+                    
+                }else{
+                    // Call to Kueski API
+                }
+            
+            }
+            
+        }
+
+        // $order->payment_complete();
         if ($success == false) {
             wc_add_notice("Error de Kueski", 'error');
             return array(
