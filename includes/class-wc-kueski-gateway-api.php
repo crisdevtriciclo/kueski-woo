@@ -31,7 +31,7 @@ class WC_Kueski_Gateway_Api
         return true;
     }
 
-    public function get_url()
+    public function getUrl()
     {
 
         if ($this->settings['is_sandbox'] == true) {
@@ -45,7 +45,7 @@ class WC_Kueski_Gateway_Api
     {
         $ch = curl_init();
 
-        $url = $this->get_url() . "v1/validate-keys?api_key=" . $this->settings['client_id'];
+        $url = $this->getUrl() . "v1/validate-keys?api_key=" . $this->settings['client_id'];
 
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -194,4 +194,45 @@ class WC_Kueski_Gateway_Api
         $this->cache_metadata[$order_id . '-' . $key] = $data ? unserialize($data) : false;
         return $this->cache_metadata[$order_id . '-' . $key];
     }
+
+    public function createOrder($arr_order) {
+		$ch = curl_init();
+
+		$post = json_encode($arr_order);
+		$header = array();
+
+        $source = WC_Kueski_Gateway_Helper::is_mobile() ? 'mobile' : 'web';
+
+		$header[] = "Authorization: Bearer " . $this->settings['client_id'];
+		$header[] = 'Content-Length: ' . strlen($post);
+		$header[] = 'Content-Type: application/json';
+		$header[] = 'kp-name: ' . $this->settings['kp_name'];
+		$header[] = 'kp-version: ' . $this->settings['kp_version'];
+		$header[] = 'kp-source: ' . $source;
+		$header[] = 'kp-trigger: ' . $source;
+		curl_setopt($ch, CURLOPT_URL, $this->getUrl() . "v1/payments");
+        // curl_setopt($ch, CURLOPT_FAILONERROR, true);
+		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
+		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+
+		WC_Kueski_Gateway_Helper::debug("createOrder RAW[".$this->getUrl() . "v1/payments]:\n\n".implode("\n", $header)."\n\n$post\n\n");
+		$result = curl_exec($ch);
+		WC_Kueski_Gateway_Helper::debug("createOrder RAW RESPONSE:\n\n".$result);
+
+        if (curl_errno($ch)) {
+            $error_msg = curl_error($ch);
+            WC_Kueski_Gateway_Helper::error("Curl CreateOrder: " . $error_msg);
+            $result = (object) array(
+                'status' => 'fail',
+                'message' => $error_msg
+            );
+
+            return $result;
+        }
+        curl_close($ch);
+        
+        return json_decode($result);
+	}
 }
