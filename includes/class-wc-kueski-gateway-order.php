@@ -18,14 +18,14 @@ class WC_Kueski_Gateway_Order
         $total = $order->get_total();
         $data = array();
         $currency = get_woocommerce_currency();
-
+        
         if (
             $total <= (float)$merchant_data['data']['merchant_limits']['min_amount'] ||
             $total >= (float)$merchant_data['data']['merchant_limits']['max_amount']
         ){
             return false;
         }
-        
+
         $callbacks = $this->create_callbacks($order);
         $details = $this->get_details_from_order($order);
 
@@ -45,7 +45,6 @@ class WC_Kueski_Gateway_Order
                 )
             ),
         );
-        
 
         $billing_address = $this->getBillingAddress( $order );
         if ($billing_address) {

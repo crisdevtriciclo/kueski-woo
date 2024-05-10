@@ -64,12 +64,15 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
         // New attributes
         $this->supported_currencies = ['MXN'];
+        
         $this->settings['is_sandbox'] = $this->settings['sandbox'] == 'yes';
         $this->settings['show_debug'] = $this->settings['debug'] == 'yes';
+        $settings_object = new WC_Kueski_Gateway_Settings();
+        $settings = array_merge($this->settings, $settings_object->get_settings() );
 
         $this->helper = new WC_Kueski_Gateway_Helper();
-        $this->api = new WC_Kueski_Gateway_Api($this->settings);
-        $this->order = new WC_Kueski_Gateway_Order($this->settings);
+        $this->api = new WC_Kueski_Gateway_Api($settings);
+        $this->order = new WC_Kueski_Gateway_Order($settings);
 
         if ( is_admin() && isset( $_GET['section'] ) && $this->id == $_GET['section'] ) {
             $this->run_admin_validators();
@@ -93,7 +96,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         {
             return true;
         }
-        
+
         $available = false;
 
         if (
@@ -182,30 +185,46 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
             $merchant_data = $this->api->get_merchant_data();
             if($merchant_data != false){
                 $data = $this->order->getOrderPayload($order, $merchant_data);
-
-                if( !$data ){
-                    
-                }else{
-                    // Call to Kueski API
+                if( $data ){
+                    $payment = $this->api->createOrder($data);
                 }
-            
             }
-            
         }
 
-        // $order->payment_complete();
-        if ($success == false) {
-            wc_add_notice("Error de Kueski", 'error');
+
+        WC_Kueski_Gateway_Helper::debug(
+                    "Payment ". 
+                    WC_Kueski_Gateway_Helper::serialize($payment)
+                );
+
+
+        if($payment->status != "success" ){
+            wc_add_notice("Error de Kueski: ", $payment->message);
+            WC_Kueski_Gateway_Helper::error(
+                "Create Order: ".$payment->message
+            );
             return array(
                 'result'   => 'failure',
                 'redirect' => '',
             );
-        } else {
-            return array(
-                'result'   => 'success',
-                'redirect' => $this->get_return_url($order),
-            );
         }
+
+        //Set order status
+        WC_Kueski_Gateway_Helper::debug("si hay payment");
+        $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'woocommerce-kueski' ));
+        
+        return array(
+            'result'   => 'success',
+            'redirect' => $payment->data->callback_url,
+        );
+
+
+        // $order->payment_complete();
+        // return array(
+        //     'result'   => 'failure',
+        //     'redirect' => '',
+        // );
+        
     }
 
     public function generate_html_html($key, $data)
