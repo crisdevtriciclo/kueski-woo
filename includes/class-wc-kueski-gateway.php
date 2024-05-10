@@ -76,7 +76,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
         if ( is_admin() && isset( $_GET['section'] ) && $this->id == $_GET['section'] ) {
             $this->run_admin_validators();
-            
             $this->init_form_fields();
         }
 
@@ -212,14 +211,16 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         //Set order status
         WC_Kueski_Gateway_Helper::debug("si hay payment");
         $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'woocommerce-kueski' ));
-        
+        WC()->cart->empty_cart();
+        // $order->payment_complete();
+
         return array(
             'result'   => 'success',
             'redirect' => $payment->data->callback_url,
         );
 
 
-        // $order->payment_complete();
+        
         // return array(
         //     'result'   => 'failure',
         //     'redirect' => '',
