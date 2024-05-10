@@ -65,8 +65,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         // New attributes
         $this->supported_currencies = ['MXN'];
         
-        $this->settings['is_sandbox'] = $this->settings['sandbox'] == 'yes';
-        $this->settings['show_debug'] = $this->settings['debug'] == 'yes';
         $settings_object = new WC_Kueski_Gateway_Settings();
         $settings = array_merge($this->settings, $settings_object->get_settings() );
 
@@ -108,7 +106,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
         $merchant_data = $this->api->get_merchant_data();
         
-        if (WC()->cart && $merchant_data != false) {
+        if (WC()->cart && $merchant_data['status'] == "success") {
             $ordertotal = (float)wp_kses_data( WC()->cart->get_cart_contents_total() );
             $min_amount = (float)$merchant_data['data']['merchant_limits']['min_amount'];
             $max_amount =  (float)$merchant_data['data']['merchant_limits']['max_amount'];
