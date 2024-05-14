@@ -3,7 +3,7 @@
 class WC_Kueski_Gateway_Api
 {
     const URL_PRODUCTION = "https://api.kueskipay.com/";
-    const URL_SANDBOX = "https://payments-api.staging-pay.kueski.codes/";
+    const URL_SANDBOX = "https://woocommerce-middleware-go.staging-pay.kueski.codes/";
 
     private $settings;
     private $cache_metadata = array();
@@ -45,7 +45,7 @@ class WC_Kueski_Gateway_Api
     {
         $ch = curl_init();
 
-        $url = $this->getUrl() . "v1/validate-keys?api_key=" . $this->settings['client_id'];
+        $url = $this->getUrl() . "api/v1/merchant/validate-keys?api_key=" . $this->settings['client_id'];
 
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -203,21 +203,23 @@ class WC_Kueski_Gateway_Api
 
         $source = WC_Kueski_Gateway_Helper::is_mobile() ? 'mobile' : 'web';
 
+        $url = $this->getUrl() . "api/v1/order/create";
+        
 		$header[] = "Authorization: Bearer " . $this->settings['client_id'];
 		$header[] = 'Content-Length: ' . strlen($post);
 		$header[] = 'Content-Type: application/json';
 		$header[] = 'kp-name: ' . $this->settings['kp_name'];
 		$header[] = 'kp-version: ' . $this->settings['kp_version'];
 		$header[] = 'kp-source: ' . $source;
-		$header[] = 'kp-trigger: ' . $source;
-		curl_setopt($ch, CURLOPT_URL, $this->getUrl() . "v1/payments");
+		$header[] = 'kp-trigger: ' . 'rendered_button';
+		curl_setopt($ch, CURLOPT_URL, $url);
         // curl_setopt($ch, CURLOPT_FAILONERROR, true);
 		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
 		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
 
-		WC_Kueski_Gateway_Helper::debug("createOrder RAW[".$this->getUrl() . "v1/payments]:\n\n".implode("\n", $header)."\n\n$post\n\n");
+		WC_Kueski_Gateway_Helper::debug("createOrder RAW[".$url . "]:\n\n".implode("\n", $header)."\n\n$post\n\n");
 		$result = curl_exec($ch);
 		WC_Kueski_Gateway_Helper::debug("createOrder RAW RESPONSE:\n\n".$result);
 
