@@ -212,6 +212,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
         //Set order status
         WC_Kueski_Gateway_Helper::debug("si hay payment");
+        $order->update_meta_data('kp_payment_id', $payment->data->payment_id);
         $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'woocommerce-kueski' ));
         WC()->cart->empty_cart();
         // $order->payment_complete();
