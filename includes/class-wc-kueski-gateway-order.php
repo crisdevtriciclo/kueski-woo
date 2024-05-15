@@ -74,15 +74,6 @@ class WC_Kueski_Gateway_Order
     public function create_callbacks($order)
     {
         $order_id = method_exists($order, 'get_id') ? $order->get_id() : $order->id;
-        $total = $order->get_total();
-        $url = html_entity_decode($order->get_checkout_order_received_url());
-
-        if (strpos($url, '?') > 0) {
-            $url .= '&return_kueski=' . md5($order_id . $total . $this->settings['client_id']);
-        } else {
-            $url .= '?return_kueski=' . md5($order_id . $total . $this->settings['client_id']);
-        }
-
         $dummy_url = 'https://www.kueski.com/';
 
         $callbacks = array(
@@ -92,8 +83,19 @@ class WC_Kueski_Gateway_Order
             'on_failed' => $dummy_url
         );
 
+        $url = get_home_url();
+        $encrypted_order_id = WC_Kueski_Gateway_Encryptor::encryptData($order_id, $this->settings['client_id']);
+        $url = $url.'?kp-conciliation&order_id='.$encrypted_order_id.'&payment_status=';
+
+        $callbacks = array(
+            'on_success' => $url.'success',
+            'on_reject' => $url.'reject',
+            'on_canceled' => $url.'canceled',
+            'on_failed' => $url.'failed'
+        );
+
         // $callbacks = array(
-        //     'on_success' => $url,
+        //     'on_success' => html_entity_decode($order->get_checkout_order_received_url()),
         //     'on_reject' => html_entity_decode($order->get_cancel_order_url()),
         //     'on_canceled' => html_entity_decode($order->get_cancel_order_url()),
         //     'on_failed' => html_entity_decode($order->get_cancel_order_url())

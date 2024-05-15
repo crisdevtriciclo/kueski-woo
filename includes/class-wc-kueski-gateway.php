@@ -182,12 +182,16 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
             $merchant_data = $this->api->get_merchant_data();
             if($merchant_data != false){
                 $data = $this->order->getOrderPayload($order, $merchant_data);
+                // return array(
+                //     'result'   => 'failure',
+                //     'redirect' => '',
+                // );
+                // exit;
                 if( $data ){
                     $payment = $this->api->createOrder($data);
                 }
             }
         }
-
 
         WC_Kueski_Gateway_Helper::debug(
                     "Payment ". 

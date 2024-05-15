@@ -67,7 +67,9 @@ class WC_Kueski
         require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-wc-kueski-gateway-admin.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'public/class-wc-kueski-gateway-public.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-helper.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-encryptor.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-order.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-conciliator.php';
 
         $this->loader = new WC_Kueski_Gateway_Loader();
         $this->settings = new WC_Kueski_Gateway_Settings();
@@ -105,6 +107,9 @@ class WC_Kueski
         $this->loader->add_action('woocommerce_review_order_before_payment', $plugin_public, 'display_widget_checkout', 11);
         
         $this->loader->add_action('wp_footer', $plugin_public, 'add_widget_init', 11);
+
+        //Setup endpoints
+        $this->loader->add_action('template_redirect', $plugin_public, 'kueski_conciliation_endpoint');
         
     }
 
