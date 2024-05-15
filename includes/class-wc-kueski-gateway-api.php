@@ -44,7 +44,6 @@ class WC_Kueski_Gateway_Api
     public function validate_keys()
     {
         $ch = curl_init();
-
         $url = $this->getUrl() . "api/v1/merchant/validate-keys?api_key=" . $this->settings['client_id'];
 
         curl_setopt($ch, CURLOPT_URL, $url);
@@ -237,4 +236,36 @@ class WC_Kueski_Gateway_Api
         
         return json_decode($result);
 	}
+
+    public function ordersSync($order_ids){
+        $url = $this->getUrl() . 'api/v1/orders-sync';
+        $api_key = $this->settings['client_id'];
+
+        $fields = array('order_ids' => $order_ids);
+        $post = json_encode($fields);
+
+        $header = array(
+            "Authorization: Bearer {$api_key}",
+            'Content-Type: application/json',
+        );
+
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
+        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
+        curl_setopt($ch, CURLOPT_TIMEOUT, 20);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+        $result = curl_exec($ch);
+
+        if (curl_errno($ch)) {
+            WC_Kueski_Gateway_Helper::debug("Error Sync Orders " . curl_error($ch));
+            curl_close($ch);
+            return false;
+        }
+
+        curl_close($ch);
+        $result = json_decode($result, true);
+        return $result;
+    }
 }
