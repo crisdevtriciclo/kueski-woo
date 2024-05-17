@@ -49,7 +49,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         $this->description              = __('<strong>Al pagar con kueski Pay</strong><ul style="margin-left:0;"><li style="list-style:disc !important">Compras ahora y terminas de pagar después</li><li style="list-style:disc !important">Eliges el número de quincenas</li><li style="list-style:disc !important">Puedes comprar en miles de comercios afiliados</li></ul>', 'woocommerce-kueski');
 
         self::$client_id                = (string) $this->get_option('client_id');
-        self::$client_secret            = (string) $this->get_option('client_secret');
         self::$sandbox                  = $this->get_option('sandbox') == 'yes';
         self::$show_debug               = $this->get_option('debug') == 'yes';
         self::$widget_product           = true;

@@ -16,11 +16,6 @@ return array(
 				<img style="max-width:100%;" src="/wp-content/plugins/woocommerce-kueski/images/KP_WooCommerce_banner.jpg" >
 			</a>',
     ),
-    'ipn' => array(
-        'title' => __('Manual de Configuración', 'woocommerce-kueski'),
-        'type' => 'html',
-        'description' => 'Debe informar a kueski que envie las notificaciones a este URL: ' . get_home_url() . '/?ipn-kueski',
-    ),
     'enabled' => array(
         'title' => __('Activate', 'woocommerce-kueski'),
         'type' => 'checkbox',
@@ -31,12 +26,6 @@ return array(
         'title' => __('Kueski API Key', 'woocommerce-kueski'),
         'type' => 'text',
         'description' => __('Input the Public Key of Kueski.', 'woocommerce-kueski'),
-        'default' => '',
-    ),
-    'client_secret' => array(
-        'title' => __('Kueski Secret Key', 'woocommerce-kueski'),
-        'type' => 'text',
-        'description' => __('Input the Private Key of Kueski', 'woocommerce-kueski'),
         'default' => '',
     ),
     'mp_completed' => array(
