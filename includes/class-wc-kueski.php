@@ -56,6 +56,7 @@ class WC_Kueski
         $this->set_locale();
         $this->define_admin_hooks();
         $this->define_public_hooks();
+        $this->define_cron_jobs();
     }
 
     private function load_dependencies()
@@ -67,7 +68,11 @@ class WC_Kueski
         require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-wc-kueski-gateway-admin.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'public/class-wc-kueski-gateway-public.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-helper.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-encryptor.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-order.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-conciliator.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-cron-manager.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-rest-api.php';
 
         $this->loader = new WC_Kueski_Gateway_Loader();
         $this->settings = new WC_Kueski_Gateway_Settings();
@@ -87,24 +92,56 @@ class WC_Kueski
         // Add Kueski to Payment Gateways
         $this->loader->add_filter('woocommerce_payment_gateways', $plugin_admin, 'wc_kueski_add_gateways');
         $this->loader->add_action('plugins_loaded', $plugin_admin, 'wc_kueski_gateway_init', 11);
-
         $this->loader->add_filter('plugin_action_links_' . KUESKI_BASE_ORDER, $plugin_admin, 'kueski_links_below_title_begin');
 
         if (is_admin() && isset($_GET['section']) && $this->plugin_name == $_GET['section']) {
             $this->loader->add_action('plugins_loaded', $plugin_admin, 'verify_write_directories', 11);
         }
-        
     }
 
     private function define_public_hooks(){
         $plugin_public = new WC_Kueski_Gateway_Public($this->get_plugin_name(), $this->get_version(), $this->get_settings());
-
         //Widgets
         $this->loader->add_action('woocommerce_before_add_to_cart_form', $plugin_public, 'display_widget_product', 11);
         $this->loader->add_action('woocommerce_proceed_to_checkout', $plugin_public, 'display_widget_cart', 11);
         $this->loader->add_action('woocommerce_review_order_before_payment', $plugin_public, 'display_widget_checkout', 11);
-        
         $this->loader->add_action('wp_footer', $plugin_public, 'add_widget_init', 11);
+        //Setup endpoints
+        $this->loader->add_action('template_redirect', $plugin_public, 'kueski_conciliation_endpoint');
+
+        add_action('init', function(){
+            add_action('rest_api_init', function(){
+                $rest_api = new WC_Kueski_Gateway_RestApi($this->settings);
+                $rest_api->register_endpoints();
+            });
+        });
+    }
+
+    private function define_cron_jobs(){
+        WC_Kueski_Gateway_Helper::debug('define crons 4');
+
+        // $cron_manager = new WC_Kueski_Gateway_CronManager($this->get_plugin_name(), $this->get_version(), $this->get_settings());
+        // $this->loader->add_filter('cron_schedules', $cron_manager, 'addIntervals');
+        // if ( !wp_next_scheduled( 'isa_add_every_kueski_sync' ) ) {
+        //     wp_schedule_event( time(), 'every_kueski_sync', 'isa_add_every_kueski_sync' );
+        // }
+        // $this->loader->add_action('isa_add_every_kueski_sync', $cron_manager, 'orders_sync');
+
+        add_filter( 'cron_schedules', function ( $schedules ) {
+                $schedules['every_kueski_sync'] = array(
+                    'interval' => 300,
+                    'display'  => __( 'Once Every 5min' ),
+                );
+                return $schedules;
+            }
+        );
+        if ( ! wp_next_scheduled( 'isa_add_every_kueski_sync' ) ) {
+            wp_schedule_event( time(), 'every_kueski_sync', 'isa_add_every_kueski_sync' );
+        }
+        add_action( 'isa_add_every_kueski_sync', function(){
+            $cron_manager = new WC_Kueski_Gateway_CronManager($this->get_plugin_name(), $this->get_version(), $this->get_settings());
+            $cron_manager->ordersSync();
+        });
         
     }
 

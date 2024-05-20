@@ -34,11 +34,14 @@ class WC_Kueski_Gateway_Public
      */
     private $settings;
 
+    private $conciliator;
+
     public function __construct($plugin_name, $version, $settings)
     {
         $this->plugin_name = $plugin_name;
         $this->version = $version;
         $this->settings = $settings->get_settings();
+        $this->conciliator = new WC_Kueski_Gateway_Conciliator();
     }
 
     public function display_widget_product()
@@ -61,14 +64,32 @@ class WC_Kueski_Gateway_Public
         $this->display_widget($price, 'product', $product->get_title());
     }
 
-    public function display_widget_cart(){
+    public function display_widget_cart()
+    {
         $this->display_widget(WC()->cart->total);
     }
 
-    public function display_widget_checkout(){
+    public function display_widget_checkout()
+    {
         $this->display_widget(WC()->cart->total);
     }
 
+    public function kueski_conciliation_endpoint()
+    {
+        if( isset($_GET['kp-conciliation']) ){
+
+            $conciliator = new WC_Kueski_Gateway_Conciliator();
+            $conciliator->conciliate();
+            
+            exit;
+        }
+
+        // register_rest_route('kueski/v1', '/conciliation', array(
+        //     'methods' => 'POST',
+        //     'callback' => array($this->conciliator, 'conciliate'),
+        //     'permission_callback' => '__return_true'
+        // ));
+    }
 
     public function display_widget($price, $type = 'cart', $name = false)
     {

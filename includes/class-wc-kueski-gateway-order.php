@@ -26,13 +26,12 @@ class WC_Kueski_Gateway_Order
             return false;
         }
 
-        $callbacks = $this->create_callbacks($order);
+        
         $details = $this->get_details_from_order($order);
 
         $data = array(
             'description' => 'Orden Nro ' . $order_id,
-            'order_id' => $order_id,
-            'callbacks' => $callbacks,
+            'order_id' => (string) $order_id,
             "items" => $details['items'],
             "amount" => array(
                 'total' => (float)$details['order_total'],
@@ -41,46 +40,51 @@ class WC_Kueski_Gateway_Order
                     'subtotal' => (float)$details['total_item_amount'],
                     'shipping' => (float)$details['shipping'],
                     'tax' => (float)$details['order_tax'],
-                    // "handling_fee" => (float)$details['discounts'] * -1.0,
+                    // "handling_fee" => (float)$details['discounts'],
                 )
             ),
         );
-
-        $billing_address = $this->getBillingAddress( $order );
-        if ($billing_address) {
-            $data['billing'] = $billing_address;
-        }
 
         $shipping_address = $this->getShippingAddress( $order );
         if ($shipping_address) {
             $data['shipping'] = $shipping_address;
         }
+
+        // $billing_address = $this->getBillingAddress( $order );
+        // if ($billing_address) {
+        //     $data['billing'] = $billing_address;
+        // }
+
+        $callbacks = $this->create_callbacks($order);
+        $data['callbacks'] = $callbacks;
+
+        $order = $data;
+        $order = array(
+            'order' => $data
+        );
         
         WC_Kueski_Gateway_Helper::debug(
             "Result payment data: ".
-            WC_Kueski_Gateway_Helper::serialize($data, true)
+            WC_Kueski_Gateway_Helper::serialize($order, true)
         );
 
-        return $data;
+        return $order;
     }
 
     public function create_callbacks($order)
     {
         $order_id = method_exists($order, 'get_id') ? $order->get_id() : $order->id;
-        $total = $order->get_total();
-        $url = html_entity_decode($order->get_checkout_order_received_url());
-
-        if (strpos($url, '?') > 0) {
-            $url .= '&return_kueski=' . md5($order_id . $total . $this->settings['client_id']);
-        } else {
-            $url .= '?return_kueski=' . md5($order_id . $total . $this->settings['client_id']);
-        }
+        
+        $url = get_home_url();
+        // $url = 'https://ktest-e792f8.ingress-bonde.ewp.live';
+        $encrypted_order_id = WC_Kueski_Gateway_Encryptor::encryptData($order_id, $this->settings['client_id']);
+        $url = $url.'?kp-conciliation&order_id='.$encrypted_order_id.'&payment_status=';
 
         $callbacks = array(
-            'on_success' => $url,
-            'on_reject' => html_entity_decode($order->get_cancel_order_url()),
-            'on_canceled' => html_entity_decode($order->get_cancel_order_url()),
-            'on_failed' => html_entity_decode($order->get_cancel_order_url())
+            'on_success' => $url.'success',
+            'on_reject' => $url.'reject',
+            'on_canceled' => $url.'canceled',
+            'on_failed' => $url.'failed'
         );
 
         return $callbacks;
@@ -195,12 +199,12 @@ class WC_Kueski_Gateway_Order
             if (strlen($item->description) > 128) {
                 $item->description = substr($item->description, 0, 124) . '...';
             }
+            $item->quantity = (int)$values['qty'];
+            $item->price = $rounded_total;
             $item->currency = $currency;
             $item->sku = $product->get_sku();
-            $item->quantity = (int)$values['qty'];
-            $item->tax = $rounded_total_tax;
-            $item->price = $rounded_total;
-
+            // $item->tax = $rounded_total_tax;
+            
             $items[] = $item;
         }
 
@@ -236,15 +240,17 @@ class WC_Kueski_Gateway_Order
         $address_kueski->address = new stdClass;
         $address_kueski->name->name = $order->get_shipping_first_name();
         $address_kueski->name->last = $order->get_shipping_last_name();
-        $address_kueski->address->city = $order->get_shipping_city();
         $address_kueski->address->address = $order->get_shipping_address_1();
-        $address_kueski->address->interior = $order->get_shipping_address_2();
+        if( $order->get_shipping_address_2() != '')
+        {
+            $address_kueski->address->interior = $order->get_shipping_address_2();
+        }
+        $address_kueski->address->city = $order->get_shipping_city();
         $address_kueski->address->state = $order->get_shipping_state();
         $address_kueski->address->zipcode = $order->get_shipping_postcode();
         $address_kueski->address->country = $order->get_shipping_country();
         $address_kueski->phone_number = $order->get_billing_phone();
         $address_kueski->email = $order->get_billing_email();
-        $address_kueski->type = 'HOME';
         $valid_address = $this->validate_object_properties($address_kueski);
 
         if (!$valid_address) {

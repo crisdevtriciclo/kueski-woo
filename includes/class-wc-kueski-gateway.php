@@ -49,7 +49,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         $this->description              = __('<strong>Al pagar con kueski Pay</strong><ul style="margin-left:0;"><li style="list-style:disc !important">Compras ahora y terminas de pagar después</li><li style="list-style:disc !important">Eliges el número de quincenas</li><li style="list-style:disc !important">Puedes comprar en miles de comercios afiliados</li></ul>', 'woocommerce-kueski');
 
         self::$client_id                = (string) $this->get_option('client_id');
-        self::$client_secret            = (string) $this->get_option('client_secret');
         self::$sandbox                  = $this->get_option('sandbox') == 'yes';
         self::$show_debug               = $this->get_option('debug') == 'yes';
         self::$widget_product           = true;
@@ -65,8 +64,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         // New attributes
         $this->supported_currencies = ['MXN'];
         
-        $this->settings['is_sandbox'] = $this->settings['sandbox'] == 'yes';
-        $this->settings['show_debug'] = $this->settings['debug'] == 'yes';
         $settings_object = new WC_Kueski_Gateway_Settings();
         $settings = array_merge($this->settings, $settings_object->get_settings() );
 
@@ -76,7 +73,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
         if ( is_admin() && isset( $_GET['section'] ) && $this->id == $_GET['section'] ) {
             $this->run_admin_validators();
-            
             $this->init_form_fields();
         }
 
@@ -109,7 +105,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
         $merchant_data = $this->api->get_merchant_data();
         
-        if (WC()->cart && $merchant_data != false) {
+        if (WC()->cart && $merchant_data['status'] == "success") {
             $ordertotal = (float)wp_kses_data( WC()->cart->get_cart_contents_total() );
             $min_amount = (float)$merchant_data['data']['merchant_limits']['min_amount'];
             $max_amount =  (float)$merchant_data['data']['merchant_limits']['max_amount'];
@@ -185,12 +181,16 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
             $merchant_data = $this->api->get_merchant_data();
             if($merchant_data != false){
                 $data = $this->order->getOrderPayload($order, $merchant_data);
+                // return array(
+                //     'result'   => 'failure',
+                //     'redirect' => '',
+                // );
+                // exit;
                 if( $data ){
                     $payment = $this->api->createOrder($data);
                 }
             }
         }
-
 
         WC_Kueski_Gateway_Helper::debug(
                     "Payment ". 
@@ -211,19 +211,21 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
         //Set order status
         WC_Kueski_Gateway_Helper::debug("si hay payment");
-        $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'woocommerce-kueski' ));
+        try{
+            $order->update_meta_data('kp_payment_id', $payment->data->payment_id);
+        }catch( Exception $e ){
+            WC_Kueski_Gateway_Helper::debug($e->getMessage());
+        }
         
+
+        $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'woocommerce-kueski' ));
+        WC()->cart->empty_cart();
+        // $order->payment_complete();
+
         return array(
             'result'   => 'success',
             'redirect' => $payment->data->callback_url,
         );
-
-
-        // $order->payment_complete();
-        // return array(
-        //     'result'   => 'failure',
-        //     'redirect' => '',
-        // );
         
     }
 
