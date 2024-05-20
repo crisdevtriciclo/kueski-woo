@@ -72,6 +72,7 @@ class WC_Kueski
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-order.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-conciliator.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-cron-manager.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-rest-api.php';
 
         $this->loader = new WC_Kueski_Gateway_Loader();
         $this->settings = new WC_Kueski_Gateway_Settings();
@@ -107,6 +108,13 @@ class WC_Kueski
         $this->loader->add_action('wp_footer', $plugin_public, 'add_widget_init', 11);
         //Setup endpoints
         $this->loader->add_action('template_redirect', $plugin_public, 'kueski_conciliation_endpoint');
+
+        add_action('init', function(){
+            add_action('rest_api_init', function(){
+                $rest_api = new WC_Kueski_Gateway_RestApi($this->settings);
+                $rest_api->register_endpoints();
+            });
+        });
     }
 
     private function define_cron_jobs(){
