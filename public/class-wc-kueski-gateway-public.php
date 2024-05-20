@@ -83,12 +83,6 @@ class WC_Kueski_Gateway_Public
             
             exit;
         }
-
-        // register_rest_route('kueski/v1', '/conciliation', array(
-        //     'methods' => 'POST',
-        //     'callback' => array($this->conciliator, 'conciliate'),
-        //     'permission_callback' => '__return_true'
-        // ));
     }
 
     public function display_widget($price, $type = 'cart', $name = false)
