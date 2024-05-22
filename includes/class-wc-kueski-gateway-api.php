@@ -2,7 +2,7 @@
 
 class WC_Kueski_Gateway_Api
 {
-    const URL_PRODUCTION = "https://api.kueskipay.com/";
+    const URL_PRODUCTION = "https://woocommerce-middleware-go.production-pay.kueski.com/";
     const URL_SANDBOX = "https://woocommerce-middleware-go.staging-pay.kueski.codes/";
 
     private $settings;
