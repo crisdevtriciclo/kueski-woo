@@ -81,6 +81,6 @@ class WC_Kueski_Gateway_Admin
     }
 
     public function directory_nowrite( $name ) {
-        echo sprintf( '<div class="error"><p><strong>' . __( 'El directorio <code>/wp-content/plugins/woocommerce-kueski/%s</code> del modulo Kueski no es escribible, cambielo a chmod 777.', 'woocommerce-kueski' ) . '</strong></p></div>', $name );
+        echo sprintf( '<div class="error"><p><strong>' . 'El directorio <code>/wp-content/plugins/woocommerce-kueski/%s</code> del modulo Kueski no es escribible, cambielo a chmod 777.' . '</strong></p></div>', $name );
     }
 }
