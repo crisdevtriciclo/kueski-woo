@@ -172,14 +172,14 @@ class WC_Kueski_Gateway_Order
 
             if ((int)$values['variation_id'] > 0) {
                 $product = new WC_Product_Variation($values['variation_id']);
-                $description = trim(strip_tags($product->get_short_description()));
+                $description = trim(wp_strip_all_tags($product->get_short_description()));
                 if (empty($description)) {
                     $product2 = new WC_Product($values['product_id']);
-                    $description = trim(strip_tags($product2->get_short_description()));
+                    $description = trim(wp_strip_all_tags($product2->get_short_description()));
                 }
             } else {
                 $product = new WC_Product($values['product_id']);
-                $description = trim(strip_tags($product->get_short_description()));
+                $description = trim(wp_strip_all_tags($product->get_short_description()));
             }
             $item = new stdClass;
             $item->name = $values['name'];
