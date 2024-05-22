@@ -136,24 +136,8 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         }
     }
 
-    public function check_htaccess()
-    {
-        $path = ABSPATH . '.htaccess';
-        $htaccess = @file_get_contents($path);
-        if (strstr($htaccess, 'HTTP_AUTHORIZATION') === false) {
-            $htaccess = str_ireplace(
-                'RewriteEngine on',
-                "RewriteEngine on\n\nRewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]",
-                $htaccess
-            );
-            @unlink($path);
-            @file_put_contents($path, $htaccess);
-        }
-    }
-
     public function process_admin_options()
     {
-        $this->check_htaccess();
         return parent::process_admin_options();
     }
 
@@ -161,7 +145,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
     {
         $this->form_fields = include plugin_dir_path(dirname(__FILE__)) . 'admin/data-settings-kueski.php';
     }
-
 
     public function process_payment($order_id)
     {
