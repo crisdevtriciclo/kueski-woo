@@ -50,30 +50,14 @@ class WC_Kueski_Gateway_Admin
 
     public function kueski_links_below_title_begin($links)
     {
-        $link_list = array(
-            'settings' => array(
-                "name" => __('Setting', 'woocommerce-kueski'),
-                "classList" => "",
-                "link" => admin_url('admin.php?page=wc-settings&tab=checkout&section=kueski-gateway')
-            )
-        );
-        return $this->kueski_merge_links($links, $link_list, "start");
-    }
-
-    public function kueski_merge_links($old_list, $new_list, $position = "end")
-    {
-        $settings = array();
-        foreach ($new_list as $name => $item) {
-            $target = (array_key_exists("target", $item)) ? $item['target'] : '';
-            $classList = (array_key_exists("classList", $item)) ? $item['classList'] : '';
-            $settings[$name] = sprintf('<a href="%s" target="' . $target . '" class="' . $classList . '">%s</a>', esc_url($item['link'], $this->plugin_name), esc_html__($item['name'], $this->plugin_name));
-        }
-        if ($position !== "start") {
-            // push into $links array at the end
-            return array_merge($old_list, $settings);
-        } else {
-            return array_merge($settings, $old_list);
-        }
+        $url = esc_url( add_query_arg(
+                'page',
+                'kueski-gateway-settings',
+                get_admin_url() . 'admin.php'
+        ));
+        $settings_link = "<a href='$url'>".__('Setting', 'woocommerce-kueski')."</a>";
+        array_unshift($links,$settings_link);
+        return $links;
     }
 
     public function verify_write_directories(){

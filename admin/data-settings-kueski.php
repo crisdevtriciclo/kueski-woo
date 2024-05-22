@@ -9,7 +9,7 @@ $log_url = home_url('/wp-content/plugins/woocommerce-kueski/logs/index.php?token
 
 return array(
     'img' => array(
-        'title' => __('', 'woocommerce-kueski'),
+        'title' => '',
         'type' => 'html',
         'description' => '
 			<a href="https://www.kueskipay.com/para-comercios/como-funciona?utm_source%3Dwocmce%26utm_medium%3Do_web%26utm_campaign%3Dpro_bis_prt__20_2_2023%26utm_term%3Dcnn%26utm_content%3Dnh%23form-registro-merchant&hl=es&sa=D&source=meet" target="_blank">
