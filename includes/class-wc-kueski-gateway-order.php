@@ -50,11 +50,6 @@ class WC_Kueski_Gateway_Order
             $data['shipping'] = $shipping_address;
         }
 
-        // $billing_address = $this->getBillingAddress( $order );
-        // if ($billing_address) {
-        //     $data['billing'] = $billing_address;
-        // }
-
         $callbacks = $this->create_callbacks($order);
         $data['callbacks'] = $callbacks;
 
@@ -76,7 +71,6 @@ class WC_Kueski_Gateway_Order
         $order_id = method_exists($order, 'get_id') ? $order->get_id() : $order->id;
         
         $url = get_home_url();
-        // $url = 'https://ktest-e792f8.ingress-bonde.ewp.live';
         $encrypted_order_id = WC_Kueski_Gateway_Encryptor::encryptData($order_id, $this->settings['client_id']);
         $url = $url.'?kp-conciliation&order_id='.$encrypted_order_id.'&payment_status=';
 
@@ -209,29 +203,6 @@ class WC_Kueski_Gateway_Order
         }
 
         return $items;
-    }
-
-    private function getBillingAddress($order) {
-        $address_kueski = new stdClass;
-        $address_kueski->name = new stdClass;
-        $address_kueski->address = new stdClass;
-        $address_kueski->name->name = $order->get_billing_first_name();
-        $address_kueski->name->last = $order->get_billing_last_name();
-        $address_kueski->address->city = $order->get_billing_city();
-        $address_kueski->address->address = $order->get_billing_address_1();
-        $address_kueski->address->interior = $order->get_billing_address_2();
-        $address_kueski->address->state = $order->get_billing_state();
-        $address_kueski->address->zipcode = $order->get_billing_postcode();
-        $address_kueski->address->country = $order->get_billing_country();
-        $address_kueski->phone_number = $order->get_billing_phone();
-        $address_kueski->email = $order->get_billing_email();
-        $valid_address = $this->validate_object_properties($address_kueski);
-
-        if (!$valid_address) {
-            return false;
-        }
-        
-        return $address_kueski;
     }
 
     private function getShippingAddress($order) {

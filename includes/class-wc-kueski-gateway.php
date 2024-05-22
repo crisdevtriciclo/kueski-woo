@@ -181,11 +181,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
             $merchant_data = $this->api->get_merchant_data();
             if($merchant_data != false){
                 $data = $this->order->getOrderPayload($order, $merchant_data);
-                // return array(
-                //     'result'   => 'failure',
-                //     'redirect' => '',
-                // );
-                // exit;
                 if( $data ){
                     $payment = $this->api->createOrder($data);
                 }
@@ -210,17 +205,14 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         }
 
         //Set order status
-        WC_Kueski_Gateway_Helper::debug("si hay payment");
         try{
             $order->update_meta_data('kp_payment_id', $payment->data->payment_id);
         }catch( Exception $e ){
             WC_Kueski_Gateway_Helper::debug($e->getMessage());
         }
         
-
         $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'woocommerce-kueski' ));
         WC()->cart->empty_cart();
-        // $order->payment_complete();
 
         return array(
             'result'   => 'success',

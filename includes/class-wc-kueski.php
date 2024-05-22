@@ -118,15 +118,6 @@ class WC_Kueski
     }
 
     private function define_cron_jobs(){
-        WC_Kueski_Gateway_Helper::debug('define crons 4');
-
-        // $cron_manager = new WC_Kueski_Gateway_CronManager($this->get_plugin_name(), $this->get_version(), $this->get_settings());
-        // $this->loader->add_filter('cron_schedules', $cron_manager, 'addIntervals');
-        // if ( !wp_next_scheduled( 'isa_add_every_kueski_sync' ) ) {
-        //     wp_schedule_event( time(), 'every_kueski_sync', 'isa_add_every_kueski_sync' );
-        // }
-        // $this->loader->add_action('isa_add_every_kueski_sync', $cron_manager, 'orders_sync');
-
         add_filter( 'cron_schedules', function ( $schedules ) {
                 $schedules['every_kueski_sync'] = array(
                     'interval' => 300,

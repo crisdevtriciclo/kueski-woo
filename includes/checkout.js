@@ -1,8 +1,9 @@
 const kp_settings = window.wc.wcSettings.getSetting( 'kueski-gateway_data', {} );
 const kp_label = window.wp.htmlEntities.decodeEntities( kp_settings.title ) || window.wp.i18n.__( 'Kueski Gateway', 'kueski-gateway' );
 const KPContent = () => {
-return kp_settings.description;
-    //return window.wp.htmlEntities.decodeEntities( kp_settings.description || '' );
+    return wp.element.createElement('div', {
+        dangerouslySetInnerHTML: { __html: kp_settings.description || ''}
+    });
 };
 const Kueski_Gateway = {
     name: 'kueski-gateway',

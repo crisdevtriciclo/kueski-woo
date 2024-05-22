@@ -2,15 +2,16 @@
 
 class WC_Kueski_Gateway_Conciliator
 {
+    private $settings;
     public function conciliate()
     {
         $encoded_order_id = $_GET['order_id'];
         $order_status = $_GET['payment_status'];
 
         $settingsClass = new WC_Kueski_Gateway_Settings();
-        $settings = $settingsClass->get_settings();
-
-        $order_id = WC_Kueski_Gateway_Encryptor::decryptData($encoded_order_id, $settings['client_id']);
+        $this->settings = $settingsClass->get_settings();
+        
+        $order_id = WC_Kueski_Gateway_Encryptor::decryptData($encoded_order_id, $this->settings['client_id']);
         $order = wc_get_order($order_id);
         if ($order) {
             switch ($order_status) {
@@ -39,6 +40,10 @@ class WC_Kueski_Gateway_Conciliator
     {
         $order->add_order_note( __( 'Kueski: Payment approved.', 'woocommerce-kueski' ) );
 		$order->payment_complete();
+        if( $this->settings['mp_completed'] == 'yes' )
+        {
+            $order->update_status( 'completed', __( 'Kueski: Order processed.', 'woocommerce-kueski' ) );
+        }
         $order_received_url = $order->get_checkout_order_received_url();
         wp_redirect($order_received_url);
         exit;
