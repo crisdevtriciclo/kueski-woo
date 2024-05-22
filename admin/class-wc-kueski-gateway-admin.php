@@ -50,12 +50,9 @@ class WC_Kueski_Gateway_Admin
 
     public function kueski_links_below_title_begin($links)
     {
-        $url = esc_url( add_query_arg(
-                'page',
-                'kueski-gateway-settings',
-                get_admin_url() . 'admin.php'
-        ));
+        $url = esc_url(admin_url('admin.php?page=wc-settings&tab=checkout&section=kueski-gateway'));
         $settings_link = "<a href='$url'>".__('Setting', 'woocommerce-kueski')."</a>";
+
         array_unshift($links,$settings_link);
         return $links;
     }
