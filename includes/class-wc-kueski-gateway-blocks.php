@@ -35,6 +35,11 @@ final class WC_Kueski_Gateway_Blocks extends AbstractPaymentMethodType {
             wp_set_script_translations( 'kueski-gateway-blocks-integration');
             
         }
+        wp_localize_script('kueski-gateway-blocks-integration','kueski-gateway_data',[
+            'title' => $this->gateway->title,
+            'description' => $this->gateway->description,
+            'supports' => isset($this->settings['supports'])?$this->settings['supports']:[]
+        ]);
         return [ 'kueski-gateway-blocks-integration' ];
     }
 
