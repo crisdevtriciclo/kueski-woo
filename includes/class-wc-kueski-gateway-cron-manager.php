@@ -73,13 +73,13 @@ class WC_Kueski_Gateway_CronManager
                 }
 
                 if( $status == 'approved'){
-                    $order->add_order_note( __( 'Kueski: Payment approved.', 'woocommerce-kueski' ) );
+                    $order->add_order_note( __( 'Kueski: Payment approved.', 'kueski-gateway' ) );
                     $order->payment_complete();
                 }else{
                     if( $new_status != '' ){
                         $payment_title = $order->get_payment_method();
                         if( $payment_title == 'kueski-gateway' ){
-                            $order->update_status( $new_status, __( 'Kueski: Transacción cancelada.', 'woocommerce-kueski' ) );
+                            $order->update_status( $new_status, __( 'Kueski: Transacción cancelada.', 'kueski-gateway' ) );
                             wc_add_notice(__('Tu pedido ha sido cancelado.', 'text-domain'));
                         }
                     }

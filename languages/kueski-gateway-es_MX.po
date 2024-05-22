@@ -13,7 +13,7 @@ msgstr ""
 "X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: woocommerce-kueski.php\n"
+"X-Poedit-WPHeader: kueski-gateway.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
 "esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
@@ -125,10 +125,10 @@ msgstr "El Public Key o Secret Key son inválidos. %s"
 #: includes/class-wc-kueski-gateway.php:949
 #, php-format
 msgid ""
-"El directorio <code>/wp-content/plugins/woocommerce-kueski/%s</code> del "
+"El directorio <code>/wp-content/plugins/kueski-gateway/%s</code> del "
 "modulo Kueski no es escribible, cambielo a chmod 777."
 msgstr ""
-"El directorio <code>/wp-content/plugins/woocommerce-kueski/%s</code> del "
+"El directorio <code>/wp-content/plugins/kueski-gateway/%s</code> del "
 "modulo Kueski no es escribible, cámbielo a chmod 777."
 
 #: includes/class-wc-kueski-gateway.php:964
@@ -223,22 +223,22 @@ msgstr "Modo Debug"
 msgid "Enable Debug file in the directory"
 msgstr "Habilite el archivo de depuración en el directorio"
 
-#: woocommerce-kueski.php:115
+#: kueski-gateway.php:115
 #, php-format
 msgid "WooCommerce Kueski Gateway depends on the last version of %s to work!"
 msgstr ""
 "¡WooCommerce Kueski Gateway depende de la última versión de %s para "
 "funcionar!"
 
-#: woocommerce-kueski.php:115
+#: kueski-gateway.php:115
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: woocommerce-kueski.php:151
+#: kueski-gateway.php:151
 msgid "Kueski Information"
 msgstr "Información de Kueski"
 
-#: woocommerce-kueski.php:157
+#: kueski-gateway.php:157
 msgid "Setting"
 msgstr "Configuración"
 

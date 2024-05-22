@@ -51,7 +51,7 @@ class WC_Kueski_Gateway_Admin
     public function kueski_links_below_title_begin($links)
     {
         $url = esc_url(admin_url('admin.php?page=wc-settings&tab=checkout&section=kueski-gateway'));
-        $settings_link = "<a href='$url'>".__('Setting', 'woocommerce-kueski')."</a>";
+        $settings_link = "<a href='$url'>".__('Setting', 'kueski-gateway')."</a>";
 
         array_unshift($links,$settings_link);
         return $links;
@@ -78,6 +78,6 @@ class WC_Kueski_Gateway_Admin
     }
 
     public function directory_nowrite( $name ) {
-        echo sprintf( '<div class="error"><p><strong>' . 'El directorio <code>/wp-content/plugins/woocommerce-kueski/%s</code> del modulo Kueski no es escribible, cambielo a chmod 777.' . '</strong></p></div>', $name );
+        echo sprintf( '<div class="error"><p><strong>' . 'El directorio <code>/wp-content/plugins/kueski-gateway/%s</code> del modulo Kueski no es escribible, cambielo a chmod 777.' . '</strong></p></div>', $name );
     }
 }
