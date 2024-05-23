@@ -88,8 +88,8 @@ class WC_Kueski_Gateway_Public
     public function display_widget($price, $type = 'cart', $name = false)
     {
         $price = (int)($price * 100.0);
-        $cdn = $this->settings['sandbox'] ? 'sandbox-' : '';
-        $sandbox = $this->settings['sandbox'] ? '&sandbox=true' : '';
+        $cdn = $this->settings['is_sandbox'] ? 'sandbox-' : '';
+        $sandbox = $this->settings['is_sandbox'] ? '&sandbox=true' : '';
         $client_id = $this->settings['client_id'];
         if ($type == 'product') {
             $color_schema = $this->settings['color_scheme'];
