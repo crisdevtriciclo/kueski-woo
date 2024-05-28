@@ -17,7 +17,7 @@ final class WC_Kueski_Gateway_Blocks extends AbstractPaymentMethodType {
     }
 
     public function get_payment_method_script_handles() {
-
+        $version = defined('WC_KUESKI_VERSION') ? WC_KUESKI_VERSION : '1.0.0';
         wp_register_script(
             'kueski-gateway-blocks-integration',
             plugin_dir_url(__FILE__) . 'checkout.js',
@@ -28,7 +28,7 @@ final class WC_Kueski_Gateway_Blocks extends AbstractPaymentMethodType {
                 'wp-html-entities',
                 'wp-i18n',
             ],
-            null,
+            $version,
             true
         );
         if( function_exists( 'wp_set_script_translations' ) ) {            
