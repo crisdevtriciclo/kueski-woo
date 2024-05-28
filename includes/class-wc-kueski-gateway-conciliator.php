@@ -38,11 +38,11 @@ class WC_Kueski_Gateway_Conciliator
 
     private function completeOrder($order)
     {
-        $order->add_order_note( __( 'Kueski: Payment approved.', 'woocommerce-kueski' ) );
+        $order->add_order_note( __( 'Kueski: Payment approved.', 'kueski-gateway' ) );
 		$order->payment_complete();
         if( $this->settings['mp_completed'] == 'yes' )
         {
-            $order->update_status( 'completed', __( 'Kueski: Order processed.', 'woocommerce-kueski' ) );
+            $order->update_status( 'completed', __( 'Kueski: Order processed.', 'kueski-gateway' ) );
         }
         $order_received_url = $order->get_checkout_order_received_url();
         wp_redirect($order_received_url);

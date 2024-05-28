@@ -42,11 +42,11 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
     {
         $this->id                       = 'kueski-gateway';
         $this->icon                     = apply_filters('woocommerce_kueski_icon', plugins_url('images/kueski.png', plugin_dir_path(__FILE__)));
-        $this->method_title             = __('Kueski', 'woocommerce-kueski');
-        $this->method_description       = __('Kueski Gateway Description', 'woocommerce-kueski');
+        $this->method_title             = __('Kueski', 'kueski-gateway');
+        $this->method_description       = __('Kueski Gateway Description', 'kueski-gateway');
 
-        $this->title                    = __('Elige cuántas quincenas, sin tarjeta de crédito.', 'woocommerce-kueski');
-        $this->description              = __('<strong>Al pagar con kueski Pay</strong><ul style="margin-left:0;"><li style="list-style:disc !important">Compras ahora y terminas de pagar después</li><li style="list-style:disc !important">Eliges el número de quincenas</li><li style="list-style:disc !important">Puedes comprar en miles de comercios afiliados</li></ul>', 'woocommerce-kueski');
+        $this->title                    = __('Elige cuántas quincenas, sin tarjeta de crédito.', 'kueski-gateway');
+        $this->description              = __('<strong>Al pagar con kueski Pay</strong><ul style="margin-left:0;"><li style="list-style:disc !important">Compras ahora y terminas de pagar después</li><li style="list-style:disc !important">Eliges el número de quincenas</li><li style="list-style:disc !important">Puedes comprar en miles de comercios afiliados</li></ul>', 'kueski-gateway');
 
         self::$client_id                = (string) $this->get_option('client_id');
         self::$sandbox                  = $this->get_option('sandbox') == 'yes';
@@ -136,24 +136,8 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         }
     }
 
-    public function check_htaccess()
-    {
-        $path = ABSPATH . '.htaccess';
-        $htaccess = @file_get_contents($path);
-        if (strstr($htaccess, 'HTTP_AUTHORIZATION') === false) {
-            $htaccess = str_ireplace(
-                'RewriteEngine on',
-                "RewriteEngine on\n\nRewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]",
-                $htaccess
-            );
-            @unlink($path);
-            @file_put_contents($path, $htaccess);
-        }
-    }
-
     public function process_admin_options()
     {
-        $this->check_htaccess();
         return parent::process_admin_options();
     }
 
@@ -161,7 +145,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
     {
         $this->form_fields = include plugin_dir_path(dirname(__FILE__)) . 'admin/data-settings-kueski.php';
     }
-
 
     public function process_payment($order_id)
     {
@@ -211,7 +194,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
             WC_Kueski_Gateway_Helper::debug($e->getMessage());
         }
         
-        $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'woocommerce-kueski' ));
+        $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'kueski-gateway' ));
         WC()->cart->empty_cart();
 
         return array(

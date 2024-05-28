@@ -8,7 +8,7 @@
  * Author URI: https://www.kueski.com/
  * Version: 2.0.0
  * License: Commercial use allowed (Non-assignable & non-transferable), can modify source-code but cannot distribute modifications (derivative works).
- * Text Domain: woocommerce-kueski
+ * Text Domain: kueski-gateway
  * Domain Path: /languages/
  * Requires at least: 6.1
  * Tested up to: 6.4.3

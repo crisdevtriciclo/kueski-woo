@@ -5,77 +5,77 @@ if (defined('PHP_SESSION_NONE') && session_id() == PHP_SESSION_NONE || session_i
 $color_schema = array("black" => "Negro", "white" => "Blanco");
 $font_size = array("12" => "12", "14" => "14", "16" => "16");
 $text_aling = array("left" => "Izquierda", "right" => "Derecha");
-$log_url = home_url('/wp-content/plugins/woocommerce-kueski/logs/index.php?token=' . md5($_SERVER['HTTP_HOST'] . gmdate('Ymd') . session_id()));
+$log_url = home_url('/wp-content/plugins/kueski-gateway/logs/index.php?token=' . md5($_SERVER['HTTP_HOST'] . gmdate('Ymd') . session_id()));
 
 return array(
     'img' => array(
-        'title' => __('', 'woocommerce-kueski'),
+        'title' => '',
         'type' => 'html',
         'description' => '
 			<a href="https://www.kueskipay.com/para-comercios/como-funciona?utm_source%3Dwocmce%26utm_medium%3Do_web%26utm_campaign%3Dpro_bis_prt__20_2_2023%26utm_term%3Dcnn%26utm_content%3Dnh%23form-registro-merchant&hl=es&sa=D&source=meet" target="_blank">
-				<img style="max-width:100%;" src="/wp-content/plugins/woocommerce-kueski/images/KP_WooCommerce_banner.jpg" >
+				<img style="max-width:100%;" src="/wp-content/plugins/kueski-gateway/images/KP_WooCommerce_banner.jpg" >
 			</a>',
     ),
     'enabled' => array(
-        'title' => __('Activate', 'woocommerce-kueski'),
+        'title' => __('Activate', 'kueski-gateway'),
         'type' => 'checkbox',
-        'label' => __('Activate Kueski', 'woocommerce-kueski'),
+        'label' => __('Activate Kueski', 'kueski-gateway'),
         'default' => 'yes',
     ),
     'client_id' => array(
-        'title' => __('Kueski API Key', 'woocommerce-kueski'),
+        'title' => __('Kueski API Key', 'kueski-gateway'),
         'type' => 'text',
-        'description' => __('Input the Public Key of Kueski.', 'woocommerce-kueski'),
+        'description' => __('Input the Public Key of Kueski.', 'kueski-gateway'),
         'default' => '',
     ),
     'mp_completed' => array(
-        'title' => __('Leave orders with payment Accepted in Completed', 'woocommerce-kueski'),
+        'title' => __('Leave orders with payment Accepted in Completed', 'kueski-gateway'),
         'type' => 'checkbox',
-        'label' => __('Active', 'woocommerce-kueski'),
+        'label' => __('Active', 'kueski-gateway'),
         'default' => 'no',
-        'description' => __('When the payment is approved, the order in WooCommerce will not remain in Processing but in Completed.', 'woocommerce-kueski'),
+        'description' => __('When the payment is approved, the order in WooCommerce will not remain in Processing but in Completed.', 'kueski-gateway'),
     ),
     'sandbox' => array(
-        'title' => __('Sandbox Mode', 'woocommerce-kueski'),
+        'title' => __('Sandbox Mode', 'kueski-gateway'),
         'type' => 'checkbox',
-        'label' => __('In Sandbox mode you must change the credentials to those of a Sandbox project.', 'woocommerce-kueski'),
+        'label' => __('In Sandbox mode you must change the credentials to those of a Sandbox project.', 'kueski-gateway'),
         'default' => 'yes',
     ),
     'debug' => array(
-        'title' => __('Debug Mode', 'woocommerce-kueski'),
+        'title' => __('Debug Mode', 'kueski-gateway'),
         'type' => 'checkbox',
-        'label' => __('Enable Debug file in the directory', 'woocommerce-kueski') .
-            ' <a href="' . $log_url . '" target="_blank">/wp-content/plugins/woocommerce-kueski/logs/</a>.',
+        'label' => __('Enable Debug file in the directory', 'kueski-gateway') .
+            ' <a href="' . $log_url . '" target="_blank">/wp-content/plugins/kueski-gateway/logs/</a>.',
         'default' => 'yes',
     ),
     'color_scheme' => array(
-        'title' => __('Color del widget producto', 'woocommerce-kueski'),
+        'title' => __('Color del widget producto', 'kueski-gateway'),
         'type' => 'select',
         'options' => $color_schema,
-        'description' => __('Selecciona el color del widget en la página de producto', 'woocommerce-kueski'),
+        'description' => __('Selecciona el color del widget en la página de producto', 'kueski-gateway'),
     ),
     'color_scheme_cart' => array(
-        'title' => __('Color del widget carrito', 'woocommerce-kueski'),
+        'title' => __('Color del widget carrito', 'kueski-gateway'),
         'type' => 'select',
         'options' => $color_schema,
-        'description' => __('Selecciona el color del widget en el carrito', 'woocommerce-kueski'),
+        'description' => __('Selecciona el color del widget en el carrito', 'kueski-gateway'),
     ),
     'color_scheme_checkout' => array(
-        'title' => __('Color del widget checkout', 'woocommerce-kueski'),
+        'title' => __('Color del widget checkout', 'kueski-gateway'),
         'type' => 'select',
         'options' => $color_schema,
-        'description' => __('Selecciona el color del widget en el checkout', 'woocommerce-kueski'),
+        'description' => __('Selecciona el color del widget en el checkout', 'kueski-gateway'),
     ),
     'font_size' => array(
-        'title' => __('Tamaño de la fuente', 'woocommerce-kueski'),
+        'title' => __('Tamaño de la fuente', 'kueski-gateway'),
         'type' => 'select',
         'options' => $font_size,
-        'description' => __('Selecciona el tamaño de fuente del widget.', 'woocommerce-kueski'),
+        'description' => __('Selecciona el tamaño de fuente del widget.', 'kueski-gateway'),
     ),
     'text_align' => array(
-        'title' => __('Alineación del texto', 'woocommerce-kueski'),
+        'title' => __('Alineación del texto', 'kueski-gateway'),
         'type' => 'select',
         'options' => $text_aling,
-        'description' => __('Selecciona la alineación del texto.', 'woocommerce-kueski'),
+        'description' => __('Selecciona la alineación del texto.', 'kueski-gateway'),
     ),
 );

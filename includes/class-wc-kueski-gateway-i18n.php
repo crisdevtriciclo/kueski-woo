@@ -13,7 +13,7 @@ class WC_Kueski_Gateway_i18n
     protected $locale;
     public function __construct()
     {
-        $this->locale = apply_filters('plugin_locale', get_locale(), 'woocommerce-kueski');
+        $this->locale = apply_filters('plugin_locale', get_locale(), 'kueski-gateway');
     }
     /**
      * Load the plugin text domain for translation.
@@ -22,12 +22,12 @@ class WC_Kueski_Gateway_i18n
     {
 
         load_textdomain(
-            'woocommerce-kueski',
-            dirname(plugin_basename(__FILE__)) . '/languages/woocommerce-kueski-' . $this->locale . '.mo'
+            'kueski-gateway',
+            dirname(plugin_basename(__FILE__)) . '/languages/kueski-gateway-' . $this->locale . '.mo'
         );
 
         load_plugin_textdomain(
-            'woocommerce-kueski',
+            'kueski-gateway',
             false,
             dirname(plugin_basename(__FILE__)) . '/languages/'
         );
@@ -37,16 +37,16 @@ class WC_Kueski_Gateway_i18n
     {
 
         if (
-            !file_exists(trailingslashit(WP_LANG_DIR) . 'plugins/woocommerce-kueski-' . $this->locale . '.mo') &&
-            file_exists(dirname(plugin_basename(__FILE__)) . '/languages/woocommerce-kueski-' . $this->locale . '.mo')
+            !file_exists(trailingslashit(WP_LANG_DIR) . 'plugins/kueski-gateway-' . $this->locale . '.mo') &&
+            file_exists(dirname(plugin_basename(__FILE__)) . '/languages/kueski-gateway-' . $this->locale . '.mo')
         ) {
             @copy(
-                dirname(plugin_basename(__FILE__)) . '/languages/woocommerce-kueski-' . $this->locale . '.mo',
-                trailingslashit(WP_LANG_DIR) . 'plugins/woocommerce-kueski-' . $this->locale . '.mo'
+                dirname(plugin_basename(__FILE__)) . '/languages/kueski-gateway-' . $this->locale . '.mo',
+                trailingslashit(WP_LANG_DIR) . 'plugins/kueski-gateway-' . $this->locale . '.mo'
             );
             @copy(
-                dirname(plugin_basename(__FILE__)) . '/languages/woocommerce-kueski-' . $this->locale . '.po',
-                trailingslashit(WP_LANG_DIR) . 'plugins/woocommerce-kueski-' . $this->locale . '.po'
+                dirname(plugin_basename(__FILE__)) . '/languages/kueski-gateway-' . $this->locale . '.po',
+                trailingslashit(WP_LANG_DIR) . 'plugins/kueski-gateway-' . $this->locale . '.po'
             );
         }
     }
