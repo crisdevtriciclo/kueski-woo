@@ -195,8 +195,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         }
         
         $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'kueski-gateway' ));
-        WC()->cart->empty_cart();
-
+        
         return array(
             'result'   => 'success',
             'redirect' => $payment->data->callback_url,
