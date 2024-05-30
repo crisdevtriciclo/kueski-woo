@@ -16,14 +16,15 @@ class WC_Kueski_Gateway_CronManager
     }
 
     public function addIntervals( $schedules ){
-        $schedules['every_kueski_sync'] = array(
+        $schedules['every_kueski_delete_logs'] = array(
             'interval' => 60,
-            'display'  => __( 'Once Every 5min' ),
+            'display'  => __( 'Once Every 1min' ),
         );
         return $schedules;
     }
     
     public function ordersSync(){
+        WC_Kueski_Gateway_Helper::debug('Order sync');
         $args = array(
             'payment_method' => 'kueski-gateway',
             'status' => 'pending',
@@ -88,6 +89,33 @@ class WC_Kueski_Gateway_CronManager
 
         }
 
+    }
+
+    public function removeOldLogs(){
+        // Load WP_Filesystem
+        if( ! function_exists('wp_handle_upload') ){
+            require_once( ABSPATH . 'wp-admin/includes/file.php' );
+        }
+        WP_Filesystem();
+        global $wp_filesystem;
+        if( empty( $wp_filesystem ) ){
+            require_once( ABSPATH . 'wp-admin/includes/file.php' );
+            WP_Filesystem();
+        }
+
+        $now = new DateTime('now', new DateTimeZone('America/Mexico_City'));
+        $past = clone $now;
+        $past->modify('-10 days');
+
+        $file_path = dirname(__FILE__) . '/../logs/';
+        $file_path .= $past->format('Y-m');
+        $file_path .= '/log-'.$past->format('Y-m-d').'.log';
+
+        if( $wp_filesystem->exists( $file_path )){
+            $wp_filesystem->delete( $file_path );
+        }
+
+        return true;
     }
     
     public function activate(){
