@@ -24,7 +24,6 @@ class WC_Kueski_Gateway_CronManager
     }
     
     public function ordersSync(){
-        WC_Kueski_Gateway_Helper::debug('Order sync');
         $args = array(
             'payment_method' => 'kueski-gateway',
             'status' => 'pending',
