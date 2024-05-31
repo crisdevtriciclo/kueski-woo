@@ -84,7 +84,7 @@ class WC_Kueski_Gateway_Conciliator
         $method_is_kueski = $this->validatePaymentMethod($order);
         $status_is_valid = $this->validateStatus($order, $status);
         if( !$method_is_kueski || !$status_is_valid){
-            wc_add_notice(__($message, 'kueski-gateway'), 'error');
+            wc_add_notice(esc_attr($message), 'error');
             $this->goToCart();
         }
 
