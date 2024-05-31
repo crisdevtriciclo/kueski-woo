@@ -221,7 +221,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
                 <label for="<?php echo esc_attr($field_key); ?>"><?php echo wp_kses_post($data['title']); ?></label>
             </th>
             <td class="forminp">
-                <?php echo esc_html($data['description']); ?>
+                <?php echo wp_kses_post($data['description']); ?>
             </td>
         </tr>
 <?php
