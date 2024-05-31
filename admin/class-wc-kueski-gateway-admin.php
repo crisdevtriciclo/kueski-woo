@@ -111,7 +111,7 @@ class WC_Kueski_Gateway_Admin
                 return;
             }
             $month_url = admin_url('admin-post.php?action=kp_display_logs&nonce='.wp_create_nonce('kp_display_logs_nonce'));
-            echo '<a href="'.$month_url.'">Volver a la lista Mes/año</a><br><br>';
+            echo '<a href="'.esc_attr($month_url).'">Volver a la lista Mes/año</a><br><br>';
 
             $url = admin_url('admin-post.php?action=kp_download_logs&nonce='.wp_create_nonce('kp_display_logs_nonce'));
             echo "<b>Seleccione el día que deseas examinar:</b><br />";
@@ -165,7 +165,7 @@ class WC_Kueski_Gateway_Admin
             header('Content_lenght: ' . $wp_filesystem->size($zip_file));
 
             $zip_content = $wp_filesystem->get_contents( $zip_file );
-            echo $zip_content;
+            echo wp_kses_post($zip_content);
             $wp_filesystem->delete( $zip_file );
         }
     }
