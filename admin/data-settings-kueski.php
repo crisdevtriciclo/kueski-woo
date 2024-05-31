@@ -5,8 +5,7 @@ if (defined('PHP_SESSION_NONE') && session_id() == PHP_SESSION_NONE || session_i
 $color_schema = array("black" => "Negro", "white" => "Blanco");
 $font_size = array("12" => "12", "14" => "14", "16" => "16");
 $text_aling = array("left" => "Izquierda", "right" => "Derecha");
-$log_url = home_url('/wp-content/plugins/kueski-gateway/logs/index.php?token=' . md5($_SERVER['HTTP_HOST'] . gmdate('Ymd') . session_id()));
-
+$log_url = admin_url('admin-post.php?action=kp_display_logs&nonce='.wp_create_nonce('kp_display_logs_nonce'));
 return array(
     'img' => array(
         'title' => '',
@@ -45,7 +44,7 @@ return array(
         'title' => __('Debug Mode', 'kueski-gateway'),
         'type' => 'checkbox',
         'label' => __('Enable Debug file in the directory', 'kueski-gateway') .
-            ' <a href="' . $log_url . '" target="_blank">/wp-content/plugins/kueski-gateway/logs/</a>.',
+            ' <a href="' . $log_url . '" target="_blank">Descargar logs</a>.',
         'default' => 'yes',
     ),
     'color_scheme' => array(
