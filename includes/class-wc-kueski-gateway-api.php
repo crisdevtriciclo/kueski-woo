@@ -194,7 +194,6 @@ class WC_Kueski_Gateway_Api
         $seed = rand(1,100);
         $id = (int)$month * $seed;
         $identifier = 'KPWP'.$year.$month.'-'.$id;
-        WC_Kueski_Gateway_Helper::debug('kp-identifier: ' . $identifier);
         
         return $identifier;
     }
