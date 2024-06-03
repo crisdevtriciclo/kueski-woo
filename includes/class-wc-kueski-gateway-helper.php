@@ -95,4 +95,9 @@ class WC_Kueski_Gateway_Helper
 
         return $is_mobile;
     }
+
+    static public function wp_version_6_or_higher(){
+        $wp_version = get_bloginfo('version');
+        return version_compare($wp_version, '6.0', '>=');
+    }
 }

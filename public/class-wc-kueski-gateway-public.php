@@ -102,7 +102,6 @@ class WC_Kueski_Gateway_Public
         $text_aling = $this->settings['text_align'];
 ?> 
         <div class="row">
-            el widget 1
             <div class="col-md-12" class="woo-kueskipay-widget">
                 <kueskipay-widget 
                     data-kpay-widget-amount="<?php echo esc_attr($price); ?>" 

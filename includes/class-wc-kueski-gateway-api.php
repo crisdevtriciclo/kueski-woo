@@ -1,5 +1,7 @@
 <?php
 
+use WpOrg\Requests\Requests;
+
 class WC_Kueski_Gateway_Api
 {
     const URL_PRODUCTION = "https://woocommerce-middleware-go.production-pay.kueski.com/";
@@ -10,6 +12,16 @@ class WC_Kueski_Gateway_Api
 
     public function __construct($settings)
     {
+        if(WC_Kueski_Gateway_Helper::wp_version_6_or_higher()){
+            if (!class_exists('WpOrg\Requests\Requests')) {
+                require_once ABSPATH . WPINC . '/class-requests.php';
+            }
+        }else{
+            if (!class_exists('Requests')) {
+                require_once ABSPATH . WPINC . '/class-requests.php';
+            }
+        }
+        
         $this->settings = $settings;
     }
 
@@ -68,6 +80,40 @@ class WC_Kueski_Gateway_Api
         return json_decode($result, true);
     }
 
+    public function wp_validate_keys(){
+        $base_url = $this->getUrl() . "api/v1/merchant/validate-keys?api_key=" . $this->settings['client_id'];
+        $user_agent = $_SERVER['HTTP_USER_AGENT'];
+        $kp_identifier = $this->getKpIdentifier();
+
+        $headers = array(
+                'kp-identifier' => $kp_identifier,
+                // 'Cache-Control' => 'no-cache',
+                'Content-Type' => 'application/json',
+                'Connection' => 'keep-alive',
+                'User-Agent' => $user_agent
+        );
+
+        $options = array(
+            'timeout' => 120,
+            'connect_timeout' => 0,
+            'follow_redirects' => true,
+            'max_redirects' => 10,
+        );
+
+        try{
+            $response = Requests::get($base_url, $headers, $options);
+            if( $response->status_code == 200 ){
+                return json_decode($response->body, true);
+            }else{
+                return false;
+            }
+        } catch (Exception $e){
+            echo 'Error: '. $e->getMessage();
+            return false;
+        }
+
+        return false;
+    }
 
     public function createOrder($arr_order) {
         
@@ -177,7 +223,7 @@ class WC_Kueski_Gateway_Api
         }
 
         try {
-            $response = $this->validate_keys();
+            $response = $this->wp_validate_keys();
             $response['time'] = time();
             $this->set_metadata(0, $cache_id, $response);
         } catch (Exception $e) {
