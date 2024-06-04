@@ -71,6 +71,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         $this->api = new WC_Kueski_Gateway_Api($settings);
         $this->order = new WC_Kueski_Gateway_Order($settings);
 
+        wp_verify_nonce( $_GET['nonce'], 'kp_in_config_nonce');
         if ( is_admin() && isset( $_GET['section'] ) && $this->id == $_GET['section'] ) {
             $this->run_admin_validators();
             $this->init_form_fields();
@@ -123,12 +124,10 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
     protected function run_admin_validators()
     {
-        if (is_admin() && isset($_GET['section']) && $this->id == $_GET['section']) {
-            $is_available = $this->api->wp_validate_keys();
-            if( !$is_available ){
-                add_action('admin_notices', array($this, 'client_secret_invalid_message'));
-            }
-        }
+        $is_available = $this->api->wp_validate_keys();
+        if( !$is_available ){
+            add_action('admin_notices', array($this, 'client_secret_invalid_message'));
+        }   
     }
 
     public function process_admin_options()
