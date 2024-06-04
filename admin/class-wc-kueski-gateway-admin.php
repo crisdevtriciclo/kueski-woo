@@ -58,15 +58,27 @@ class WC_Kueski_Gateway_Admin
     }
 
     public function verify_write_directories(){
-        $dt1 = dirname(__FILE__) . '/../includes/.test.txt';
-        $dt3 = dirname(__FILE__) . '/../logs/.test.txt';
+        if( ! function_exists('request_filesystem_credentials') ){
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+        }
+        $credentials = request_filesystem_credentials( site_url() );
 
-        if(!is_writable(dirname($dt1))){
+        if( ! WP_Filesystem( $credentials ) ) {
+            return;
+        }
+        global $wp_filesystem;
+
+        $dt1 = dirname(__FILE__) . '/../includes/';
+        $dt3 = dirname(__FILE__) . '/../logs/';
+
+        if(!$wp_filesystem->is_writable(dirname($dt1))){
             add_action('admin_notices', array($this, 'directory_includes_nowrite'));
         }
-        if(!is_writable(dirname($dt1))){
+        if(!$wp_filesystem->is_writable(dirname($dt3))){
             add_action('admin_notices', array($this, 'directory_logs_nowrite'));
         }
+        
+        return;
     }
 
     public function display_logs(){
