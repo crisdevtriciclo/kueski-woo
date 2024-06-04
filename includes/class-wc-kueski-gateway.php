@@ -149,22 +149,15 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         $success = false;
         $order = wc_get_order($order_id);
         $currency = get_woocommerce_currency();
-			
-        $payment = $this->api->get_metadata(
-            $order_id,
-            'payment_data'
-        );
         
-        if( !$payment ){
-            $merchant_data = $this->api->get_merchant_data();
-            if($merchant_data != false){
-                $data = $this->order->getOrderPayload($order, $merchant_data);
-                if( $data ){
-                    $payment = $this->api->wp_create_order($data);
-                }
+        $merchant_data = $this->api->get_merchant_data();
+        if($merchant_data != false){
+            $data = $this->order->getOrderPayload($order, $merchant_data);
+            if( $data ){
+                $payment = $this->api->wp_create_order($data);
             }
         }
-
+        
         WC_Kueski_Gateway_Helper::debug(
                     "Payment ". 
                     WC_Kueski_Gateway_Helper::serialize($payment)
