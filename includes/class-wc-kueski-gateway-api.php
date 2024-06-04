@@ -150,7 +150,7 @@ class WC_Kueski_Gateway_Api
         $api_key = $this->settings['client_id'];
 
         $fields = array('order_ids' => $order_ids);
-        $post = json_encode($fields);
+        $post = wp_json_encode($fields);
 
         $user_agent = $_SERVER['HTTP_USER_AGENT'];
         $headers = array(
@@ -229,7 +229,7 @@ class WC_Kueski_Gateway_Api
         $date = new DateTime();
         $year = $date->format('y');
         $month = $date->format('m');
-        $seed = rand(1,100);
+        $seed = wp_rand(1,100);
         $id = (int)$month * $seed;
         $identifier = 'KPWP'.$year.$month.'-'.$id;
         
