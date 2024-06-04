@@ -115,6 +115,63 @@ class WC_Kueski_Gateway_Api
         return false;
     }
 
+    public function wp_create_order($arr_order){
+        $url = $this->getUrl() . "api/v1/order/create";
+        $source = WC_Kueski_Gateway_Helper::is_mobile() ? 'mobile' : 'web';
+        $post = wp_json_encode($arr_order);
+
+        $user_agent = $_SERVER['HTTP_USER_AGENT'];
+        $headers = array(
+            'Authorization' => 'Bearer ' . $this->settings['client_id'],
+            'Content-Length' => strlen($post),
+            'Content-Type' => 'application/json',
+            'Connection' => 'keep-alive',
+            'User-Agent' => $user_agent,
+            'kp-identifier' => $this->getKpIdentifier(),
+            'kp-name' => $this->settings['kp_name'],
+            'kp-version' => $this->settings['kp_version'],
+            'kp-source' => $source,
+            'kp-trigger' => 'rendered_button',
+            'kp-wp-version' => get_bloginfo('version'),
+            'kp-wc-version' => $this->getWcVersion(),
+            'kp-php-version' => PHP_VERSION
+        );
+
+        $options = array(
+            'timeout' => 120,
+            'connect_timeout' => 0,
+            'follow_redirects' => true,
+            'max_redirects' => 10,
+        );
+
+        WC_Kueski_Gateway_Helper::debug(
+                        "createOrder RAW[".$url . "]:\n\n".
+                        WC_Kueski_Gateway_Helper::serialize($headers).
+                        "\n\n$post\n"
+                        );
+
+        try {
+            $response = Requests::post($url, $headers, $post, $options);
+
+            WC_Kueski_Gateway_Helper::debug("createOrder RAW RESPONSE:\n\n".$response->body);
+            $status_code = $response->status_code;
+            return json_decode( $response->body );            
+        } catch ( Exception $e) {
+            $error_msg = $e->getMessage();
+            WC_Kueski_Gateway_Helper::error("Curl CreateOrder: " . $error_msg);
+            $result = (object) array(
+                'status' => 'fail',
+                'message' => $error_msg
+            );
+            return $result;
+        }
+
+        $result = (object) array(
+            'status' => 'fail',
+            'message' => 'Error inesperado'
+        );
+    }
+
     public function createOrder($arr_order) {
         
 		$ch = curl_init();
@@ -159,6 +216,7 @@ class WC_Kueski_Gateway_Api
 
             return $result;
         }
+
         curl_close($ch);
         
         return json_decode($result);

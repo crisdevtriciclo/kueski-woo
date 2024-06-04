@@ -40,7 +40,8 @@ class WC_Kueski_Gateway_Order
                     'subtotal' => (float)$details['total_item_amount'],
                     'shipping' => (float)$details['shipping'],
                     'tax' => (float)$details['order_tax'],
-                    // "handling_fee" => (float)$details['discounts'],
+                    'handling_fee' => (float)$details['discounts'],
+                    'discount' => (float)$details['discounts']
                 )
             ),
         );

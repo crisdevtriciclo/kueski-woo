@@ -165,7 +165,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
             if($merchant_data != false){
                 $data = $this->order->getOrderPayload($order, $merchant_data);
                 if( $data ){
-                    $payment = $this->api->createOrder($data);
+                    $payment = $this->api->wp_create_order($data);
                 }
             }
         }
@@ -174,12 +174,11 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
                     "Payment ". 
                     WC_Kueski_Gateway_Helper::serialize($payment)
                 );
-
-
+        
         if($payment->status != "success" ){
-            wc_add_notice("Error de Kueski: ", $payment->message);
+            wc_add_notice("Error de Kueski: ", $payment->data->errors);
             WC_Kueski_Gateway_Helper::error(
-                "Create Order: ".$payment->message
+                "Create Order: ".$payment->data->errors
             );
             return array(
                 'result'   => 'failure',
