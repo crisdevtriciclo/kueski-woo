@@ -39,7 +39,7 @@ class WC_Kueski_Gateway_Helper
             }
         }
         $header = "\n----- " . $now->format('Y-m-d H:i:s') . " -----\n";
-        $new_content = $header . $message . '\n';
+        $new_content = $header . $message . "\n";
         $updated_content = $current_content . $new_content;
         $wp_filesystem->put_contents( $file_path, $updated_content, FS_CHMOD_FILE );
 

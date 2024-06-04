@@ -222,6 +222,43 @@ class WC_Kueski_Gateway_Api
         return json_decode($result);
 	}
 
+    public function wp_orders_sync($order_ids){
+        $url = $this->getUrl() . 'api/v1/orders-sync';
+        $api_key = $this->settings['client_id'];
+
+        $fields = array('order_ids' => $order_ids);
+        $post = json_encode($fields);
+
+        $user_agent = $_SERVER['HTTP_USER_AGENT'];
+        $headers = array(
+            'Authorization' => 'Bearer ' . $this->settings['client_id'],
+            'Content-Type' => 'application/json',
+            'Connection' => 'keep-alive',
+            'User-Agent' => $user_agent,
+            'kp-identifier' => $this->getKpIdentifier(),
+        );
+
+        $options = array(
+            'timeout' => 120,
+            'connect_timeout' => 0,
+            'follow_redirects' => true,
+            'max_redirects' => 10,
+        );
+
+        try {
+            $response = Requests::post($url, $headers, $post, $options);
+            return json_decode( $response->body, true );            
+        } catch ( Exception $e) {
+            $error_msg = $e->getMessage();
+            WC_Kueski_Gateway_Helper::error("Request OrderSync: " . $error_msg);
+            $result = array(
+                'status' => 'fail',
+                'message' => $error_msg
+            );
+            return $result;
+        }
+    }
+
     public function ordersSync($order_ids){
         $url = $this->getUrl() . 'api/v1/orders-sync';
         $api_key = $this->settings['client_id'];
