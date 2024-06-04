@@ -53,33 +53,6 @@ class WC_Kueski_Gateway_Api
         }
     }
 
-    public function validate_keys()
-    {
-        $ch = curl_init();
-        $url = $this->getUrl() . "api/v1/merchant/validate-keys?api_key=" . $this->settings['client_id'];
-
-        $kp_identifier = $this->getKpIdentifier();
-        $header = array(
-            "kp-identifier: {$kp_identifier}",
-        );
-
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 0);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 0);
-        $result = curl_exec($ch);
-        
-        curl_close($ch);
-
-        if (!$result) {
-            return false;
-        }
-
-        return json_decode($result, true);
-    }
-
     public function wp_validate_keys(){
         $base_url = $this->getUrl() . "api/v1/merchant/validate-keys?api_key=" . $this->settings['client_id'];
         $user_agent = $_SERVER['HTTP_USER_AGENT'];
@@ -158,7 +131,7 @@ class WC_Kueski_Gateway_Api
             return json_decode( $response->body );            
         } catch ( Exception $e) {
             $error_msg = $e->getMessage();
-            WC_Kueski_Gateway_Helper::error("Curl CreateOrder: " . $error_msg);
+            WC_Kueski_Gateway_Helper::error("Request CreateOrder: " . $error_msg);
             $result = (object) array(
                 'status' => 'fail',
                 'message' => $error_msg
@@ -171,56 +144,6 @@ class WC_Kueski_Gateway_Api
             'message' => 'Error inesperado'
         );
     }
-
-    public function createOrder($arr_order) {
-        
-		$ch = curl_init();
-        
-		$post = json_encode($arr_order);
-		$header = array();
-
-        $source = WC_Kueski_Gateway_Helper::is_mobile() ? 'mobile' : 'web';
-
-        $url = $this->getUrl() . "api/v1/order/create";
-        
-		$header[] = "Authorization: Bearer " . $this->settings['client_id'];
-		$header[] = 'Content-Length: ' . strlen($post);
-		$header[] = 'Content-Type: application/json';
-		$header[] = 'kp-name: ' . $this->settings['kp_name'];
-		$header[] = 'kp-version: ' . $this->settings['kp_version'];
-		$header[] = 'kp-source: ' . $source;
-		$header[] = 'kp-trigger: ' . 'rendered_button';
-        $header[] = 'kp-wp-version: ' . get_bloginfo('version');
-        $header[] = 'kp-wc-version: ' . $this->getWcVersion();
-        $header[] = 'kp-php-version: ' . PHP_VERSION;
-        $header[] = 'kp-identifier: ' . $this->getKpIdentifier();
-        
-		curl_setopt($ch, CURLOPT_URL, $url);
-        // curl_setopt($ch, CURLOPT_FAILONERROR, true);
-		curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
-		curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
-
-		WC_Kueski_Gateway_Helper::debug("createOrder RAW[".$url . "]:\n\n".implode("\n", $header)."\n\n$post\n\n");
-		$result = curl_exec($ch);
-		WC_Kueski_Gateway_Helper::debug("createOrder RAW RESPONSE:\n\n".$result);
-
-        if (curl_errno($ch)) {
-            $error_msg = curl_error($ch);
-            WC_Kueski_Gateway_Helper::error("Curl CreateOrder: " . $error_msg);
-            $result = (object) array(
-                'status' => 'fail',
-                'message' => $error_msg
-            );
-
-            return $result;
-        }
-
-        curl_close($ch);
-        
-        return json_decode($result);
-	}
 
     public function wp_orders_sync($order_ids){
         $url = $this->getUrl() . 'api/v1/orders-sync';
@@ -257,40 +180,6 @@ class WC_Kueski_Gateway_Api
             );
             return $result;
         }
-    }
-
-    public function ordersSync($order_ids){
-        $url = $this->getUrl() . 'api/v1/orders-sync';
-        $api_key = $this->settings['client_id'];
-
-        $fields = array('order_ids' => $order_ids);
-        $post = json_encode($fields);
-
-        $kp_identifier = $this->getKpIdentifier();
-        $header = array(
-            "Authorization: Bearer {$api_key}",
-            'Content-Type: application/json',
-            "kp-identifier: {$kp_identifier}",
-        );
-
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
-        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
-        curl_setopt($ch, CURLOPT_TIMEOUT, 20);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
-        $result = curl_exec($ch);
-
-        if (curl_errno($ch)) {
-            WC_Kueski_Gateway_Helper::debug("Error Sync Orders " . curl_error($ch));
-            curl_close($ch);
-            return false;
-        }
-
-        curl_close($ch);
-        $result = json_decode($result, true);
-        return $result;
     }
 
     public function get_merchant_data($force_reload = false)
