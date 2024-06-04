@@ -185,7 +185,6 @@ class WC_Kueski_Gateway_Api
     {
         if (
             empty($this->settings['client_id'])
-            || empty($this->settings['client_secret'])
         ) {
             return false;
         }
