@@ -71,6 +71,9 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         $this->api = new WC_Kueski_Gateway_Api($settings);
         $this->order = new WC_Kueski_Gateway_Order($settings);
 
+        if( isset($_GET['nonce']) ){
+            wp_verify_nonce( $_GET['nonce'], 'kp_in_config_nonce');
+        }
         if ( is_admin() && isset( $_GET['section'] ) && $this->id == $_GET['section'] ) {
             $this->run_admin_validators();
             $this->init_form_fields();
@@ -79,11 +82,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         $this->init_settings();
 
         add_action('woocommerce_update_options_payment_gateways_' . $this->id, array($this, 'process_admin_options'));
-    }
-
-    public function check_database()
-    {
-        $this->api->check_database();
     }
 
     public function is_available()
@@ -128,12 +126,10 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
     protected function run_admin_validators()
     {
-        if (is_admin() && isset($_GET['section']) && $this->id == $_GET['section']) {
-            $is_available = $this->api->validate_keys();
-            if( !$is_available ){
-                add_action('admin_notices', array($this, 'client_secret_invalid_message'));
-            }
-        }
+        $is_available = $this->api->wp_validate_keys();
+        if( !$is_available ){
+            add_action('admin_notices', array($this, 'client_secret_invalid_message'));
+        }   
     }
 
     public function process_admin_options()
@@ -154,32 +150,24 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         $success = false;
         $order = wc_get_order($order_id);
         $currency = get_woocommerce_currency();
-			
-        $payment = $this->api->get_metadata(
-            $order_id,
-            'payment_data'
-        );
         
-        if( !$payment ){
-            $merchant_data = $this->api->get_merchant_data();
-            if($merchant_data != false){
-                $data = $this->order->getOrderPayload($order, $merchant_data);
-                if( $data ){
-                    $payment = $this->api->createOrder($data);
-                }
+        $merchant_data = $this->api->get_merchant_data();
+        if($merchant_data != false){
+            $data = $this->order->getOrderPayload($order, $merchant_data);
+            if( $data ){
+                $payment = $this->api->wp_create_order($data);
             }
         }
-
+        
         WC_Kueski_Gateway_Helper::debug(
-                    "Payment ". 
+                    "createOrder RAW RESPONSE ". 
                     WC_Kueski_Gateway_Helper::serialize($payment)
                 );
-
-
+        
         if($payment->status != "success" ){
-            wc_add_notice("Error de Kueski: ", $payment->message);
+            wc_add_notice("Error de Kueski: ", $payment->data->errors);
             WC_Kueski_Gateway_Helper::error(
-                "Create Order: ".$payment->message
+                "Create Order: ".$payment->data
             );
             return array(
                 'result'   => 'failure',
@@ -221,7 +209,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
                 <label for="<?php echo esc_attr($field_key); ?>"><?php echo wp_kses_post($data['title']); ?></label>
             </th>
             <td class="forminp">
-                <?php echo $data['description']; ?>
+                <?php echo wp_kses_post($data['description']); ?>
             </td>
         </tr>
 <?php

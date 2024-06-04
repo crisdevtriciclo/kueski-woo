@@ -14,27 +14,60 @@ class WC_Kueski_Gateway_Helper
 
     static public function debug($message)
     {
+        if( empty($message) ){
+            return;
+        }
 
-        if (!empty($message)) {
-            $path = dirname(__FILE__) . '/..';
-            self::check_log_dirs($path);
+        self::load_file_system();
+        global $wp_filesystem;
 
-            $fp = @fopen($path . '/logs/' . date('Y-m') . '/log-' . date('Y-m-d') . '.log', 'a');
+        $path = dirname(__DIR__);
+        self::check_log_dirs($path);
 
-            @fwrite($fp, "\n----- " . date('Y-m-d H:i:s') . " -----\n");
-            @fwrite($fp, $message);
-            @fclose($fp);
+        $now = new DateTime('now', new DateTimeZone('America/Mexico_City'));
+        $file_path = $path.'/logs/'.$now->format('Y-m');
+        $file_path .= '/log-' . $now->format('Y-m-d').'.log';
+
+        if( ! $wp_filesystem->exists( $file_path ) ){
+            $current_content = '';
+        }else{
+            $current_content = $wp_filesystem->get_contents( $file_path );
+
+            if( false === $current_content ){
+                'Error al leer el archivo';
+                return;
+            }
+        }
+        $header = "\n----- " . $now->format('Y-m-d H:i:s') . " -----\n";
+        $new_content = $header . $message . "\n";
+        $updated_content = $current_content . $new_content;
+        $wp_filesystem->put_contents( $file_path, $updated_content, FS_CHMOD_FILE );
+
+        return;
+    }
+
+    static private function load_file_system(){
+        if( ! function_exists('WP_Filesystem') ){
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+        }
+        $credentials = request_filesystem_credentials( site_url() );
+        if( ! WP_Filesystem( $credentials ) ){
+            echo 'Error al cargar credenciales';
+            exit;
         }
     }
 
     static private function check_log_dirs($path)
     {
-        if (!@is_dir($path . '/logs')) {
-            @mkdir($path . '/logs');
+        global $wp_filesystem;
+        $now = new DateTime('now', new DateTimeZone('America/Mexico_City'));
+
+        if (! $wp_filesystem->is_dir($path . '/logs')) {
+            $wp_filesystem->mkdir($path . '/logs', FS_CHMOD_DIR);
         }
 
-        if (!@is_dir($path . '/logs/' . date('Y-m'))) {
-            @mkdir($path . '/logs/' . date('Y-m'));
+        if (! $wp_filesystem->is_dir($path . '/logs/' . $now->format('Y-m'))) {
+            $wp_filesystem->mkdir($path . '/logs/' . $now->format('Y-m'));
         }
     }
     
@@ -61,5 +94,10 @@ class WC_Kueski_Gateway_Helper
         }
 
         return $is_mobile;
+    }
+
+    static public function wp_version_6_or_higher(){
+        $wp_version = get_bloginfo('version');
+        return version_compare($wp_version, '6.0', '>=');
     }
 }

@@ -94,7 +94,12 @@ class WC_Kueski
         $this->loader->add_action('plugins_loaded', $plugin_admin, 'wc_kueski_gateway_init', 11);
         $this->loader->add_filter('plugin_action_links_' . KUESKI_BASE_ORDER, $plugin_admin, 'kueski_links_below_title_begin');
 
-        if (is_admin() && isset($_GET['section']) && $this->plugin_name == $_GET['section']) {
+        $this->loader->add_action('admin_post_kp_display_logs', $plugin_admin, 'display_logs');
+        $this->loader->add_action('admin_post_nopriv_kp_display_logs', $plugin_admin, 'display_logs_nopriv');
+
+        $this->loader->add_action('admin_post_kp_download_logs', $plugin_admin, 'download_logs');
+
+        if (is_admin()) {
             $this->loader->add_action('plugins_loaded', $plugin_admin, 'verify_write_directories', 11);
         }
     }

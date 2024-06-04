@@ -51,7 +51,7 @@ class WC_Kueski_Gateway_CronManager
 
         $payment_ids = implode(',', $payments);
 
-        $response = $this->api->ordersSync($payment_ids);
+        $response = $this->api->wp_orders_sync($payment_ids);
 
         if($response['status'] == 'success')
         {
@@ -60,7 +60,6 @@ class WC_Kueski_Gateway_CronManager
                 $order_id  = $order->get_id();
                 $payment_id = $order_collection[$order_id];
                 $status = $payment_status[$payment_id];
-
                 switch ( $status ) {
                     case 'canceled':
                     case 'reject':

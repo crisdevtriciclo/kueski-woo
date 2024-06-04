@@ -76,11 +76,12 @@ class WC_Kueski_Gateway_Public
 
     public function kueski_conciliation_endpoint()
     {
+        if( isset($_GET['nonce']) ){
+            wp_verify_nonce( $_GET['nonce'], 'kp_in_cociliate_nonce');
+        }
         if( isset($_GET['kp-conciliation']) ){
-
             $conciliator = new WC_Kueski_Gateway_Conciliator();
             $conciliator->conciliate();
-            
             exit;
         }
     }
@@ -104,19 +105,19 @@ class WC_Kueski_Gateway_Public
         <div class="row">
             <div class="col-md-12" class="woo-kueskipay-widget">
                 <kueskipay-widget 
-                    data-kpay-widget-amount="<?php echo $price; ?>" 
-                    data-kpay-widget-type="<?php echo $type; ?>" 
-                    data-kpay-color-scheme="<?php echo $color_schema; ?>" 
-                    data-kpay-widget-font-size="<?php echo $font_size; ?>" 
-                    data-kpay-widget-text-align="<?php echo $text_aling; ?>" 
+                    data-kpay-widget-amount="<?php echo esc_attr($price); ?>" 
+                    data-kpay-widget-type="<?php echo esc_attr($type); ?>" 
+                    data-kpay-color-scheme="<?php echo esc_attr($color_schema); ?>" 
+                    data-kpay-widget-font-size="<?php echo esc_attr($font_size); ?>" 
+                    data-kpay-widget-text-align="<?php echo esc_attr($text_aling); ?>" 
                 <?php
                 if ($type == 'product') {
-                    echo "data-kpay-widget-product-name=\"{$name}\"";
+                    echo 'data-kpay-widget-product-name="'.esc_attr($name).'"';
                 }
                 ?>
                 ></kueskipay-widget>
                 <script id="kpay-advertising-script"
-						src="https://<?php echo $cdn; ?>cdn.kueskipay.com/widgets.js?authorization=<?php echo $client_id.$sandbox; ?>&integration=woocommerce&version=v<?php echo $this->version; ?>">
+						src="https://<?php echo esc_attr($cdn); ?>cdn.kueskipay.com/widgets.js?authorization=<?php echo esc_attr($client_id.$sandbox); ?>&integration=woocommerce&version=v<?php echo esc_attr($this->version); ?>">
 						</script>
             </div>
         </div>
