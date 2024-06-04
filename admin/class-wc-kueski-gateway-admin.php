@@ -183,9 +183,8 @@ class WC_Kueski_Gateway_Admin
             header('Content-Type: application/zip');
             header('Content-Disposition: attachment; filename="'.$zip_filename.'"');
             header('Content_lenght: ' . $wp_filesystem->size($zip_file));
-
-            $zip_content = $wp_filesystem->get_contents( $zip_file );
-            echo wp_kses_post($zip_content);
+            
+            readfile($zip_file);
             $wp_filesystem->delete( $zip_file );
         }
     }
