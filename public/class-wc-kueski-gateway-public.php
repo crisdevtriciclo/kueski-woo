@@ -76,7 +76,9 @@ class WC_Kueski_Gateway_Public
 
     public function kueski_conciliation_endpoint()
     {
-        wp_verify_nonce( $_GET['nonce'], 'kp_in_config_nonce');
+        if( isset($_GET['nonce']) ){
+            wp_verify_nonce( $_GET['nonce'], 'kp_in_cociliate_nonce');
+        }
         if( isset($_GET['kp-conciliation']) ){
             $conciliator = new WC_Kueski_Gateway_Conciliator();
             $conciliator->conciliate();

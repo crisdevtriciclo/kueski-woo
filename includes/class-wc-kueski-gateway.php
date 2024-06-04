@@ -71,7 +71,9 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         $this->api = new WC_Kueski_Gateway_Api($settings);
         $this->order = new WC_Kueski_Gateway_Order($settings);
 
-        wp_verify_nonce( $_GET['nonce'], 'kp_in_config_nonce');
+        if( isset($_GET['nonce']) ){
+            wp_verify_nonce( $_GET['nonce'], 'kp_in_config_nonce');
+        }
         if ( is_admin() && isset( $_GET['section'] ) && $this->id == $_GET['section'] ) {
             $this->run_admin_validators();
             $this->init_form_fields();
@@ -158,14 +160,14 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         }
         
         WC_Kueski_Gateway_Helper::debug(
-                    "Payment ". 
+                    "createOrder RAW RESPONSE ". 
                     WC_Kueski_Gateway_Helper::serialize($payment)
                 );
         
         if($payment->status != "success" ){
             wc_add_notice("Error de Kueski: ", $payment->data->errors);
             WC_Kueski_Gateway_Helper::error(
-                "Create Order: ".$payment->data->errors
+                "Create Order: ".$payment->data
             );
             return array(
                 'result'   => 'failure',

@@ -125,8 +125,7 @@ class WC_Kueski_Gateway_Api
 
         try {
             $response = Requests::post($url, $headers, $post, $options);
-
-            WC_Kueski_Gateway_Helper::debug("createOrder RAW RESPONSE:\n\n".$response->body);
+            
             $status_code = $response->status_code;
             return json_decode( $response->body );            
         } catch ( Exception $e) {

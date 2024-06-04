@@ -5,7 +5,9 @@ class WC_Kueski_Gateway_Conciliator
     private $settings;
     public function conciliate()
     {
-        wp_verify_nonce( $_GET['nonce'], 'kp_in_cociliate_nonce');
+        if( isset($_GET['nonce']) ){
+            wp_verify_nonce( $_GET['nonce'], 'kp_in_cociliate_nonce');
+        }
         $encoded_order_id = $_GET['order_id'];
         $order_status = $_GET['payment_status'];
         $settingsClass = new WC_Kueski_Gateway_Settings();

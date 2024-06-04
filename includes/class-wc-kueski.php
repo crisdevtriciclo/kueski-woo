@@ -99,8 +99,7 @@ class WC_Kueski
 
         $this->loader->add_action('admin_post_kp_download_logs', $plugin_admin, 'download_logs');
 
-        wp_verify_nonce( $_GET['nonce'], 'kp_in_config_nonce');
-        if (is_admin() && isset($_GET['section']) && $this->plugin_name == $_GET['section']) {
+        if (is_admin()) {
             $this->loader->add_action('plugins_loaded', $plugin_admin, 'verify_write_directories', 11);
         }
     }

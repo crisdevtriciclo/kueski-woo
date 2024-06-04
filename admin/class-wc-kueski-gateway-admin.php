@@ -58,6 +58,14 @@ class WC_Kueski_Gateway_Admin
     }
 
     public function verify_write_directories(){
+        if( isset($_GET['nonce']) ){
+            wp_verify_nonce( $_GET['nonce'], 'kp_in_config_nonce');
+        }
+
+        if( !isset($_GET['section']) || $this->plugin_name != $_GET['section'] ){
+            return;
+        }
+        
         if( ! function_exists('request_filesystem_credentials') ){
             require_once ABSPATH . 'wp-admin/includes/file.php';
         }
