@@ -24,25 +24,29 @@ class WC_Kueski_Gateway_Helper
         $path = dirname(__DIR__);
         self::check_log_dirs($path);
 
+        echo 'log ';
+
+        
+
         $now = new DateTime('now', new DateTimeZone('America/Mexico_City'));
         $file_path = $path.'/logs/'.$now->format('Y-m');
         $file_path .= '/log-' . $now->format('Y-m-d').'.log';
+
+        
+
+        
 
         if( ! $wp_filesystem->exists( $file_path ) ){
             $current_content = '';
         }else{
             $current_content = $wp_filesystem->get_contents( $file_path );
-
-            if( false === $current_content ){
-                'Error al leer el archivo';
-                return;
-            }
         }
+
         $header = "\n----- " . $now->format('Y-m-d H:i:s') . " -----\n";
         $new_content = $header . $message . "\n";
         $updated_content = $current_content . $new_content;
         $wp_filesystem->put_contents( $file_path, $updated_content, FS_CHMOD_FILE );
-
+        
         return;
     }
 
