@@ -186,6 +186,7 @@ class WC_Kueski_Gateway_Admin
             
             readfile($zip_file);
             $wp_filesystem->delete( $zip_file );
+            exit;
         }
     }
 
