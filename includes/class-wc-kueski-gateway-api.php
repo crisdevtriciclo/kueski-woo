@@ -214,7 +214,7 @@ class WC_Kueski_Gateway_Api
 
     public function wp_set_metadata($order_id, $key, $value){
         $hash = $order_id . '-' . $key;
-        set_transient($hash, $value, 300);
+        set_transient($hash, $value, 600);
     }
 
     public function wp_get_metadata($order_id, $key){
