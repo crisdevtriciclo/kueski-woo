@@ -108,7 +108,7 @@ class WC_Kueski_Gateway_Api
                 return false;
             }
         } catch (Exception $e){
-            echo 'Error: '. $e->getMessage();
+            WC_Kueski_Gateway_Helper::error('Validate Keys:' . $e->getMessage());
             return false;
         }
 
@@ -175,7 +175,7 @@ class WC_Kueski_Gateway_Api
     public function createOrder($arr_order) {
         
 		$ch = curl_init();
-
+        
 		$post = json_encode($arr_order);
 		$header = array();
 
