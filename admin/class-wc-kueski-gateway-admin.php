@@ -199,7 +199,7 @@ class WC_Kueski_Gateway_Admin
         }
         $payment_title = $order->get_payment_method();
         if( $payment_title != 'kueski-gateway' ){
-            echo wp_kses_post(_('Orden completada con otro método de pago', 'kueski-gateway'));
+            echo wp_kses_post(__('Orden completada con otro método de pago', 'kueski-gateway'));
             return;
         }
         $payment_id = $order->get_meta('kp_payment_id');
