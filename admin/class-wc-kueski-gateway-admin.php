@@ -167,16 +167,13 @@ class WC_Kueski_Gateway_Admin
 
         $month = $_GET['month'];
         $file_name = $_GET['file'];
-        $zip_filename = str_replace('.log','.zip', $file_name);
         $log_file = plugin_dir_path(__FILE__).'../logs/'.$month.'/'.$file_name;
-
-
         $log_content = $wp_filesystem->get_contents( $log_file );
+
         header('Content-Type: text/plain');
         header('Content-Disposition: attachment; filename="'.$file_name.'"');
         header('Content_lenght: ' . $wp_filesystem->size($log_file));
-
-        echo esc_html( $log_content );
+        echo wp_kses_post( $log_content );
 
         exit;
     }
