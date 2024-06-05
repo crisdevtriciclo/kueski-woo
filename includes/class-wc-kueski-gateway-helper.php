@@ -23,21 +23,16 @@ class WC_Kueski_Gateway_Helper
 
         $path = dirname(__DIR__);
         self::check_log_dirs($path);
+        
 
         $now = new DateTime('now', new DateTimeZone('America/Mexico_City'));
-        $file_path = $path.'/logs/'.$now->format('Y-m');
-        $file_path .= '/log-' . $now->format('Y-m-d').'.log';
+        $dir_path = $path.'/logs/'.$now->format('Y-m');
+        $file_name = 'log-' . $now->format('Y-m-d');
+        $extension = '.log';
+        $file_path = $dir_path . '/' .$file_name.$extension;
 
-        if( ! $wp_filesystem->exists( $file_path ) ){
-            $current_content = '';
-        }else{
-            $current_content = $wp_filesystem->get_contents( $file_path );
-
-            if( false === $current_content ){
-                'Error al leer el archivo';
-                return;
-            }
-        }
+        $current_content = self::create_file($dir_path, $file_name, $extension);
+        
         $header = "\n----- " . $now->format('Y-m-d H:i:s') . " -----\n";
         $new_content = $header . $message . "\n";
         $updated_content = $current_content . $new_content;
@@ -94,6 +89,39 @@ class WC_Kueski_Gateway_Helper
         }
 
         return $is_mobile;
+    }
+
+    static public function create_file($dir_path, $file_name, $extension){
+        global $wp_filesystem;
+        $max_number = 0;
+        $current_content = '';
+        
+        $file_path = $dir_path . '/' .$file_name.$extension;
+        
+        // if does not exists, create it
+        if( $wp_filesystem->exists( $file_path ) ){
+            
+            $file_size = $wp_filesystem->size( $file_path );
+            $file_size_mb = $file_size / (1024*1024);
+            // Is larger than 5mb
+            if( round($file_size_mb, 2) >= 5 ){
+                $files = $wp_filesystem->dirlist( $dir_path );
+                $max_number = 0;
+                foreach($files as $file){
+                    if( strpos($file['name'], $file_name) !== false){
+                        $max_number++;
+                    }
+                }
+                $new_file_name = $file_name . '_' . $max_number . $extension;
+                $new_file_path = $dir_path.'/'.$new_file_name;
+                $wp_filesystem->move($file_path, $new_file_path);
+            }else{
+                $current_content = $wp_filesystem->get_contents( $file_path );
+            }
+        }
+        
+        return $current_content;
+
     }
 
     static public function wp_version_6_or_higher(){

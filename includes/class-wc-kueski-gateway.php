@@ -16,7 +16,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 {
 
     static private $client_id                = null;
-    static private $client_secret            = null;
     static private $sandbox                  = null;
     static private $widget_product           = true;
     static private $widget_cart              = true;
@@ -95,8 +94,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
         if (
             $this->settings['enabled'] != 'yes' ||
-            empty($this->settings['client_id']) ||
-            empty($this->settings['client_secret'])
+            empty($this->settings['client_id'])
         ) {
             return false;
         }
@@ -120,15 +118,15 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         return $available;
     }
 
-    public function client_secret_invalid_message() {
-        echo '<div class="error"><p><strong>Kueski Desactivado: </strong>El Public Key o Secret Key son invalidos</p></div>';
+    public function client_key_invalid_message() {
+        echo '<div class="error"><p><strong>Kueski Desactivado: </strong>El Public Key es inválido</p></div>';
     }
 
     protected function run_admin_validators()
     {
         $is_available = $this->api->wp_validate_keys();
         if( !$is_available ){
-            add_action('admin_notices', array($this, 'client_secret_invalid_message'));
+            add_action('admin_notices', array($this, 'client_key_invalid_message'));
         }   
     }
 

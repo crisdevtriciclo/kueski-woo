@@ -169,25 +169,16 @@ class WC_Kueski_Gateway_Admin
         $file_name = $_GET['file'];
         $zip_filename = str_replace('.log','.zip', $file_name);
         $log_file = plugin_dir_path(__FILE__).'../logs/'.$month.'/'.$file_name;
-        $zip_file = str_replace('.log','.zip', $log_file);
-        if( ! $wp_filesystem->exists( $log_file )){
-            wp_die('El archivo no existe');
-        }
 
-        $zip = new ZipArchive();
-        if( $zip->open( $zip_file, ZipArchive::CREATE | ZipArchive::OVERWRITE ) === TRUE ){
-            $log_content = $wp_filesystem->get_contents( $log_file );
-            $zip->addFromString($file_name, $log_content);
-            $zip->close();
 
-            header('Content-Type: application/zip');
-            header('Content-Disposition: attachment; filename="'.$zip_filename.'"');
-            header('Content_lenght: ' . $wp_filesystem->size($zip_file));
+        $log_content = $wp_filesystem->get_contents( $log_file );
+        header('Content-Type: text/plain');
+        header('Content-Disposition: attachment; filename="'.$file_name.'"');
+        header('Content_lenght: ' . $wp_filesystem->size($log_file));
 
-            $zip_content = $wp_filesystem->get_contents( $zip_file );
-            echo wp_kses_post($zip_content);
-            $wp_filesystem->delete( $zip_file );
-        }
+        echo esc_html( $log_content );
+
+        exit;
     }
 
 
