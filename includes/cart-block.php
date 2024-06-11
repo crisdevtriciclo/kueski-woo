@@ -25,6 +25,7 @@ function tp_widget_cart_enqueue_scripts() {
 add_action('enqueue_block_assets', 'tp_widget_cart_enqueue_scripts');
 
 function tp_widget_cart_register_block() {
+    echo '<br>registrando<br>';
     register_block_type('tp-widget-cart/tp-widget', array(
         'render_callback' => 'tp_widget_cart_render_block'
     ));
@@ -33,28 +34,58 @@ add_action('init', 'tp_widget_cart_register_block');
 
 function tp_widget_cart_render_block($attributes) {
     return '<div class="tp-widget-cart">
-                banner cart
+                banner cart 
                 <img src="URL_DE_TU_BANNER" alt="Mi Banner" />
             </div>';
 }
 
+
+function tp_widget_detect_is_block_template() {
+    // Verificar si la página del carrito está construida con bloques
+
+    // echo 'verificando si es bloque';
+    // echo '<br>';
+    if (is_cart()) {
+        $post = get_post(wc_get_page_id('cart'));
+        if (has_blocks($post->post_content)) {
+            return true;
+        }
+    }
+
+    // Verificar si la página del producto está construida con bloques
+    if (is_product()) {
+        echo 'es producto';
+        global $post;
+        if (has_blocks($post->post_content)) {
+            return true;
+        }
+    }
+
+    // return false;
+}
+
+
+
 function tp_widget_cart_insert_banner( $block_content, $block ) {
-    echo '<br>';
-    echo $block['blockName'];
+    // echo '<br>';
+    // echo $block['blockName'];
 
     $block_name = 'woocommerce/proceed-to-checkout-block';
     
-
-
-    if ( $block_name === $block['blockName'] ) {
-        $banner_content = '<div class="tp-widget-cart">
-                Mi contenido 1
-                <img src="URL_DE_TU_BANNER" alt="Mi widget" />
-            </div>';
-
-            $block_content .= $banner_content;
-        // $block_content = str_replace('</div>', $banner_content.'</div>', $block_content);
+    if( tp_widget_detect_is_block_template() ){
+        // echo '<br >se muestra widget con bloques <br>';
+        if ( $block_name === $block['blockName'] ) {
+            $banner_content = '<div class="tp-widget-cart">
+                    Mi contenido carrito
+                    <img src="URL_DE_TU_BANNER" alt="Mi widget" />
+                </div>';
+    
+                $block_content .= $banner_content;
+            // $block_content = str_replace('</div>', $banner_content.'</div>', $block_content);
+        }
     }
+
+    
 
     // if ( 'woocommerce/cart-totals-block' === $block['blockName'] ) {
     //     $banner_content = '<div class="tp-widget-cart">
