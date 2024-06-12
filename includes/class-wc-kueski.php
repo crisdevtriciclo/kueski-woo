@@ -74,8 +74,6 @@ class WC_Kueski
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-cron-manager.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-rest-api.php';
 
-        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/cart-block.php';
-
         $this->loader = new WC_Kueski_Gateway_Loader();
         $this->settings = new WC_Kueski_Gateway_Settings();
     }
@@ -109,6 +107,11 @@ class WC_Kueski
 
     private function define_public_hooks(){
         $plugin_public = new WC_Kueski_Gateway_Public($this->get_plugin_name(), $this->get_version(), $this->get_settings());
+        //Block Widgets
+        $this->loader->add_action('enqueue_block_assets', $plugin_public, 'enqueue_block_scripts');
+        $this->loader->add_action('init', $plugin_public, 'register_widget_block');
+        $this->loader->add_filter('render_block', $plugin_public, 'display_widget_block', 10, 2);
+        
         //Widgets
         $this->loader->add_action('woocommerce_before_add_to_cart_form', $plugin_public, 'display_widget_product', 11);
         $this->loader->add_action('woocommerce_proceed_to_checkout', $plugin_public, 'display_widget_cart', 11);

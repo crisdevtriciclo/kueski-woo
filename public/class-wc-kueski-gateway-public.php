@@ -44,6 +44,79 @@ class WC_Kueski_Gateway_Public
         $this->conciliator = new WC_Kueski_Gateway_Conciliator();
     }
 
+    public function enqueue_block_scripts(){
+        echo 'Cargando scripts en la clase <br>';
+        wp_enqueue_script(
+            'tp-widget-cart-block',
+            plugins_url('src/block.js', __FILE__),
+            array('wp-blocks', 'wp-element', 'wp-editor'),
+            filemtime(plugin_dir_path(__FILE__) . 'src/block.js')
+        );
+    
+        wp_enqueue_style(
+            'tp-widget-cart-style',
+            plugins_url('style.css', __FILE__),
+            array(),
+            filemtime(plugin_dir_path(__FILE__) . 'src/style.css')
+        );
+    }
+
+    public function register_widget_block(){
+        echo '<br>';
+        echo 'registrando block en clase';
+        register_block_type('tp-widget-cart/tp-widget', array(
+            'render_callback' => array($this, 'render_widget_block')
+        ));
+    }
+
+    public function render_widget_block(){
+        return '<div class="tp-widget-cart">
+                widget cart clase
+                <img src="URL_DE_TU_BANNER" alt="Mi Banner" />
+            </div>';
+    }
+
+    public function display_widget_block($block_content, $block){
+
+        if($this->detect_is_block_template()){
+            $block_name = 'woocommerce/proceed-to-checkout-block';
+            if ( $block_name === $block['blockName'] ) {
+                $banner_content = '<div class="tp-widget-cart">
+                        Mi contenido carrito clase
+                        <img src="URL_DE_TU_BANNER" alt="Mi widget" />
+                    </div>';
+        
+                $block_content .= $banner_content;
+            }
+        }
+
+
+        
+
+        return $block_content;
+    }
+
+    public function detect_is_block_template(){
+        // Verificar si la página del carrito está construida con bloques
+        if (is_cart()) {
+            $post = get_post(wc_get_page_id('cart'));
+            if (has_blocks($post->post_content)) {
+                return true;
+            }
+        }
+    
+        // Verificar si la página del producto está construida con bloques
+        if (is_product()) {
+            echo 'es producto';
+            global $post;
+            if (has_blocks($post->post_content)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function display_widget_product()
     {
         global $product;

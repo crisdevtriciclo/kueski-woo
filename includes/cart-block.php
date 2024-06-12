@@ -1,13 +1,10 @@
 <?php
-
-echo '<br><br>';
-echo 'inicia widget';
-
 if (!defined('ABSPATH')) {
     exit; // Salir si se accede directamente.
 }
 
 function tp_widget_cart_enqueue_scripts() {
+    echo 'Cargando scripts <br>';
     wp_enqueue_script(
         'tp-widget-cart-block',
         plugins_url('src/block.js', __FILE__),
@@ -22,15 +19,15 @@ function tp_widget_cart_enqueue_scripts() {
         filemtime(plugin_dir_path(__FILE__) . 'style.css')
     );
 }
-add_action('enqueue_block_assets', 'tp_widget_cart_enqueue_scripts');
+// add_action('enqueue_block_assets', 'tp_widget_cart_enqueue_scripts');
 
 function tp_widget_cart_register_block() {
-    echo '<br>registrando<br>';
+    // echo '<br>registrando<br>';
     register_block_type('tp-widget-cart/tp-widget', array(
         'render_callback' => 'tp_widget_cart_render_block'
     ));
 }
-add_action('init', 'tp_widget_cart_register_block');
+// add_action('init', 'tp_widget_cart_register_block');
 
 function tp_widget_cart_render_block($attributes) {
     return '<div class="tp-widget-cart">
@@ -38,6 +35,9 @@ function tp_widget_cart_render_block($attributes) {
                 <img src="URL_DE_TU_BANNER" alt="Mi Banner" />
             </div>';
 }
+
+
+
 
 
 function tp_widget_detect_is_block_template() {
@@ -105,5 +105,5 @@ function tp_widget_cart_insert_banner( $block_content, $block ) {
 
     return $block_content;
 }
-add_filter( 'render_block', 'tp_widget_cart_insert_banner', 10, 2 );
+// add_filter( 'render_block', 'tp_widget_cart_insert_banner', 10, 2 );
 
