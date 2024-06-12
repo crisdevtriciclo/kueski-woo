@@ -45,7 +45,7 @@ class WC_Kueski_Gateway_Public
     }
 
     public function enqueue_block_scripts(){
-        echo 'Cargando scripts en la clase <br>';
+        // echo 'Cargando scripts en la clase <br>';
         wp_enqueue_script(
             'tp-widget-cart-block',
             plugins_url('src/block.js', __FILE__),
@@ -62,8 +62,8 @@ class WC_Kueski_Gateway_Public
     }
 
     public function register_widget_block(){
-        echo '<br>';
-        echo 'registrando block en clase';
+        // echo '<br>';
+        // echo 'registrando block en clase';
         register_block_type('tp-widget-cart/tp-widget', array(
             'render_callback' => array($this, 'render_widget_block')
         ));
@@ -107,7 +107,7 @@ class WC_Kueski_Gateway_Public
     
         // Verificar si la página del producto está construida con bloques
         if (is_product()) {
-            echo 'es producto';
+            // echo 'es producto';
             global $post;
             if (has_blocks($post->post_content)) {
                 return true;
