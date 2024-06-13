@@ -79,17 +79,25 @@ class WC_Kueski_Gateway_Public
     public function display_widget_block($block_content, $block){
 
         if($this->detect_is_block_template()){
+            $product_color_scheme = $this->settings['color_scheme'];
+            $cart_color_scheme = $this->settings['color_scheme_cart'];
+            $font_size = $this->settings['font_size'];
+            $text_aling = $this->settings['text_align'];
+
             $block_name = 'woocommerce/cart-order-summary-block';
             if ( $block_name === $block['blockName'] ) {
                 
                 $banner_content = '
-                    <div style="margin-top:10px;margin-bottom:10px;">
+                    <div class="row">
+                    <div class="col-md-12 woo-kueskipay-widget">
                     <kueskipay-widget
                          data-kpay-widget-type="cart"
-                         data-kpay-widget-font-size="15"
-                         data-kpay-widget-text-align="center"
-                         data-kpay-widget-amount="20000">
+                         data-kpay-color-scheme="'.$cart_color_scheme.'"
+                         data-kpay-widget-font-size="'.$font_size.'"
+                         data-kpay-widget-text-align="'.$text_aling.'"
+                         >
                     </kueskipay-widget>
+                    </div>
                     </div>
                     ';
                 $block_content .= $banner_content;

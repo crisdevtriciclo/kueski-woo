@@ -4,7 +4,7 @@ if (defined('PHP_SESSION_NONE') && session_id() == PHP_SESSION_NONE || session_i
 }
 $color_schema = array("black" => "Negro", "white" => "Blanco");
 $font_size = array("12" => "12", "14" => "14", "16" => "16");
-$text_aling = array("left" => "Izquierda", "right" => "Derecha");
+$text_aling = array("left" => "Izquierda", "right" => "Derecha", "center" => "Centro");
 $log_url = admin_url('admin-post.php?action=kp_display_logs&nonce='.wp_create_nonce('kp_display_logs_nonce'));
 return array(
     'img' => array(
