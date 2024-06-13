@@ -55,7 +55,7 @@ class WC_Kueski_Gateway_Public
     
         wp_enqueue_style(
             'tp-widget-cart-style',
-            plugins_url('style.css', __FILE__),
+            plugins_url('src/style.css', __FILE__),
             array(),
             filemtime(plugin_dir_path(__FILE__) . 'src/style.css')
         );
@@ -79,19 +79,22 @@ class WC_Kueski_Gateway_Public
     public function display_widget_block($block_content, $block){
 
         if($this->detect_is_block_template()){
-            $block_name = 'woocommerce/proceed-to-checkout-block';
+            $block_name = 'woocommerce/cart-order-summary-block';
             if ( $block_name === $block['blockName'] ) {
-                $banner_content = '<div class="tp-widget-cart">
-                        Mi contenido carrito clase
-                        <img src="URL_DE_TU_BANNER" alt="Mi widget" />
-                    </div>';
-        
+                
+                $banner_content = '
+                    <div style="margin-top:10px;margin-bottom:10px;">
+                    <kueskipay-widget
+                         data-kpay-widget-type="cart"
+                         data-kpay-widget-font-size="15"
+                         data-kpay-widget-text-align="center"
+                         data-kpay-widget-amount="20000">
+                    </kueskipay-widget>
+                    </div>
+                    ';
                 $block_content .= $banner_content;
             }
         }
-
-
-        
 
         return $block_content;
     }
@@ -199,11 +202,19 @@ class WC_Kueski_Gateway_Public
 
     public function add_widget_init()
     {
+        $cdn = $this->settings['is_sandbox'] ? 'sandbox-' : '';
+        $sandbox = $this->settings['is_sandbox'] ? '&sandbox=true' : '';
+        $client_id = $this->settings['client_id'];
     ?>
+        <script id="kpay-advertising-script"
+						src="https://<?php echo esc_attr($cdn); ?>cdn.kueskipay.com/widgets.js?authorization=<?php echo esc_attr($client_id.$sandbox); ?>&integration=woocommerce&version=v<?php echo esc_attr($this->version); ?>">
+						</script>
+
         <script type="">
             addEventListener("DOMContentLoaded", function(){
                 setTimeout(function() {
-                    if (typeof KueskipayAdvertising === 'function') {
+                    let kpayWidget = document.querySelector('kueskipay-widget');
+                    if( kpayWidget ){
                         new KueskipayAdvertising().init();
                     }
                 }, 1000)
