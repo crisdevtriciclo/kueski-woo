@@ -115,7 +115,6 @@ class WC_Kueski
         //Widgets
         $this->loader->add_action('woocommerce_before_add_to_cart_form', $plugin_public, 'display_widget_product', 11);
         $this->loader->add_action('woocommerce_proceed_to_checkout', $plugin_public, 'display_widget_cart', 11);
-        $this->loader->add_action('woocommerce_review_order_before_payment', $plugin_public, 'display_widget_checkout', 11);
         $this->loader->add_action('wp_footer', $plugin_public, 'add_widget_init', 11);
         //Setup endpoints
         $this->loader->add_action('template_redirect', $plugin_public, 'kueski_conciliation_endpoint');

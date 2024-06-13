@@ -154,11 +154,6 @@ class WC_Kueski_Gateway_Public
         $this->display_widget(WC()->cart->total);
     }
 
-    public function display_widget_checkout()
-    {
-        $this->display_widget(WC()->cart->total);
-    }
-
     public function kueski_conciliation_endpoint()
     {
         if( isset($_GET['nonce']) ){
