@@ -82,11 +82,12 @@ class WC_Kueski_Gateway_Public
             $product_color_scheme = $this->settings['color_scheme'];
             $cart_color_scheme = $this->settings['color_scheme_cart'];
             $font_size = $this->settings['font_size'];
+            $text_aling_cart = $this->settings['text_align_cart'];
             $text_aling = $this->settings['text_align'];
-
-            $block_name = 'woocommerce/cart-order-summary-block';
+            $cart_block = $this->settings['cart_widget_block'];
+            $cart_custom_block = $this->settings['cart_widget_custom_block'];
+            $block_name = trim($cart_custom_block) === '' ? $cart_block : $cart_custom_block;
             if ( $block_name === $block['blockName'] ) {
-                
                 $banner_content = '
                     <div class="row">
                     <div class="col-md-12 woo-kueskipay-widget">
@@ -94,7 +95,7 @@ class WC_Kueski_Gateway_Public
                          data-kpay-widget-type="cart"
                          data-kpay-color-scheme="'.$cart_color_scheme.'"
                          data-kpay-widget-font-size="'.$font_size.'"
-                         data-kpay-widget-text-align="'.$text_aling.'"
+                         data-kpay-widget-text-align="'.$text_aling_cart.'"
                          >
                     </kueskipay-widget>
                     </div>

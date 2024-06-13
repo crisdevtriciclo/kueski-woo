@@ -3,6 +3,13 @@ if (defined('PHP_SESSION_NONE') && session_id() == PHP_SESSION_NONE || session_i
     session_start();
 }
 $color_schema = array("black" => "Negro", "white" => "Blanco");
+$cart_block_position = array(
+    'woocommerce/cart-order-summary-block' => 'Summary',
+    'woocommerce/cart-order-summary-taxes-block' => 'Taxes',
+    'woocommerce/proceed-to-checkout-block' => 'Checkout',
+    'woocommerce/cart-order-summary-subtotal-block' => 'Subtotal',
+    'woocommerce/cart' => 'Bottom'
+);
 $font_size = array("12" => "12", "14" => "14", "16" => "16");
 $text_aling = array("left" => "Izquierda", "right" => "Derecha", "center" => "Centro");
 $log_url = admin_url('admin-post.php?action=kp_display_logs&nonce='.wp_create_nonce('kp_display_logs_nonce'));
@@ -53,11 +60,35 @@ return array(
         'options' => $color_schema,
         'description' => __('Selecciona el color del widget en la página de producto', 'kueski-gateway'),
     ),
+    'text_align' => array(
+        'title' => __('Alineación del widget de producto', 'kueski-gateway'),
+        'type' => 'select',
+        'options' => $text_aling,
+        'description' => __('Selecciona la alineación del texto.', 'kueski-gateway'),
+    ),
     'color_scheme_cart' => array(
         'title' => __('Color del widget carrito', 'kueski-gateway'),
         'type' => 'select',
         'options' => $color_schema,
         'description' => __('Selecciona el color del widget en el carrito', 'kueski-gateway'),
+    ),
+    'text_align_cart' => array(
+        'title' => __('Alineación del widget de carrito', 'kueski-gateway'),
+        'type' => 'select',
+        'options' => $text_aling,
+        'description' => __('Selecciona la alineación del texto.', 'kueski-gateway'),
+    ),
+    'cart_widget_block' => array(
+        'title' => __('Bloque de carrito', 'kueski-gateway'),
+        'type' => 'select',
+        'options' => $cart_block_position,
+        'description' => __('Bloque donde se muestra el widget del carrito', 'kueski-gateway'),
+    ),
+    'cart_widget_custom_block' => array(
+        'title' => __('Bloque personalizado', 'kueski-gateway'),
+        'type' => 'text',
+        'description' => __('Ingresa un bloque personalizado.', 'kueski-gateway'),
+        'default' => '',
     ),
     'color_scheme_checkout' => array(
         'title' => __('Color del widget checkout', 'kueski-gateway'),
@@ -71,10 +102,5 @@ return array(
         'options' => $font_size,
         'description' => __('Selecciona el tamaño de fuente del widget.', 'kueski-gateway'),
     ),
-    'text_align' => array(
-        'title' => __('Alineación del texto', 'kueski-gateway'),
-        'type' => 'select',
-        'options' => $text_aling,
-        'description' => __('Selecciona la alineación del texto.', 'kueski-gateway'),
-    ),
+    
 );
