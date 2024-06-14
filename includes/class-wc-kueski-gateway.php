@@ -85,36 +85,50 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
     public function is_available()
     {
+        $available = false;
+
         if( is_admin() )
         {
             return true;
         }
 
-        $available = false;
+        if ( $this->settings['enabled'] != 'yes') {
+            WC_Kueski_Gateway_Helper::error(
+                "Not available: Plugin is disabled"
+            );
+            return false;
+        }
 
-        if (
-            $this->settings['enabled'] != 'yes' ||
-            empty($this->settings['client_id'])
-        ) {
+        if(empty($this->settings['client_id'])){
+            WC_Kueski_Gateway_Helper::error(
+                "Not available: Empty api_key"
+            );
             return false;
         }
 
         $merchant_data = $this->api->get_merchant_data();
-        
         if (WC()->cart && $merchant_data['status'] == "success") {
             $ordertotal = (float)wp_kses_data( WC()->cart->get_cart_contents_total() );
             $min_amount = (float)$merchant_data['data']['merchant_limits']['min_amount'];
             $max_amount =  (float)$merchant_data['data']['merchant_limits']['max_amount'];
-
+            
+            if( $ordertotal == 0 ){
+                return true;
+            }
+            
             $supported_currency = in_array(get_woocommerce_currency(), $this->supported_currencies);
-            $available = ($this->settings['enabled']=='yes')
-                        && $ordertotal >= $min_amount
+            $available = $ordertotal >= $min_amount
                         && $ordertotal <= $max_amount
                         && $supported_currency;
-
-            $available = true;
         }
 
+        if( $available === false && is_checkout() ){
+            WC_Kueski_Gateway_Helper::error(
+                "Not available: Error en merchant data".
+                WC_Kueski_Gateway_Helper::serialize($merchant_data)
+            );
+        }
+        
         return $available;
     }
 
