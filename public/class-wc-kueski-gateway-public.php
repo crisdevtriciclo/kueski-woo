@@ -49,7 +49,8 @@ class WC_Kueski_Gateway_Public
             'tp-widget-cart-block',
             plugins_url('src/block.js', __FILE__),
             array('wp-blocks', 'wp-element', 'wp-editor'),
-            filemtime(plugin_dir_path(__FILE__) . 'src/block.js')
+            filemtime(plugin_dir_path(__FILE__) . 'src/block.js'),
+            true
         );
     
         wp_enqueue_style(
