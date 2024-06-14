@@ -10,6 +10,10 @@ $cart_block_position = array(
     'woocommerce/cart-order-summary-subtotal-block' => 'Subtotal',
     'woocommerce/cart' => 'Bottom'
 );
+$product_block_position = array(
+    'woocommerce/product-price' => 'Price',
+    'woocommerce/product-add-to-cart' => 'Add to Cart'
+);
 $font_size = array("12" => "12", "14" => "14", "16" => "16");
 $text_aling = array("left" => "Izquierda", "right" => "Derecha", "center" => "Centro");
 $log_url = admin_url('admin-post.php?action=kp_display_logs&nonce='.wp_create_nonce('kp_display_logs_nonce'));
@@ -66,6 +70,18 @@ return array(
         'options' => $text_aling,
         'description' => __('Selecciona la alineación del texto.', 'kueski-gateway'),
     ),
+    'product_widget_block' => array(
+        'title' => __('Bloque de widget producto', 'kueski-gateway'),
+        'type' => 'select',
+        'options' => $product_block_position,
+        'description' => __('Bloque donde se muestra el widget del carrito', 'kueski-gateway'),
+    ),
+    'product_widget_custom_block' => array(
+        'title' => __('Bloque personalizado product', 'kueski-gateway'),
+        'type' => 'text',
+        'description' => __('Ingresa un bloque personalizado.', 'kueski-gateway'),
+        'default' => '',
+    ),
     'color_scheme_cart' => array(
         'title' => __('Color del widget carrito', 'kueski-gateway'),
         'type' => 'select',
@@ -79,13 +95,13 @@ return array(
         'description' => __('Selecciona la alineación del texto.', 'kueski-gateway'),
     ),
     'cart_widget_block' => array(
-        'title' => __('Bloque de carrito', 'kueski-gateway'),
+        'title' => __('Bloque de widget carrito', 'kueski-gateway'),
         'type' => 'select',
         'options' => $cart_block_position,
         'description' => __('Bloque donde se muestra el widget del carrito', 'kueski-gateway'),
     ),
     'cart_widget_custom_block' => array(
-        'title' => __('Bloque personalizado', 'kueski-gateway'),
+        'title' => __('Bloque personalizado carrito', 'kueski-gateway'),
         'type' => 'text',
         'description' => __('Ingresa un bloque personalizado.', 'kueski-gateway'),
         'default' => '',

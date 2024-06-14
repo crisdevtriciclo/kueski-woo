@@ -45,7 +45,6 @@ class WC_Kueski_Gateway_Public
     }
 
     public function enqueue_block_scripts(){
-        // echo 'Cargando scripts en la clase <br>';
         wp_enqueue_script(
             'tp-widget-cart-block',
             plugins_url('src/block.js', __FILE__),
@@ -62,8 +61,6 @@ class WC_Kueski_Gateway_Public
     }
 
     public function register_widget_block(){
-        // echo '<br>';
-        // echo 'registrando block en clase';
         register_block_type('tp-widget-cart/tp-widget', array(
             'render_callback' => array($this, 'render_widget_block')
         ));
@@ -79,15 +76,15 @@ class WC_Kueski_Gateway_Public
     public function display_widget_block($block_content, $block){
 
         if($this->detect_is_block_template()){
-            $product_color_scheme = $this->settings['color_scheme'];
             $cart_color_scheme = $this->settings['color_scheme_cart'];
             $font_size = $this->settings['font_size'];
             $text_aling_cart = $this->settings['text_align_cart'];
-            $text_aling = $this->settings['text_align'];
+
             $cart_block = $this->settings['cart_widget_block'];
             $cart_custom_block = $this->settings['cart_widget_custom_block'];
-            $block_name = trim($cart_custom_block) === '' ? $cart_block : $cart_custom_block;
-            if ( $block_name === $block['blockName'] ) {
+            $cart_block_name = trim($cart_custom_block) === '' ? $cart_block : $cart_custom_block;
+
+            if ( $cart_block_name === $block['blockName'] ) {
                 $banner_content = '
                     <div class="row">
                     <div class="col-md-12 woo-kueskipay-widget">
@@ -103,6 +100,30 @@ class WC_Kueski_Gateway_Public
                     ';
                 $block_content .= $banner_content;
             }
+
+            $product_color_scheme = $this->settings['color_scheme'];
+            $product_text_aling = $this->settings['text_align'];
+            $product_block = $this->settings['product_widget_block'];
+            $product_custom_block = $this->settings['product_widget_custom_block'];
+            $product_block_name = trim($product_custom_block) === '' ? $product_block : $product_custom_block;
+
+            if ( $product_block_name === $block['blockName'] ) {
+                $banner_content = '
+                    <div class="row">
+                    <div class="col-md-12 woo-kueskipay-widget">
+                    <kueskipay-widget
+                         data-kpay-widget-type="product"
+                         data-kpay-color-scheme="'.$product_color_scheme.'"
+                         data-kpay-widget-font-size="'.$font_size.'"
+                         data-kpay-widget-text-align="'.$product_text_aling.'"
+                         >
+                    </kueskipay-widget>
+                    </div>
+                    </div>
+                    ';
+                $block_content .= $banner_content;
+            }
+
         }
 
         return $block_content;
@@ -116,10 +137,9 @@ class WC_Kueski_Gateway_Public
                 return true;
             }
         }
-    
+        
         // Verificar si la página del producto está construida con bloques
         if (is_product()) {
-            // echo 'es producto';
             global $post;
             if (has_blocks($post->post_content)) {
                 return true;
