@@ -147,13 +147,13 @@ class WC_Kueski_Gateway_Api
     public function wp_orders_sync($order_ids){
         $url = $this->getUrl() . 'api/v1/orders-sync';
         $api_key = $this->settings['client_id'];
-
+        
         $fields = array('order_ids' => $order_ids);
         $post = wp_json_encode($fields);
 
         $user_agent = $_SERVER['HTTP_USER_AGENT'];
         $headers = array(
-            'Authorization' => 'Bearer ' . $this->settings['client_id'],
+            'Authorization' => 'Bearer ' . $api_key,
             'Content-Type' => 'application/json',
             'Connection' => 'keep-alive',
             'User-Agent' => $user_agent,

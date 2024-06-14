@@ -24,13 +24,16 @@ class WC_Kueski_Gateway_CronManager
     }
     
     public function ordersSync(){
+
         $args = array(
             'payment_method' => 'kueski-gateway',
             'status' => 'pending',
             // 'status' => 'wait-kueski-payment',
             'limit' => 3,
         );
+        
         $orders = wc_get_orders( $args );
+        
         if( count( $orders ) == 0){
             return;
         }
@@ -40,8 +43,6 @@ class WC_Kueski_Gateway_CronManager
 
         foreach ($orders as $order) {
             $order_id  = $order->get_id();
-            // $order_payment = $order->get_payment_method();
-            // $order_status  = $order->get_status();
             $payment_id = $order->get_meta('kp_payment_id');
             if($payment_id!=''){
                 array_push($payments, $payment_id);
@@ -49,8 +50,10 @@ class WC_Kueski_Gateway_CronManager
             $order_collection[$order_id] = $payment_id;
         }
 
+        if( count($payments) == 0 ){
+            return;
+        }
         $payment_ids = implode(',', $payments);
-
         $response = $this->api->wp_orders_sync($payment_ids);
 
         if($response['status'] == 'success')
