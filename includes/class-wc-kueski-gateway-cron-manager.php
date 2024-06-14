@@ -24,23 +24,19 @@ class WC_Kueski_Gateway_CronManager
     }
     
     public function ordersSync(){
-
         $args = array(
             'payment_method' => 'kueski-gateway',
             'status' => 'pending',
             // 'status' => 'wait-kueski-payment',
             'limit' => 3,
         );
-        
         $orders = wc_get_orders( $args );
-        
         if( count( $orders ) == 0){
             return;
         }
 
         $payments = array();
         $order_collection = array();
-
         foreach ($orders as $order) {
             $order_id  = $order->get_id();
             $payment_id = $order->get_meta('kp_payment_id');
