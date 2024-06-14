@@ -3,7 +3,7 @@ Contributors: Kueski
 Tags: woocommerce, kueski, payment, shipping
 Requires at least: 3.9
 Tested up to: 6.4.3
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: Commercial
 
 Adds Kueski gateway to the WooCommerce plugin
