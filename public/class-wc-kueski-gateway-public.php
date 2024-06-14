@@ -46,7 +46,7 @@ class WC_Kueski_Gateway_Public
 
     public function enqueue_block_scripts(){
         wp_enqueue_script(
-            'tp-widget-cart-block',
+            'kp-widget-cart-block',
             plugins_url('src/block.js', __FILE__),
             array('wp-blocks', 'wp-element', 'wp-editor'),
             filemtime(plugin_dir_path(__FILE__) . 'src/block.js'),
@@ -54,7 +54,7 @@ class WC_Kueski_Gateway_Public
         );
     
         wp_enqueue_style(
-            'tp-widget-cart-style',
+            'kp-widget-cart-style',
             plugins_url('src/style.css', __FILE__),
             array(),
             filemtime(plugin_dir_path(__FILE__) . 'src/style.css')
@@ -62,15 +62,13 @@ class WC_Kueski_Gateway_Public
     }
 
     public function register_widget_block(){
-        register_block_type('tp-widget-cart/tp-widget', array(
+        register_block_type('kp-widget-cart/kp-widget', array(
             'render_callback' => array($this, 'render_widget_block')
         ));
     }
 
     public function render_widget_block(){
-        return '<div class="tp-widget-cart">
-                widget cart clase
-                <img src="URL_DE_TU_BANNER" alt="Mi Banner" />
+        return '<div class="kp-widget-cart">
             </div>';
     }
 
@@ -204,7 +202,7 @@ class WC_Kueski_Gateway_Public
         $text_aling = $this->settings['text_align'];
 ?> 
         <div class="row">
-            <div class="col-md-12" class="woo-kueskipay-widget">
+            <div class="col-md-12 woo-kueskipay-widget">
                 <kueskipay-widget 
                     data-kpay-widget-amount="<?php echo esc_attr($price); ?>" 
                     data-kpay-widget-type="<?php echo esc_attr($type); ?>" 
