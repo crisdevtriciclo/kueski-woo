@@ -193,13 +193,13 @@ class WC_Kueski_Gateway_Public
         $client_id = $this->settings['client_id'];
         if ($type == 'product') {
             $color_schema = $this->settings['color_scheme'];
+            $text_aling = $this->settings['text_align'];
         } else if ($type == 'cart') {
             $color_schema = $this->settings['color_scheme_cart'];
-        } else if ($type == 'checkout') {
-            $color_schema = $this->settings['color_scheme_checkout'];
+            $text_aling = $this->settings['text_align_cart'];
         }
         $font_size = $this->settings['font_size'];
-        $text_aling = $this->settings['text_align'];
+        
 ?> 
         <div class="row">
             <div class="col-md-12 woo-kueskipay-widget">

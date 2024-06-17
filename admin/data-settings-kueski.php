@@ -58,14 +58,21 @@ return array(
             ' <a href="' . $log_url . '" target="_blank">Descargar logs</a>.',
         'default' => 'yes',
     ),
+    'title' => array(
+        'title' => 'Configuración de widgets',
+        'type' => 'html',
+        'description' => '
+                <hr border: 1px solid #ccc;>
+            ',
+    ),
     'color_scheme' => array(
         'title' => __('Color del widget producto', 'kueski-gateway'),
         'type' => 'select',
         'options' => $color_schema,
-        'description' => __('Selecciona el color del widget en la página de producto', 'kueski-gateway'),
+        'description' => __('Selecciona el color del widget en la página de producto.', 'kueski-gateway'),
     ),
     'text_align' => array(
-        'title' => __('Alineación del widget de producto', 'kueski-gateway'),
+        'title' => __('Alineación del widget de producto.', 'kueski-gateway'),
         'type' => 'select',
         'options' => $text_aling,
         'description' => __('Selecciona la alineación del texto.', 'kueski-gateway'),
@@ -74,7 +81,7 @@ return array(
         'title' => __('Bloque de widget producto', 'kueski-gateway'),
         'type' => 'select',
         'options' => $product_block_position,
-        'description' => __('Bloque donde se muestra el widget del carrito', 'kueski-gateway'),
+        'description' => __('Bloque donde se muestra el widget del producto.', 'kueski-gateway'),
     ),
     'product_widget_custom_block' => array(
         'title' => __('Bloque personalizado product', 'kueski-gateway'),
@@ -105,12 +112,6 @@ return array(
         'type' => 'text',
         'description' => __('Ingresa un bloque personalizado.', 'kueski-gateway'),
         'default' => '',
-    ),
-    'color_scheme_checkout' => array(
-        'title' => __('Color del widget checkout', 'kueski-gateway'),
-        'type' => 'select',
-        'options' => $color_schema,
-        'description' => __('Selecciona el color del widget en el checkout', 'kueski-gateway'),
     ),
     'font_size' => array(
         'title' => __('Tamaño de la fuente', 'kueski-gateway'),

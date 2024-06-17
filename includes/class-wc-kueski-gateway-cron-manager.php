@@ -37,11 +37,8 @@ class WC_Kueski_Gateway_CronManager
 
         $payments = array();
         $order_collection = array();
-
         foreach ($orders as $order) {
             $order_id  = $order->get_id();
-            // $order_payment = $order->get_payment_method();
-            // $order_status  = $order->get_status();
             $payment_id = $order->get_meta('kp_payment_id');
             if($payment_id!=''){
                 array_push($payments, $payment_id);
@@ -49,8 +46,10 @@ class WC_Kueski_Gateway_CronManager
             $order_collection[$order_id] = $payment_id;
         }
 
+        if( count($payments) == 0 ){
+            return;
+        }
         $payment_ids = implode(',', $payments);
-
         $response = $this->api->wp_orders_sync($payment_ids);
 
         if($response['status'] == 'success')
