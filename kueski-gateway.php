@@ -6,7 +6,7 @@
  * Description: Kueski plugin for WooCommerce
  * Author: Kueski
  * Author URI: https://www.kueski.com/
- * Version: 2.1.0
+ * Version: 2.1.1
  * License: Commercial use allowed (Non-assignable & non-transferable), can modify source-code but cannot distribute modifications (derivative works).
  * Text Domain: kueski-gateway
  * Domain Path: /languages/
