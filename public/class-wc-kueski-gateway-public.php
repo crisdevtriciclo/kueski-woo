@@ -45,14 +45,6 @@ class WC_Kueski_Gateway_Public
     }
 
     public function enqueue_block_scripts(){
-        wp_enqueue_script(
-            'kp-widget-cart-block',
-            plugins_url('src/block.js', __FILE__),
-            array('wp-blocks', 'wp-element', 'wp-editor'),
-            filemtime(plugin_dir_path(__FILE__) . 'src/block.js'),
-            true
-        );
-    
         wp_enqueue_style(
             'kp-widget-cart-style',
             plugins_url('src/style.css', __FILE__),
