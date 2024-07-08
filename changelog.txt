@@ -1,4 +1,12 @@
 *** Changelog ***
+= 2.1.2 - 2024-07-08 =
+* Fix - Display shipping methods in block-based themes
+= 2.1.1 - 2024-06-17 =
+* Remove checkout widget from module options
+= 2.1.0 - 2024-06-14 =
+* Display widgets in cart block
+= 2.0.0 - 2024-06-05 =
+* Module compatible with blocks
 = 1.3.2 - 2024-04-03 =
 * Update - Remove Kueski-Authorization header in monitoring endpoint
 
