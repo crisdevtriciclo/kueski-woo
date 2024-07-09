@@ -1,4 +1,6 @@
 *** Changelog ***
+= 2.2.0 - 2024-07-09 =
+* Fix - Remove WP shortcodes from item description 
 = 2.1.2 - 2024-07-08 =
 * Fix - Display shipping methods in block-based themes
 = 2.1.1 - 2024-06-17 =
