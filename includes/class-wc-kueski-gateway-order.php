@@ -213,7 +213,6 @@ class WC_Kueski_Gateway_Order
             $item->price = $rounded_total;
             $item->currency = $currency;
             $item->sku = $product->get_sku();
-            // $item->tax = $rounded_total_tax;
             
             $items[] = $item;
         }
