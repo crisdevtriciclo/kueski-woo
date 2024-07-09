@@ -185,6 +185,21 @@ class WC_Kueski_Gateway_Order
             $item = new stdClass;
             $item->name = $values['name'];
             $item->description = !$description || empty($description) ? $values['name'] : $description;
+
+            $special_chars = '/[<>&\[\]]/';
+            if( preg_match( $special_chars, $item->description ) ){
+                $item->description = $values['name'];
+            }
+            $item->description = str_replace(
+                ['"',"\n", "\r", "  "],
+                '',
+                $item->description
+            );
+            $item->description = preg_replace(
+                '/\b\w+=/',
+                '',
+                $item->description
+            );
             $item->description = str_replace(
                 array('á', 'Á', 'é', 'É', 'í', 'Í', 'ó', 'Ó', 'ú', 'Ú', 'ñ', 'Ñ'),
                 array('a', 'A', 'e', 'E', 'i', 'I', 'o', 'O', 'u', 'U', 'n', 'N'),
