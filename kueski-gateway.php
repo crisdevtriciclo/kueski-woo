@@ -7,7 +7,7 @@
  * Author: Kueski
  * Author URI: https://www.kueski.com/
  * Version: 2.2.0
- * License: Commercial use allowed (Non-assignable & non-transferable), can modify source-code but cannot distribute modifications (derivative works).
+ * License: GPL-2.0
  * Text Domain: kueski-gateway
  * Domain Path: /languages/
  * Requires at least: 6.1
