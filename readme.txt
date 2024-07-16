@@ -2,7 +2,7 @@
 Contributors: Kueski 
 Tags: woocommerce, kueski, ecommerce, e-commerce, payment, payment gateway
 Requires at least: 6.0
-Tested up to: 6.6
+Tested up to: 6.5
 Requires PHP: 7.4
 Stable tag: 2.2.1
 License: GPLv2

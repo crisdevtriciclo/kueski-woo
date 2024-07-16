@@ -11,7 +11,7 @@
  * Text Domain: kueski-gateway
  * Domain Path: /languages/
  * Requires at least: 6.1
- * Tested up to: 6.6
+ * Tested up to: 6.5
  * Requires PHP: 7.4
  * WC requires at least: 7.6
  * WC tested up to: 8.9.3
