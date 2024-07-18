@@ -16,7 +16,6 @@ $product_block_position = array(
 );
 $font_size = array("12" => "12", "14" => "14", "16" => "16");
 $text_aling = array("left" => "Izquierda", "right" => "Derecha", "center" => "Centro");
-$log_url = admin_url('admin-post.php?action=kp_display_logs&nonce='.wp_create_nonce('kp_display_logs_nonce'));
 return array(
     'img' => array(
         'title' => '',
@@ -54,8 +53,7 @@ return array(
     'debug' => array(
         'title' => __('Debug Mode', 'kueski-gateway'),
         'type' => 'checkbox',
-        'label' => __('Enable Debug file in the directory', 'kueski-gateway') .
-            ' <a href="' . $log_url . '" target="_blank">Descargar logs</a>.',
+        'label' => __('Enable Debug file in the directory', 'kueski-gateway'),
         'default' => 'yes',
     ),
     'title' => array(
