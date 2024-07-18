@@ -1,5 +1,5 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) exit;
 class WC_Kueski_Gateway_Conciliator
 {
     private $settings;

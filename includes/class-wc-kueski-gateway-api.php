@@ -1,5 +1,5 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) exit;
 use WpOrg\Requests\Requests;
 
 class WC_Kueski_Gateway_Api
