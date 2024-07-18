@@ -100,7 +100,6 @@ class WC_Kueski
         $this->loader->add_action('admin_post_kp_download_logs', $plugin_admin, 'download_logs');
 
         if (is_admin()) {
-            $this->loader->add_action('plugins_loaded', $plugin_admin, 'verify_write_directories', 11);
             $this->loader->add_action('add_meta_boxes', $plugin_admin, 'kp_add_meta_boxes', 11);
         }
     }
