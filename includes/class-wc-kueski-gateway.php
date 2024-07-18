@@ -1,5 +1,5 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * Payment Gateway for Kueski Pay.
  *
@@ -20,7 +20,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
     static private $widget_product           = true;
     static private $widget_cart              = true;
     static private $is_load                  = null;
-    static private $show_debug               = false;
     static private $log                      = null;
     static private $color_schema             = null;
     static private $color_schema_cart          = null;
@@ -49,7 +48,6 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
         self::$client_id                = (string) $this->get_option('client_id');
         self::$sandbox                  = $this->get_option('sandbox') == 'yes';
-        self::$show_debug               = $this->get_option('debug') == 'yes';
         self::$widget_product           = true;
         self::$widget_cart              = true;
         self::$color_schema             = (string) $this->get_option('color_scheme');

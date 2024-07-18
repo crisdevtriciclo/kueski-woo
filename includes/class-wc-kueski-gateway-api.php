@@ -1,5 +1,5 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) exit;
 use WpOrg\Requests\Requests;
 
 class WC_Kueski_Gateway_Api
@@ -197,13 +197,13 @@ class WC_Kueski_Gateway_Api
             //Check for valid cache data
             $metadata = $this->wp_get_metadata(0, $cache_id);
             if( $metadata !== false ){
-                return $metadata;
+                if( isset($metadata['status']) ){
+                    return $metadata;
+                }
             }
         }
-
         try {
             $response = $this->wp_validate_keys();
-            $response['time'] = time();
             $this->wp_set_metadata(0, $cache_id, $response);
         } catch (Exception $e) {
             return false;

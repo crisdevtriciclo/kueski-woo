@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 if (defined('PHP_SESSION_NONE') && session_id() == PHP_SESSION_NONE || session_id() == '') {
     session_start();
 }
@@ -16,7 +17,6 @@ $product_block_position = array(
 );
 $font_size = array("12" => "12", "14" => "14", "16" => "16");
 $text_aling = array("left" => "Izquierda", "right" => "Derecha", "center" => "Centro");
-$log_url = admin_url('admin-post.php?action=kp_display_logs&nonce='.wp_create_nonce('kp_display_logs_nonce'));
 return array(
     'img' => array(
         'title' => '',
@@ -49,13 +49,6 @@ return array(
         'title' => __('Sandbox Mode', 'kueski-gateway'),
         'type' => 'checkbox',
         'label' => __('In Sandbox mode you must change the credentials to those of a Sandbox project.', 'kueski-gateway'),
-        'default' => 'yes',
-    ),
-    'debug' => array(
-        'title' => __('Debug Mode', 'kueski-gateway'),
-        'type' => 'checkbox',
-        'label' => __('Enable Debug file in the directory', 'kueski-gateway') .
-            ' <a href="' . $log_url . '" target="_blank">Descargar logs</a>.',
         'default' => 'yes',
     ),
     'title' => array(

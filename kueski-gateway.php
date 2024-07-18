@@ -6,15 +6,15 @@
  * Description: Kueski plugin for WooCommerce
  * Author: Kueski
  * Author URI: https://www.kueski.com/
- * Version: 2.2.0
- * License: Commercial use allowed (Non-assignable & non-transferable), can modify source-code but cannot distribute modifications (derivative works).
+ * Version: 2.2.1
+ * License: GPL-2.0
  * Text Domain: kueski-gateway
  * Domain Path: /languages/
  * Requires at least: 6.1
- * Tested up to: 6.4.3
+ * Tested up to: 6.5
  * Requires PHP: 7.4
- * WC requires at least: 3.9
- * WC tested up to: 8.7.0
+ * WC requires at least: 7.6
+ * WC tested up to: 8.9.3
  */
 
 if ( !defined( 'ABSPATH' ) ) {
