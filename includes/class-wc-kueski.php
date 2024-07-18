@@ -133,10 +133,7 @@ class WC_Kueski
                     'interval' => 300,
                     'display'  => __( 'Once Every 5min' ),
                 );
-                $schedules['every_kueski_remove_logs'] = array(
-                    'interval' => 86400,
-                    'display'  => __( 'Once Every 24h' ),
-                );
+                
                 return $schedules;
             }
         );
@@ -148,15 +145,6 @@ class WC_Kueski
             $cron_manager = new WC_Kueski_Gateway_CronManager($this->get_plugin_name(), $this->get_version(), $this->get_settings());
             $cron_manager->ordersSync();
         });
-        // Delete old logs
-        if ( ! wp_next_scheduled( 'add_every_kueski_remove_logs' ) ) {
-            wp_schedule_event( time(), 'every_kueski_remove_logs', 'add_every_kueski_remove_logs' );
-        }
-        add_action( 'add_every_kueski_remove_logs', function(){
-            $cron_manager = new WC_Kueski_Gateway_CronManager($this->get_plugin_name(), $this->get_version(), $this->get_settings());
-            $cron_manager->removeOldLogs();
-        });
-        
     }
 
     public function run()
