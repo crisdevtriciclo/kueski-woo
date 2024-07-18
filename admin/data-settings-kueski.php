@@ -51,12 +51,6 @@ return array(
         'label' => __('In Sandbox mode you must change the credentials to those of a Sandbox project.', 'kueski-gateway'),
         'default' => 'yes',
     ),
-    'debug' => array(
-        'title' => __('Debug Mode', 'kueski-gateway'),
-        'type' => 'checkbox',
-        'label' => __('Enable Debug file in the directory', 'kueski-gateway'),
-        'default' => 'yes',
-    ),
     'title' => array(
         'title' => 'Configuración de widgets',
         'type' => 'html',
