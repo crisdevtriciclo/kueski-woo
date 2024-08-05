@@ -80,6 +80,7 @@ class WC_Kueski_Gateway_Public
                     <div class="row">
                     <div class="col-md-12 woo-kueskipay-widget">
                     <kueskipay-widget
+                         data-kpay-widget-theme="blocks"
                          data-kpay-widget-type="cart"
                          data-kpay-color-scheme="'.$cart_color_scheme.'"
                          data-kpay-widget-font-size="'.$font_size.'"
@@ -103,6 +104,7 @@ class WC_Kueski_Gateway_Public
                     <div class="row">
                     <div class="col-md-12 woo-kueskipay-widget">
                     <kueskipay-widget
+                         data-kpay-widget-theme="blocks"
                          data-kpay-widget-type="product"
                          data-kpay-color-scheme="'.$product_color_scheme.'"
                          data-kpay-widget-font-size="'.$font_size.'"
@@ -180,9 +182,6 @@ class WC_Kueski_Gateway_Public
     public function display_widget($price, $type = 'cart', $name = false)
     {
         $price = (int)($price * 100.0);
-        $cdn = $this->settings['is_sandbox'] ? 'sandbox-' : '';
-        $sandbox = $this->settings['is_sandbox'] ? '&sandbox=true' : '';
-        $client_id = $this->settings['client_id'];
         if ($type == 'product') {
             $color_schema = $this->settings['color_scheme'];
             $text_aling = $this->settings['text_align'];
@@ -196,6 +195,7 @@ class WC_Kueski_Gateway_Public
         <div class="row">
             <div class="col-md-12 woo-kueskipay-widget">
                 <kueskipay-widget 
+                    data-kpay-widget-theme="classic"
                     data-kpay-widget-amount="<?php echo esc_attr($price); ?>" 
                     data-kpay-widget-type="<?php echo esc_attr($type); ?>" 
                     data-kpay-color-scheme="<?php echo esc_attr($color_schema); ?>" 
@@ -207,9 +207,6 @@ class WC_Kueski_Gateway_Public
                 }
                 ?>
                 ></kueskipay-widget>
-                <script id="kpay-advertising-script"
-						src="https://<?php echo esc_attr($cdn); ?>cdn.kueskipay.com/widgets.js?authorization=<?php echo esc_attr($client_id.$sandbox); ?>&integration=woocommerce&version=v<?php echo esc_attr($this->version); ?>">
-						</script>
             </div>
         </div>
     <?php
@@ -217,7 +214,7 @@ class WC_Kueski_Gateway_Public
 
     public function add_widget_init()
     {
-        $cdn = $this->settings['is_sandbox'] ? 'sandbox-' : '';
+        $cdn = $this->settings['is_sandbox'] ? '' : '';
         $sandbox = $this->settings['is_sandbox'] ? '&sandbox=true' : '';
         $client_id = $this->settings['client_id'];
     ?>
@@ -229,7 +226,8 @@ class WC_Kueski_Gateway_Public
             addEventListener("DOMContentLoaded", function(){
                 setTimeout(function() {
                     let kpayWidget = document.querySelector('kueskipay-widget');
-                    if( kpayWidget ){
+                    let kpayScript = document.getElementById('kpay-advertising-script');
+                    if( kpayWidget && kpayScript ){
                         new KueskipayAdvertising().init();
                     }
                 }, 1000)

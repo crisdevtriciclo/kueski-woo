@@ -101,15 +101,18 @@ class WC_Kueski
 
     private function define_public_hooks(){
         $plugin_public = new WC_Kueski_Gateway_Public($this->get_plugin_name(), $this->get_version(), $this->get_settings());
+        $this->loader->add_action('wp_footer', $plugin_public, 'add_widget_init', 11);
+
         //Block Widgets
         $this->loader->add_action('enqueue_block_assets', $plugin_public, 'enqueue_block_scripts');
         $this->loader->add_action('init', $plugin_public, 'register_widget_block');
         $this->loader->add_filter('render_block', $plugin_public, 'display_widget_block', 10, 2);
         
         //Widgets
-        $this->loader->add_action('woocommerce_before_add_to_cart_form', $plugin_public, 'display_widget_product', 11);
+        $settings = $this->settings->get_settings();
+        $position = isset($settings['product_widget_position']) ? $settings['product_widget_position'] : 'woocommerce_before_add_to_cart_form';
+        $this->loader->add_action($position, $plugin_public, 'display_widget_product', 11);
         $this->loader->add_action('woocommerce_proceed_to_checkout', $plugin_public, 'display_widget_cart', 11);
-        $this->loader->add_action('wp_footer', $plugin_public, 'add_widget_init', 11);
         //Setup endpoints
         $this->loader->add_action('template_redirect', $plugin_public, 'kueski_conciliation_endpoint');
 
