@@ -70,7 +70,7 @@ class WC_Kueski_Gateway_CronManager
                         $payment_title = $order->get_payment_method();
                         if( $payment_title == 'kueski-gateway' ){
                             $order->update_status( $new_status, __( 'Kueski: Transacción cancelada.', 'kueski-gateway' ) );
-                            wc_add_notice(__('Tu pedido ha sido cancelado.', 'text-domain'));
+                            wc_add_notice(__('Tu pedido ha sido cancelado.', 'kueski-gateway'));
                         }
                     }
                 }

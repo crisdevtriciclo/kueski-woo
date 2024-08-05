@@ -32,7 +32,7 @@ class WC_Kueski_Gateway_Conciliator
                     break;
             }
         } else {
-            wc_add_notice(__('Número de orden no encontrado.', 'text-domain'), 'error');
+            wc_add_notice(__('Número de orden no encontrado.', 'tkueski-gateway'), 'error');
             $redirect_url = wc_get_cart_url();
             wp_redirect($redirect_url);
             exit();
@@ -56,7 +56,7 @@ class WC_Kueski_Gateway_Conciliator
     private function cancelOrder($order)
     {
         $this->validateStatusAndPayment($order, 'pending', 'La orden no ha podido cancelarse.');
-        $order->update_status('cancelled', __('Kueski: Transacción cancelada por el usuario.'));
+        $order->update_status('cancelled', __('Kueski: Transacción cancelada por el usuario.', 'kueski-gateway'));
         wc_add_notice(__('Tu pedido ha sido cancelado.', 'kueski-gateway'));
         $this->goToCart();
     }
@@ -64,7 +64,7 @@ class WC_Kueski_Gateway_Conciliator
     private function rejectOrder($order)
     {
         $this->validateStatusAndPayment($order, 'pending', 'La orden no ha podido cancelarse.');
-        $order->update_status('cancelled', __('Kueski: El pago ha sido denegado.'));
+        $order->update_status('cancelled', __('Kueski: El pago ha sido denegado.', 'kueski-gateway'));
         wc_add_notice(__('El pago no ha podido completarse.', 'kueski-gateway'), 'error');
         $this->goToCart();
     }
@@ -72,7 +72,7 @@ class WC_Kueski_Gateway_Conciliator
     private function failOrder($order)
     {
         $this->validateStatusAndPayment($order, 'pending', 'La orden no ha podido cancelarse.');
-        $order->update_status('cancelled', __('Kueski: Ha ocurrido un error al procesar el pago.'));
+        $order->update_status('cancelled', __('Kueski: Ha ocurrido un error al procesar el pago.', 'kueski-gateway'));
         wc_add_notice(__('El pago no ha podido completarse.', 'kueski-gateway'), 'error');
         $this->goToCart();
     }

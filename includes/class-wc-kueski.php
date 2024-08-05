@@ -128,7 +128,7 @@ class WC_Kueski
         add_filter( 'cron_schedules', function ( $schedules ) {
                 $schedules['every_kueski_sync'] = array(
                     'interval' => 300,
-                    'display'  => __( 'Once Every 5min' ),
+                    'display'  => __( 'Once Every 5min', 'kueski-gateway'),
                 );
                 
                 return $schedules;
