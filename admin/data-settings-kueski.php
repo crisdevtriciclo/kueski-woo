@@ -13,8 +13,17 @@ $cart_block_position = array(
 );
 $product_block_position = array(
     'woocommerce/product-price' => 'Price',
+    'woocommerce/product-title' => 'Title',
     'woocommerce/product-add-to-cart' => 'Add to Cart'
 );
+
+$product_widget_position = array(
+    'woocommerce_before_add_to_cart_form' => 'Price',
+    'woocommerce_product_meta_end' => 'After description',
+    'woocommerce_single_product_summary' => 'Meta info',
+    'woocommerce_after_single_product_summary' => 'Bottom'
+);
+
 $font_size = array("12" => "12", "14" => "14", "16" => "16");
 $text_aling = array("left" => "Izquierda", "right" => "Derecha", "center" => "Centro");
 return array(
@@ -70,11 +79,17 @@ return array(
         'options' => $text_aling,
         'description' => __('Selecciona la alineación del texto.', 'kueski-gateway'),
     ),
+    'product_widget_position' => array(
+        'title' => __('Ubicación de widget producto', 'kueski-gateway'),
+        'type' => 'select',
+        'options' => $product_widget_position,
+        'description' => __('Ubicación del widget en temas clásicos.', 'kueski-gateway'),
+    ),
     'product_widget_block' => array(
         'title' => __('Bloque de widget producto', 'kueski-gateway'),
         'type' => 'select',
         'options' => $product_block_position,
-        'description' => __('Bloque donde se muestra el widget del producto.', 'kueski-gateway'),
+        'description' => __('Ubicación del widget en temas de Bloques.', 'kueski-gateway'),
     ),
     'product_widget_custom_block' => array(
         'title' => __('Bloque personalizado product', 'kueski-gateway'),
