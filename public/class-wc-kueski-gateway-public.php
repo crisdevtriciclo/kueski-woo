@@ -221,7 +221,7 @@ class WC_Kueski_Gateway_Public
 
     public function add_widget_init()
     {
-        $cdn = $this->settings['is_sandbox'] ? '' : '';
+        $cdn = $this->settings['is_sandbox'] ? 'sandbox-' : '';
         $sandbox = $this->settings['is_sandbox'] ? '&sandbox=true' : '';
         $client_id = $this->settings['client_id'];
     ?>
