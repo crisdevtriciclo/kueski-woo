@@ -3,13 +3,15 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class WC_Kueski_Gateway_Conciliator
 {
     private $settings;
-    public function conciliate()
+
+    public function __construct($settings)
     {
-        if( isset($_GET['nonce']) ){
-            wp_verify_nonce( $_GET['nonce'], 'kp_in_cociliate_nonce');
-        }
-        $encoded_order_id = $_GET['order_id'];
-        $order_status = $_GET['payment_status'];
+        $this->settings = $settings;
+    }
+
+    public function conciliate($encoded_order_id, $order_status)
+    {
+        $order_id = WC_Kueski_Gateway_Encryptor::decryptData($encoded_order_id, $this->settings['client_id']);
         $settingsClass = new WC_Kueski_Gateway_Settings();
         $this->settings = $settingsClass->get_settings();
         
