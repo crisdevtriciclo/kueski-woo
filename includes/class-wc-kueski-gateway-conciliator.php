@@ -12,10 +12,6 @@ class WC_Kueski_Gateway_Conciliator
     public function conciliate($encoded_order_id, $order_status)
     {
         $order_id = WC_Kueski_Gateway_Encryptor::decryptData($encoded_order_id, $this->settings['client_id']);
-        $settingsClass = new WC_Kueski_Gateway_Settings();
-        $this->settings = $settingsClass->get_settings();
-        
-        $order_id = WC_Kueski_Gateway_Encryptor::decryptData($encoded_order_id, $this->settings['client_id']);
         $order = wc_get_order($order_id);
         
         if ($order) {
