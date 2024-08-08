@@ -55,7 +55,7 @@ class WC_Kueski_Gateway_Api
 
     public function wp_validate_keys(){
         $base_url = $this->getUrl() . "api/v1/merchant/validate-keys?api_key=" . $this->settings['client_id'];
-        $user_agent = $_SERVER['HTTP_USER_AGENT'];
+        $user_agent = $this->getUserAgent();
         $kp_identifier = $this->getKpIdentifier();
 
         $headers = array(
@@ -93,7 +93,7 @@ class WC_Kueski_Gateway_Api
         $source = WC_Kueski_Gateway_Helper::is_mobile() ? 'mobile' : 'web';
         $post = wp_json_encode($arr_order);
 
-        $user_agent = $_SERVER['HTTP_USER_AGENT'];
+        $user_agent = $this->getUserAgent();
         $headers = array(
             'Authorization' => 'Bearer ' . $this->settings['client_id'],
             'Content-Length' => strlen($post),
@@ -151,7 +151,7 @@ class WC_Kueski_Gateway_Api
         $fields = array('order_ids' => $order_ids);
         $post = wp_json_encode($fields);
 
-        $user_agent = $_SERVER['HTTP_USER_AGENT'];
+        $user_agent = $this->getUserAgent();
         $headers = array(
             'Authorization' => 'Bearer ' . $api_key,
             'Content-Type' => 'application/json',
@@ -247,5 +247,11 @@ class WC_Kueski_Gateway_Api
         }
 
         return $wc_version;
+    }
+
+    public function getUserAgent(){
+        $user_agent = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field($_SERVER['HTTP_USER_AGENT']) : null;
+        $user_agent = esc_attr($user_agent);
+        return $user_agent;
     }
 }
