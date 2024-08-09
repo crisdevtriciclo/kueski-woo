@@ -67,11 +67,11 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         $this->helper = new WC_Kueski_Gateway_Helper();
         $this->api = new WC_Kueski_Gateway_Api($settings);
         $this->order = new WC_Kueski_Gateway_Order($settings);
-
-        if( isset($_GET['nonce']) ){
-            wp_verify_nonce( $_GET['nonce'], 'kp_in_config_nonce');
-        }
-        if ( is_admin() && isset( $_GET['section'] ) && $this->id == $_GET['section'] ) {
+        
+        $section = isset( $_GET['section'] ) ? sanitize_text_field($_GET['section']) : null;
+        $section = esc_attr($section);
+        
+        if ( is_admin() && $section !== null && $this->id == $section ) {
             $this->run_admin_validators();
             $this->init_form_fields();
         }

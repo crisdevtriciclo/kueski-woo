@@ -6,7 +6,7 @@
  * Description: Kueski plugin for WooCommerce
  * Author: Kueski
  * Author URI: https://www.kueski.com/
- * Version: 2.2.2
+ * Version: 2.2.3
  * License: GPL-2.0
  * Text Domain: kueski-gateway
  * Domain Path: /languages/
@@ -38,12 +38,12 @@ if (!defined('KUESKI_PATH_ORDER')) {
 
 include(plugin_dir_path(__FILE__) . 'includes/class-wc-kueski.php');
 
-function kp_woocommerce_run()
+function kueskipay_gateway_run()
 {
     $plugin = new WC_Kueski();
     $plugin->run();
 }
-kp_woocommerce_run();
+kueskipay_gateway_run();
 
 /**
  * Custom function to declare compatibility with cart_checkout_blocks feature 

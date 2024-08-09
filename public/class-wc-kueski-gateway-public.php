@@ -41,7 +41,7 @@ class WC_Kueski_Gateway_Public
         $this->plugin_name = $plugin_name;
         $this->version = $version;
         $this->settings = $settings->get_settings();
-        $this->conciliator = new WC_Kueski_Gateway_Conciliator();
+        $this->conciliator = new WC_Kueski_Gateway_Conciliator( $this->settings );
     }
 
     public function enqueue_block_scripts(){
@@ -169,16 +169,23 @@ class WC_Kueski_Gateway_Public
 
     public function kueski_conciliation_endpoint()
     {
-        if( isset($_GET['nonce']) ){
-            wp_verify_nonce( $_GET['nonce'], 'kp_in_cociliate_nonce');
+
+        if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET[ 'kp_in_cociliate_nonce' ] ) ), 'kp_in_cociliate' ) ) {
+            return;
         }
-        if( isset($_GET['kp-conciliation']) ){
-            $conciliator = new WC_Kueski_Gateway_Conciliator();
-            $conciliator->conciliate();
-            exit;
+
+        $conciliation = isset( $_GET['kp-conciliation'] ) ? sanitize_text_field($_GET['kp-conciliation']) : null;
+        $conciliation = esc_attr($conciliation);
+
+        if($conciliation){
+            $encoded_order_id = isset($_GET['order_id']) ? sanitize_text_field($_GET['order_id']) : null;
+            $encoded_order_id = esc_attr($encoded_order_id);
+            $order_status = isset($_GET['payment_status']) ? sanitize_text_field($_GET['payment_status']) : null;
+            $order_status = esc_attr($order_status);
+            $this->conciliator->conciliate($encoded_order_id, $order_status);
         }
     }
-
+    
     public function display_widget($price, $type = 'cart', $name = false)
     {
         $price = (int)($price * 100.0);
@@ -214,7 +221,7 @@ class WC_Kueski_Gateway_Public
 
     public function add_widget_init()
     {
-        $cdn = $this->settings['is_sandbox'] ? '' : '';
+        $cdn = $this->settings['is_sandbox'] ? 'sandbox-' : '';
         $sandbox = $this->settings['is_sandbox'] ? '&sandbox=true' : '';
         $client_id = $this->settings['client_id'];
     ?>

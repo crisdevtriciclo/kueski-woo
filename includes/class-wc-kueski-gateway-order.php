@@ -72,13 +72,15 @@ class WC_Kueski_Gateway_Order
         
         $url = get_home_url();
         $encrypted_order_id = WC_Kueski_Gateway_Encryptor::encryptData($order_id, $this->settings['client_id']);
-        $url = $url.'?kp-conciliation&order_id='.$encrypted_order_id.'&payment_status=';
+        $url = $url.'?kp-conciliation=true&order_id='.$encrypted_order_id;
+        $nonce = wp_create_nonce('kp_in_cociliate');
+        $nonced_url = add_query_arg('kp_in_cociliate_nonce', $nonce, $url);
 
         $callbacks = array(
-            'on_success' => $url.'success',
-            'on_reject' => $url.'reject',
-            'on_canceled' => $url.'canceled',
-            'on_failed' => $url.'failed'
+            'on_success' => $nonced_url.'&payment_status=success',
+            'on_reject' => $nonced_url.'&payment_status=reject',
+            'on_canceled' => $nonced_url.'&payment_status=canceled',
+            'on_failed' => $nonced_url.'&payment_status=failed'
         );
 
         return $callbacks;
