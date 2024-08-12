@@ -57,6 +57,7 @@ class WC_Kueski
         $this->define_admin_hooks();
         $this->define_public_hooks();
         $this->define_cron_jobs();
+        $this->define_refund_hooks();
     }
 
     private function load_dependencies()
@@ -73,6 +74,7 @@ class WC_Kueski
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-conciliator.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-cron-manager.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-rest-api.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-kueski-gateway-refund.php';
 
         $this->loader = new WC_Kueski_Gateway_Loader();
         $this->settings = new WC_Kueski_Gateway_Settings();
@@ -142,6 +144,14 @@ class WC_Kueski
             $cron_manager = new WC_Kueski_Gateway_CronManager($this->get_plugin_name(), $this->get_version(), $this->get_settings());
             $cron_manager->ordersSync();
         });
+    }
+
+    public function define_refund_hooks()
+    {
+        $plugin_refund = new Kueski_Gateway_Refund($this->get_settings());
+        if (is_admin()) {
+            $this->loader->add_action('add_meta_boxes', $plugin_refund, 'kueski_add_refund_metabox', 11);
+        }
     }
 
     public function run()
