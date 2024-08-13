@@ -150,7 +150,9 @@ class WC_Kueski
     {
         $plugin_refund = new Kueski_Gateway_Refund($this->get_settings());
         if (is_admin()) {
-            $this->loader->add_action('add_meta_boxes', $plugin_refund, 'kueski_add_refund_metabox', 11);
+            $this->loader->add_action('add_meta_boxes', $plugin_refund, 'kueski_add_refund_metabox');
+            $this->loader->add_action('admin_enqueue_scripts', $plugin_refund, 'kueski_refund_enqueue_scripts');
+            $this->loader->add_action('wp_ajax_kueski_process_refund', $plugin_refund, 'kueski_process_refund_ajax');
         }
     }
 

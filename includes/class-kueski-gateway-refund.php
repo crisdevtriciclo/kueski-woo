@@ -27,8 +27,9 @@ class Kueski_Gateway_Refund
         $order_number = $order->get_order_number();
         $order_total = $order->get_total();
         $refunded_total = $order->get_total_refunded();
+        $payment_id = $order->get_meta('kp_payment_id');
         $available_for_refund = $order_total - $refunded_total;
-        
+
         ?>
         <form id="kueski_refund_form">
         <p><strong><?php esc_html_e('Monto de la orden: ', 'kueski-gateway')?></strong><?php echo esc_html($order_total)?></p>
@@ -36,12 +37,73 @@ class Kueski_Gateway_Refund
         <p><strong><?php esc_html_e('Monto disponible para reembolso: ', 'kueski-gateway')?></strong><?php echo esc_html($available_for_refund)?></p>
 
         <p><?php esc_html_e('Monto a reembolsar:') ?></p>
-        <input type="number" step="0.01" min="0" max="<?php echo esc_attr( $available_for_refund );?>">
+        <input type="number" step="0.01" min="0" id="kueski_refund_amount" max="<?php echo esc_attr( $available_for_refund );?>">
+        <input type="hidden" id="kueski_refund_payment_id" max="<?php echo esc_attr( $payment_id );?>">
 
         <p><button type="button" id="kueski_refund_button" class="button-primary"><?php echo esc_attr_e('Aceptar', "kueski-gateway")?></button></p>
         </form>
         
 
         <?php
+    }
+
+    public function kueski_refund_enqueue_scripts($hook){
+        if('post.php' !== $hook || 'shop_order' !== get_post_type()) {
+            return;
+        }
+
+        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js',
+                                array('jquery'), null, true);
+        
+        wp_localize_script('kueski_refund_script', 'kueski_refund_vars', array(
+            'kueski_refund_nonce' => wp_create_nonce('kueski_process_refund_nonce')
+        ));
+
+    }
+
+    public function kueski_process_refund_ajax() {
+
+        // $order_id = 20;
+        // $refund_amount = 20;
+        // $order = wc_get_order($order_id);
+        // $order_items = $order->get_items();
+        // $line_items = array();
+
+        // foreach($order_items as $item_id => $item){
+        //     $qty_to_refund = 1;
+        //     $refund_total = $item->get_total() / $item->get_quantity() * $qty_to_refund;
+        //     $refund_tax = array();
+
+        //     foreach( $item->get_taxes()['total'] as $tax_id => $tax_total ){
+        //         $refund_tax[$tax_id] = $tax_total / $item->get_quantity() * $qty_to_refund;
+        //     }
+
+        //     $line_items[$item_id] = array(
+        //         'qty' => $qty_to_refund,
+        //         'refund_total' => $refund_total,
+        //         'refund_tax' => $refund_tax
+        //     );
+
+        // }
+
+        // $refund = wc_create_refund(array(
+        //     'amount' => $refund_amount,
+        //     'reason' => __('Reembolso', 'kueski-gateway'),
+        //     'order_id' => $order_id,
+        //     'line_items' => $line_items
+        // ));
+
+        // if( is_wp_error($refund) ){
+        //     $message = $refund->get_error_message();
+        //     wp_send_json_error( array('message' => 'error') );    
+        // }
+
+        // Validate nonce
+        if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ 'kueski_refund_nonce' ] ) ), 'kueski_process_refund_nonce' ) ) {
+            wp_send_json_error(array('message' => 'Nonce verification failed.'));
+            wp_die();
+        }
+
+        wp_send_json_success( array('message' => 'okw') );
     }
 }
