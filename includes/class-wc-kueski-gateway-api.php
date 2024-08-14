@@ -212,6 +212,73 @@ class WC_Kueski_Gateway_Api
         return $response;
     }
 
+    public function kueskiRefundOrder($payment_id, $refund_amount){
+
+        $url = $this->getUrl() . "api/v1/order/refund";
+        $url = 'https://payments-private-api-shopify.staging-pay.kueski.codes/api/v1/refunds';
+        
+        $source = WC_Kueski_Gateway_Helper::is_mobile() ? 'mobile' : 'web';
+        $payload = wp_json_encode(array(
+            'payment_id' => $payment_id,
+            'amount' => $refund_amount,
+            'reason' => 'merchant_refund'
+        ));
+        $user_agent = $this->getUserAgent();
+
+        $headers = array(
+            'Authorization' => 'Bearer ' . $this->settings['client_id'],
+            'Content-Length' => strlen($payload),
+            'Content-Type' => 'application/json',
+            'Connection' => 'keep-alive',
+            'User-Agent' => $user_agent,
+            'kp-identifier' => $this->getKpIdentifier(),
+            'kp-name' => $this->settings['kp_name'],
+            'kp-version' => $this->settings['kp_version'],
+            'kp-source' => $source,
+            'kp-trigger' => 'rendered_button',
+            'kp-wp-version' => get_bloginfo('version'),
+            'kp-wc-version' => $this->getWcVersion(),
+            'kp-php-version' => PHP_VERSION
+        );
+
+        $options = array(
+            'timeout' => 120,
+            'connect_timeout' => 0,
+            'follow_redirects' => true,
+            'max_redirects' => 10,
+        );
+
+        WC_Kueski_Gateway_Helper::debug(
+                        "refundOrder RAW[".$url . "]:\n".
+                        WC_Kueski_Gateway_Helper::serialize($headers).
+                        "\n\n$payload\n"
+                        );
+
+        try {
+            $response = Requests::post($url, $headers, $payload, $options);
+            return json_decode( $response->body, true );            
+        } catch ( Exception $e) {
+            $error_msg = $e->getMessage();
+            WC_Kueski_Gateway_Helper::error(
+                                    "Request RefundOrder: " . $error_msg.
+                                    "\nPayment id: " . $payment_id
+                                    );
+
+            $result = (object) array(
+                'status' => 'fail',
+                'message' => $error_msg
+            );
+            return $result;
+        }
+        
+        $result = (object) array(
+            'status' => 'fail',
+            'message' => 'Error inesperado'
+        );
+
+        return $result;
+    }
+
     public function wp_set_metadata($order_id, $key, $value){
         $hash = $order_id . '-' . $key;
         set_transient($hash, $value, 600);

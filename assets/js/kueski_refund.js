@@ -17,7 +17,7 @@ jQuery().ready(function($){
                 if( response.data.message ){
                     alert(response.data.message);
                 }else {
-                    alert('Error: ' + response.data.message);
+                    alert('Error');
                 }
             },
             error: function(){

@@ -4,10 +4,12 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class Kueski_Gateway_Refund 
 {
     private $settings;
+    private $api;
 
     public function __construct($settings)
     {
-        $this->settings = $settings;
+        $this->settings = $settings->get_settings();
+        $this->api = new WC_Kueski_Gateway_Api($this->settings);
     }
 
     public function kueski_add_refund_metabox(){
@@ -38,8 +40,8 @@ class Kueski_Gateway_Refund
 
         <p><?php esc_html_e('Monto a reembolsar:') ?></p>
         <input type="number" step="0.01" min="0" id="kueski_refund_amount" max="<?php echo esc_attr( $available_for_refund );?>">
-        <input type="hidden" id="kueski_refund_payment_id" max="<?php echo esc_attr( $payment_id );?>">
-
+        <input type="hidden" id="kueski_refund_payment_id" value="<?php echo esc_attr( $payment_id );?>">
+        
         <p><button type="button" id="kueski_refund_button" class="button-primary"><?php echo esc_attr_e('Aceptar', "kueski-gateway")?></button></p>
         </form>
         
@@ -104,6 +106,11 @@ class Kueski_Gateway_Refund
             wp_die();
         }
 
-        wp_send_json_success( array('message' => 'okw') );
+        $refund_amount = isset( $_POST['refund_amount'] ) ? sanitize_text_field($_POST['refund_amount']) : null;
+        $payment_id = isset( $_POST['payment_id'] ) ? sanitize_text_field($_POST['payment_id']) : null;
+
+        $response = $this->api->kueskiRefundOrder($payment_id, $refund_amount);
+
+        wp_send_json_success( $response );
     }
 }
