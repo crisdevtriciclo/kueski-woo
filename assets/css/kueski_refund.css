@@ -29,6 +29,7 @@
     padding: 15px;
     background: #f9f9f9;
     border: 1px solid #e5e5e5;
+    text-align: right;
 }
 
 .kueski-order-refund-items {
@@ -36,4 +37,23 @@
     padding: 15px;
     background: #f9f9f9;
     border: 1px solid #e5e5e5;
+    text-align: right;
+}
+
+.kueski-order-refund-summary {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px dolid #e5e5e5;
+    text-align: right;
+}
+
+.kueski-refunded-amount {
+    color: #a00;
+}
+
+
+.kueski-refunded-qty {
+    display: block;
+    color: #a00;
 }
