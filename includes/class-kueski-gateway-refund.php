@@ -28,8 +28,14 @@ class Kueski_Gateway_Refund
 
         $refunds = $order->get_refunds();
         $refunded_quantities = array();
+        $shipping_refunded = false;
 
         foreach($refunds as $refund) {
+            
+            if( $refund->get_meta('kueski_shipping_refunded') ){
+                $shipping_refunded = true;
+            }
+
             foreach( $refund->get_items() as $refunded_item_id => $refunded_item) {
                 $product_id = $refunded_item->get_product_id();
                 $refunded_quantity = abs($refunded_item->get_quantity());
@@ -40,7 +46,6 @@ class Kueski_Gateway_Refund
                     $refunded_quantities[$product_id] = $refunded_quantity;
                 }
             }
-
         }
 
         $order_total = $order->get_total();
@@ -52,6 +57,8 @@ class Kueski_Gateway_Refund
         $shipping_tax = $order->get_shipping_tax();
         $shipping_method = $order->get_shipping_method();
         $shipping_cost = $shipping_total + $shipping_tax;
+        $shipping_disabled = $shipping_refunded ? 'disabled' : '';
+        $shipping_checked = $shipping_refunded ? 'checked' : '';
 
         ?>
         <table class="kueski-list-table widefat fixed striped">
@@ -127,7 +134,10 @@ class Kueski_Gateway_Refund
                     <td></td>
                     <td>
                         <label for="kueski_refund_shipping"><?php echo esc_html_e('Reembolsar envío', 'kueski-gateway');?></label>
-                        <input type="checkbox" id="kueski_refund_shipping" value="1" data-shipping-cost="<?php echo esc_attr($shipping_cost);?>">
+                        <input type="checkbox" <?php echo esc_attr($shipping_checked); ?> <?php echo esc_attr($shipping_disabled); ?> 
+                            id="kueski_refund_shipping" value="1" data-shipping-cost="<?php echo esc_attr($shipping_cost);?>"
+                            data-shipping-refunded="<?php echo esc_attr($shipping_refunded); ?>"
+                            >
                     </td>
                     <td><?php echo wc_price($shipping_cost);?></td>
                 </tr>
@@ -160,9 +170,9 @@ class Kueski_Gateway_Refund
             return;
         }
 
-        wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css?v=2');
+        wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css?v=3');
 
-        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v=2',
+        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v=3',
                                 array('jquery'), null, true);
         
         wp_localize_script('kueski_refund_script', 'kueski_refund_vars', array(
@@ -234,7 +244,6 @@ class Kueski_Gateway_Refund
             wp_send_json_error(array('message' => 'no hay orden'));
         }
 
-        
         $line_items = array();
         $total_items = 0;
         $totals = array();
@@ -254,15 +263,37 @@ class Kueski_Gateway_Refund
             }
         }
 
-        if( $refund_shipping ) {
-            $shipping_cost = $order->get_shipping_total();
-            if( $shipping_cost > 0 ){
-                $line_items['shipping'] = array(
-                    'qty' => 1,
-                    'refund_total' => wc_format_decimal($shipping_cost),
-                    'refund_tax' => array()
-                );
+        // Refund shipping
+        $shipping_cost = $order->get_shipping_total();
+        $shipping_tax_total = $order->get_shipping_tax();
+        $shipping_tax_refund = array();
+
+        // Calculate shipping taxes
+        if($shipping_tax_total > 0){
+            $shipping_items = $order->get_items('shipping');
+            foreach($shipping_items as $shipping_item) {
+                $taxes = $shipping_item->get_meta('taxes');
+                if(!empty( $taxes )) {
+                    $taxes = maybe_unserialize($taxes);
+                    foreach($taxes as $tax_rate_id => $tax_amount){
+                        if( !isset($shipping_tax_refund[$tax_rate_id]) ){
+                            $shipping_tax_refund[$tax_rate_id] = wc_format_decimal($tax_amount);
+                        }
+                    }
+                }
             }
+        }
+        
+        if( $refund_shipping ) {
+            $shipping_lines = array(
+                array(
+                    'method_id' => $order->get_shipping_method(),
+                    'total' => wc_format_decimal($shipping_cost),
+                    'taxes' => $shipping_tax_refund
+                )
+            );
+        }else{
+            $shipping_lines = array();
         }
 
         $refund_data = array(
@@ -270,15 +301,21 @@ class Kueski_Gateway_Refund
             'reason' => 'Reembolso manual',
             'order_id' => $order_id,
             'refund_payment' => false,
-            'line_items' => $line_items
+            'line_items' => $line_items,
+            'shipping_lines' => $shipping_lines
         );
 
         $refund = wc_create_refund($refund_data);
 
+        if($refund_shipping) {
+            $refund->update_meta_data('kueski_shipping_refunded', true);
+            $refund->save();
+        }
+
         if( is_wp_error($refund) ) {
             wp_send_json_error(
                 array(
-                    'message' => $refund->get_error_message(),
+                    'message' => $refund->get_error_message() . 'ok',
                     'refund_data' => $refund_data
                 )
             );

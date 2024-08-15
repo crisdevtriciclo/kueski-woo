@@ -31,8 +31,11 @@ jQuery().ready(function($){
         });
 
         if( $('#kueski_refund_shipping').is(':checked') ){
-            var shippingCost = $('#kueski_refund_shipping').data('shipping-cost');
-            totalRefund += shippingCost;
+            var shippingRefunded = $('#kueski_refund_shipping').data('shipping-refunded');
+            if( !shippingRefunded ){
+                var shippingCost = $('#kueski_refund_shipping').data('shipping-cost');
+                totalRefund += shippingCost;
+            }
         }
 
         $('#kueski_refund_total').val(totalRefund);
@@ -44,6 +47,9 @@ jQuery().ready(function($){
     $('#kueski_refund_button').on('click', function(e) {
         e.preventDefault();
         var refundAmount = $('#kueski_refund_total').val();
+        if(refundAmount <= 0){
+            return;
+        }
         var paymentId = $('#kueski_refund_payment_id').val();
         var refundShipping = $('#kueski_refund_shipping').is(':checked') ? 1 : 0;
         
@@ -57,7 +63,7 @@ jQuery().ready(function($){
             quantities: quantities,
             refund_shipping: refundShipping
         };
-        
+
         $.ajax({
             url: ajaxurl,
             method: 'POST', 
