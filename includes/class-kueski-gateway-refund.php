@@ -122,7 +122,7 @@ class Kueski_Gateway_Refund
 
         wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css');
 
-        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js',
+        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v=1',
                                 array('jquery'), null, true);
         
         wp_localize_script('kueski_refund_script', 'kueski_refund_vars', array(
@@ -133,6 +133,8 @@ class Kueski_Gateway_Refund
 
     public function kueski_process_refund_ajax() {
 
+
+        
         // $order_id = 20;
         // $refund_amount = 20;
         // $order = wc_get_order($order_id);
@@ -174,8 +176,68 @@ class Kueski_Gateway_Refund
             wp_die();
         }
 
+
         $refund_amount = isset( $_POST['refund_amount'] ) ? sanitize_text_field($_POST['refund_amount']) : null;
+        $refund_amount = esc_attr($refund_amount);
         $payment_id = isset( $_POST['payment_id'] ) ? sanitize_text_field($_POST['payment_id']) : null;
+        $refund_amount = esc_attr($refund_amount);
+        $order_id = isset( $_POST['order_id'] ) ? sanitize_text_field($_POST['order_id']) : null;
+        $order_id = esc_attr($order_id);
+
+        $item_ids = array_map('intval', $_POST['item_ids']);
+        $quantities = array_map('intval', $_POST['quantities']);
+
+        $order = wc_get_order($order_id);
+        if(!$order) {
+            wp_send_json_error(array('message' => 'no hay orden'));
+        }
+
+        $line_items = array();
+        $total_items = 0;
+        $totals = array();
+        foreach( $item_ids as $item_id ){
+            if(isset( $quantities[$item_id]) && $quantities[$item_id]>0){
+                $item = $order->get_item($item_id);
+                if( $item ){
+                    $total_items++;
+                    $total = $order->get_item_total($item) * $quantities[$item_id];
+                    $totals[] = $total;
+                    $line_items[$item_id] = array(
+                        'qty' => $quantities[$item_id],
+                        'refund_total' => wc_format_decimal($total),
+                        'refund_tax' => array()
+                    );
+                }
+            }
+        }
+
+        $refund_data = array(
+            'amount' => wc_format_decimal($refund_amount),
+            'reason' => 'Reembolso manual',
+            'order_id' => $order_id,
+            'refund_payment' => false,
+            'line_items' => $line_items
+        );
+
+        $refund = wc_create_refund($refund_data);
+
+        if( is_wp_error($refund) ) {
+            wp_send_json_error(
+                array(
+                    'message' => $refund->get_error_message(),
+                    'refund_data' => $refund_data
+                )
+            );
+        }
+
+        $response = array(
+            'message' => 'Reembolso procesado correctamente.',
+            'total_itemssss' => $total_items,
+            'refund_data' => $refund_data,
+            'totals' => $totals,
+            'order_id' => $order_id
+        );
+        wp_send_json_success($response);
 
         $response = $this->api->kueskiRefundOrder($payment_id, $refund_amount);
 
