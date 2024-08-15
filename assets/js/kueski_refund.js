@@ -1,5 +1,8 @@
 jQuery().ready(function($){
 
+    var itemIds = [];
+    var quantities = {};
+
     function formatPrice(price){
         return new Intl.NumberFormat('es-MX', {
             style: 'currency',
@@ -7,10 +10,7 @@ jQuery().ready(function($){
         }).format(price);
     }
 
-    var itemIds = [];
-    var quantities = {};
-
-    $('.kueski-refund-qty').on('input', function(){
+    function updateRefundTotal(){
         var totalRefund = 0;
         itemIds = [];
         quantities = {};
@@ -30,17 +30,23 @@ jQuery().ready(function($){
             totalRefund += itemTotal;
         });
 
-        $('#kueski_refund_total').val(totalRefund);
-    });
+        if( $('#kueski_refund_shipping').is(':checked') ){
+            var shippingCost = $('#kueski_refund_shipping').data('shipping-cost');
+            totalRefund += shippingCost;
+        }
 
+        $('#kueski_refund_total').val(totalRefund);
+    }
+
+    $('.kueski-refund-qty').on('input', updateRefundTotal);
+    $('#kueski_refund_shipping').on('change', updateRefundTotal);
 
     $('#kueski_refund_button').on('click', function(e) {
         e.preventDefault();
         var refundAmount = $('#kueski_refund_total').val();
         var paymentId = $('#kueski_refund_payment_id').val();
+        var refundShipping = $('#kueski_refund_shipping').is(':checked') ? 1 : 0;
         
-
-
         var data = {
             action: 'kueski_process_refund',
             refund_amount: refundAmount,
@@ -48,9 +54,10 @@ jQuery().ready(function($){
             kueski_refund_nonce: kueski_refund_vars.kueski_refund_nonce,
             order_id: $('input[name="post_ID"]').val(),
             item_ids: itemIds,
-            quantities: quantities
+            quantities: quantities,
+            refund_shipping: refundShipping
         };
-
+        
         $.ajax({
             url: ajaxurl,
             method: 'POST', 
