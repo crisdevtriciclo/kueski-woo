@@ -24,35 +24,103 @@ class Kueski_Gateway_Refund
     }
 
     public function kueski_render_metabox_refund($post){
-        
         $order = wc_get_order($post->ID);
-        $order_number = $order->get_order_number();
         $order_total = $order->get_total();
         $refunded_total = $order->get_total_refunded();
         $payment_id = $order->get_meta('kp_payment_id');
         $available_for_refund = $order_total - $refunded_total;
 
+        $shipping_total = $order->get_shipping_total();
+        $shipping_tax = $order->get_shipping_tax();
+        $shipping_method = $order->get_shipping_method();
+
         ?>
-        <form id="kueski_refund_form">
-        <p><strong><?php esc_html_e('Monto de la orden: ', 'kueski-gateway')?></strong><?php echo esc_html($order_total)?></p>
-        <p><strong><?php esc_html_e('Monto reembolsado: ', 'kueski-gateway')?></strong><?php echo esc_html($refunded_total)?></p>
-        <p><strong><?php esc_html_e('Monto disponible para reembolso: ', 'kueski-gateway')?></strong><?php echo esc_html($available_for_refund)?></p>
+        <table class="kueski-list-table widefat fixed striped">
+            <thead>
+                <tr>
+                    <th><?php esc_html_e('Producto') ?></th>
+                    <th><?php esc_html_e('Precio') ?></th>
+                    <th><?php esc_html_e('Cantidad') ?></th>
+                    <th><?php esc_html_e('Total') ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php 
+                foreach($order->get_items() as $item_id => $item) {
+                    $product_id = $item['product_id'];
+                    $product = wc_get_product($product_id);
+                    $product_name = $product->get_name();
+                    $product_sku = $product->get_sku() ? '<strong>SKU:</strong>' . $product->get_sku() : '';
+                    $quantity = $item['qty'];
+                    $total = $item['total'];
+                    $unit_price = $total / $quantity;
+                    $thumbnail = $product->get_image('thumbnail');
 
-        <p><?php esc_html_e('Monto a reembolsar:') ?></p>
-        <input type="number" step="0.01" min="0" id="kueski_refund_amount" max="<?php echo esc_attr( $available_for_refund );?>">
-        <input type="hidden" id="kueski_refund_payment_id" value="<?php echo esc_attr( $payment_id );?>">
-        
-        <p><button type="button" id="kueski_refund_button" class="button-primary"><?php echo esc_attr_e('Aceptar', "kueski-gateway")?></button></p>
-        </form>
-        
-
+                    $refunded_total = $order->get_total_refunded();
+                    ?>
+                    <tr>
+                        <td class="column-primary">
+                            <div class="kueski-order-item-thumbnail">
+                                <?php echo $thumbnail;?>
+                            </div>
+                            <div class="kueski-order-item-name">
+                                <?php echo esc_html($product_name);?>
+                                <br><small><?php echo $product_sku; ?></small>
+                            </div>
+                        </td>
+                        <td><?php echo wc_price($unit_price);?></td>
+                        <td>
+                            <input type="number" name="kueski_quantity[<?php echo esc_attr($item_id);?>]"
+                                    value="0" min="0" max="<?php echo esc_attr($quantity);?>" 
+                                    data-item-id="<?php echo esc_attr($item_id);?>"
+                                    data-item-price="<?php echo esc_attr($unit_price); ?>"
+                                    class="kueski-refund-qty"
+                            >
+                        </td>
+                        <td id="kueski-item-total-<?php echo esc_attr($item_id);?>">
+                            <?php echo wc_price(0);?>
+                        </td>
+                    </tr>
+                    <?php
+                }
+                ?>
+                <tr class="shipping">
+                    <td class="column-primary">
+                        <div class="kueski-order-item-name">
+                            <?php echo esc_html_e('Envío:', 'kueski-gateway')?>
+                            <br><small><?php echo esc_attr($shipping_method);?></small>
+                        </div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td><?php echo wc_price($shipping_total + $shipping_tax);?></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="kueski-order-refund-total">
+            <input type="hidden" id="kueski_refund_payment_id" value="<?php echo esc_attr( $payment_id );?>">
+            <label for="kueski_refund_total">
+                <?php echo esc_html_e('Total a reembolsar:', 'kueski-gateway');?>
+            </label>
+            <input type="text" id="kueski_refund_total" name="kueski_refund_total" value="0" readonly>
+        </div>
+        <div class="kueski-order-refund-items">
+            <h3><?php echo esc_html_e('Realizar reembolso', 'kueski-gateway');?></h3>
+            <div class="kueski-refund-actions">
+                <button type="button" class="button button-primary" id="kueski_refund_button">Aceptar</button>
+            </div>
+        </div>
         <?php
+
+
     }
 
     public function kueski_refund_enqueue_scripts($hook){
         if('post.php' !== $hook || 'shop_order' !== get_post_type()) {
             return;
         }
+
+        wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css');
 
         wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js',
                                 array('jquery'), null, true);

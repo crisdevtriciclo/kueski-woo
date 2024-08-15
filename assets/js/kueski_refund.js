@@ -1,7 +1,32 @@
 jQuery().ready(function($){
+
+    function formatPrice(price){
+        return new Intl.NumberFormat('es-MX', {
+            style: 'currency',
+            currency: 'MXN'
+        }).format(price);
+    }
+
+    $('.kueski-refund-qty').on('input', function(){
+        var totalRefund = 0;
+        $('.kueski-refund-qty').each(function(){
+            var quantity = $(this).val();
+            var price = $(this).data('item-price');
+            var itemId = $(this).data('item-id');
+            var itemTotal = quantity * price;
+
+            $('#kueski-item-total-'+itemId).text( formatPrice(itemTotal) );
+
+            totalRefund += itemTotal;
+        });
+
+        $('#kueski_refund_total').val(totalRefund);
+    });
+
+
     $('#kueski_refund_button').on('click', function(e) {
         e.preventDefault();
-        var refundAmount = $('#kueski_refund_amount').val();
+        var refundAmount = $('#kueski_refund_total').val();
         var paymentId = $('#kueski_refund_payment_id').val();
 
         $.ajax({

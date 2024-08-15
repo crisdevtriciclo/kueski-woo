@@ -212,11 +212,10 @@ class WC_Kueski_Gateway_Api
         return $response;
     }
 
-    public function kueskiRefundOrder($payment_id, $refund_amount){
+    public function kueskiRefundOrder($payment_id, $refund_amount)
+    {
 
         $url = $this->getUrl() . "api/v1/order/refund";
-        $url = 'https://payments-private-api-shopify.staging-pay.kueski.codes/api/v1/refunds';
-        
         $source = WC_Kueski_Gateway_Helper::is_mobile() ? 'mobile' : 'web';
         $payload = wp_json_encode(array(
             'payment_id' => $payment_id,
