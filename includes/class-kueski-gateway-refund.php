@@ -64,11 +64,11 @@ class Kueski_Gateway_Refund
         <table class="kueski-list-table widefat fixed striped">
             <thead>
                 <tr>
-                    <th><?php esc_html_e('Producto') ?></th>
-                    <th><?php esc_html_e('Precio') ?></th>
-                    <th><?php esc_html_e('Cantidad') ?></th>
-                    <th><?php esc_html_e('Cantidad a reembolsar') ?></th>
-                    <th><?php esc_html_e('Total') ?></th>
+                    <th><?php esc_html_e('Producto', 'kueski-gateway') ?></th>
+                    <th><?php esc_html_e('Precio', 'kueski-gateway') ?></th>
+                    <th><?php esc_html_e('Cantidad', 'kueski-gateway') ?></th>
+                    <th><?php esc_html_e('Cantidad a reembolsar', 'kueski-gateway') ?></th>
+                    <th><?php esc_html_e('Total', 'kueski-gateway') ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -152,11 +152,11 @@ class Kueski_Gateway_Refund
         </div>
         <div id="kueski-refund-message"></div>
         <div class="kueski-order-refund-summary">
-            <p class="kueski-refunded-amount"><strong><?php echo esc_html_e('Total reembolsado: ');?></strong><?php echo wc_price($refunded_total);?></p>
+            <p class="kueski-refunded-amount"><strong><?php echo esc_html_e('Total reembolsado: ', 'kueski-gateway');?></strong><?php echo wc_price($refunded_total);?></p>
             <?php if($shipping_refunded):?>
                 <p><strong><?php echo esc_html_e('Envío reembolsado', 'kueski-gateway');?></strong></p>
             <?php endif;?>
-            <p><strong><?php echo esc_html_e('Monto restante: ');?></strong><?php echo wc_price($remaining_amount);?></p>
+            <p><strong><?php echo esc_html_e('Monto restante: ', 'kueski-gateway');?></strong><?php echo wc_price($remaining_amount);?></p>
             <hr>
             <h3><?php echo esc_html_e('Realizar reembolso', 'kueski-gateway');?></h3>
             <div id="kueski-loading-refund" class="spinner"></div>
