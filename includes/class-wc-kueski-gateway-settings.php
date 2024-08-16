@@ -1,6 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
-class WC_Kueski_Gateway_Settings
+class Kueski_Gateway_Settings
 {
 
     private $settings;

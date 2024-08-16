@@ -2,14 +2,14 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType;
 
-final class WC_Kueski_Gateway_Blocks extends AbstractPaymentMethodType {
+final class Kueski_Gateway_Blocks extends AbstractPaymentMethodType {
 
     private $gateway;
     protected $name = 'kueski-gateway';
 
     public function initialize() {
         $this->settings = get_option( 'woocommerce_kueski-gateway_settings', [] );
-        $this->gateway = new WC_Kueski_Gateway();
+        $this->gateway = new Kueski_Gateway();
     }
 
     public function is_active() {

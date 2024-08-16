@@ -12,7 +12,7 @@ if (!class_exists('WC_Payment_Gateway')) {
     return;
 }
 
-class WC_Kueski_Gateway extends WC_Payment_Gateway
+class Kueski_Gateway extends WC_Payment_Gateway
 {
 
     static private $client_id                = null;
@@ -61,12 +61,12 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         // New attributes
         $this->supported_currencies = ['MXN'];
         
-        $settings_object = new WC_Kueski_Gateway_Settings();
+        $settings_object = new Kueski_Gateway_Settings();
         $settings = array_merge($this->settings, $settings_object->get_settings() );
 
-        $this->helper = new WC_Kueski_Gateway_Helper();
-        $this->api = new WC_Kueski_Gateway_Api($settings);
-        $this->order = new WC_Kueski_Gateway_Order($settings);
+        $this->helper = new Kueski_Gateway_Helper();
+        $this->api = new Kueski_Gateway_Api($settings);
+        $this->order = new Kueski_Gateway_Order($settings);
         
         $section = isset( $_GET['section'] ) ? sanitize_text_field($_GET['section']) : null;
         $section = esc_attr($section);
@@ -91,14 +91,14 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         }
 
         if ( $this->settings['enabled'] != 'yes') {
-            WC_Kueski_Gateway_Helper::error(
+            Kueski_Gateway_Helper::error(
                 "Not available: Plugin is disabled"
             );
             return false;
         }
 
         if(empty($this->settings['client_id'])){
-            WC_Kueski_Gateway_Helper::error(
+            Kueski_Gateway_Helper::error(
                 "Not available: Empty api_key"
             );
             return false;
@@ -121,9 +121,9 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         }
 
         if( $available === false && is_checkout() ){
-            WC_Kueski_Gateway_Helper::error(
+            Kueski_Gateway_Helper::error(
                 "Not available: Error en merchant data".
-                WC_Kueski_Gateway_Helper::serialize($merchant_data)
+                Kueski_Gateway_Helper::serialize($merchant_data)
             );
         }
         
@@ -154,7 +154,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
 
     public function process_payment($order_id)
     {
-        WC_Kueski_Gateway_Helper::debug(
+        Kueski_Gateway_Helper::debug(
             "========== Process order ============"
         );
         $success = false;
@@ -169,14 +169,14 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
             }
         }
         
-        WC_Kueski_Gateway_Helper::debug(
+        Kueski_Gateway_Helper::debug(
                     "createOrder RAW RESPONSE ". 
-                    WC_Kueski_Gateway_Helper::serialize($payment)
+                    Kueski_Gateway_Helper::serialize($payment)
                 );
         
         if($payment->status != "success" ){
             wc_add_notice("Error de Kueski: ", $payment->data->errors);
-            WC_Kueski_Gateway_Helper::error(
+            Kueski_Gateway_Helper::error(
                 "Create Order: ".$payment->data
             );
             return array(
@@ -189,7 +189,7 @@ class WC_Kueski_Gateway extends WC_Payment_Gateway
         try{
             $order->update_meta_data('kp_payment_id', $payment->data->payment_id);
         }catch( Exception $e ){
-            WC_Kueski_Gateway_Helper::debug($e->getMessage());
+            Kueski_Gateway_Helper::debug($e->getMessage());
         }
         
         $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'kueski-gateway' ));

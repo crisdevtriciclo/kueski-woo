@@ -1,6 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
-class WC_Kueski_Gateway_Encryptor
+class Kueski_Gateway_Encryptor
 {
     const ENCRYPTION_METHOD = 'AES-256-ECB';
 

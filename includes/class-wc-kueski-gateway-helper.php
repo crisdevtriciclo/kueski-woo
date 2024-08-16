@@ -1,6 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
-class WC_Kueski_Gateway_Helper
+class Kueski_Gateway_Helper
 {
 
     public function __construct()

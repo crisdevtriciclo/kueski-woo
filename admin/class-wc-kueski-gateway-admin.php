@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * 
  **/
 
-class WC_Kueski_Gateway_Admin
+class Kueski_Gateway_Admin
 {
     /**
      * The plugin ID.
@@ -37,13 +37,13 @@ class WC_Kueski_Gateway_Admin
      */
     function wc_kueski_add_gateways($gateways)
     {
-        $gateways[] = 'WC_Kueski_Gateway';
+        $gateways[] = 'Kueski_Gateway';
         return $gateways;
     }
     /**
      * Require Kueski Gateway Class
      */
-    function wc_kueski_gateway_init()
+    function kueski_gateway_init()
     {
         require_once KUESKI_PATH_ORDER . 'includes/class-wc-kueski-gateway.php';
     }

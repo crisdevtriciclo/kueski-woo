@@ -9,7 +9,7 @@ class Kueski_Gateway_Refund
     public function __construct($settings)
     {
         $this->settings = $settings->get_settings();
-        $this->api = new WC_Kueski_Gateway_Api($this->settings);
+        $this->api = new Kueski_Gateway_Api($this->settings);
     }
 
     public function kueski_add_refund_metabox(){

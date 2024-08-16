@@ -1,6 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
-class WC_Kueski_Gateway_CronManager
+class Kueski_Gateway_CronManager
 {
     private $plugin_name;
     private $plugin_version;
@@ -12,7 +12,7 @@ class WC_Kueski_Gateway_CronManager
         $this->plugin_name = $plugin_name;
         $this->plugin_version = $version;
         $this->settings = $settings->get_settings();
-        $this->api = new WC_Kueski_Gateway_Api($this->settings);
+        $this->api = new Kueski_Gateway_Api($this->settings);
     }
     
     public function ordersSync(){
