@@ -150,16 +150,21 @@ class Kueski_Gateway_Refund
             </label>
             <input type="text" id="kueski_refund_total" name="kueski_refund_total" value="0" readonly>
         </div>
+        <div id="kueski-refund-message"></div>
         <div class="kueski-order-refund-summary">
             <p class="kueski-refunded-amount"><strong><?php echo esc_html_e('Total reembolsado: ');?></strong><?php echo wc_price($refunded_total);?></p>
+            <?php if($shipping_refunded):?>
+                <p><strong><?php echo esc_html_e('Envío reembolsado', 'kueski-gateway');?></strong></p>
+            <?php endif;?>
             <p><strong><?php echo esc_html_e('Monto restante: ');?></strong><?php echo wc_price($remaining_amount);?></p>
-        </div>
-        <div class="kueski-order-refund-items">
+            <hr>
             <h3><?php echo esc_html_e('Realizar reembolso', 'kueski-gateway');?></h3>
+            <div id="kueski-loading-refund" class="spinner"></div>
             <div class="kueski-refund-actions">
                 <button type="button" class="button button-primary" id="kueski_refund_button">Aceptar</button>
             </div>
         </div>
+        
         <?php
 
 
@@ -170,9 +175,9 @@ class Kueski_Gateway_Refund
             return;
         }
 
-        wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css?v=3');
+        wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css?v=5');
 
-        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v=3',
+        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v=5',
                                 array('jquery'), null, true);
         
         wp_localize_script('kueski_refund_script', 'kueski_refund_vars', array(
@@ -194,9 +199,8 @@ class Kueski_Gateway_Refund
         $payment_id = esc_attr($payment_id);
 
         $response = $this->api->kueskiRefundOrder($payment_id, $refund_amount);
-        // $response['status'] = 'success';
         if( $response['status'] != 'success' ){
-            wp_send_json_error($response);
+            wp_send_json_error(array('message' => $response['data']['message']));
         }
 
         $order_id = isset( $_POST['order_id'] ) ? sanitize_text_field($_POST['order_id']) : null;

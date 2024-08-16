@@ -52,6 +52,9 @@
     color: #a00;
 }
 
+.kueski-refund-message{
+    margin-top: 20px;
+}
 
 .kueski-refunded-qty {
     display: block;

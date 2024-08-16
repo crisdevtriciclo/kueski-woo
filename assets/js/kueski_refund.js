@@ -46,10 +46,14 @@ jQuery().ready(function($){
 
     $('#kueski_refund_button').on('click', function(e) {
         e.preventDefault();
+
         var refundAmount = $('#kueski_refund_total').val();
         if(refundAmount <= 0){
             return;
         }
+        $('#kueski-loading-refund').addClass('is-active');
+        $('#kueski-refund-message').html('');
+
         var paymentId = $('#kueski_refund_payment_id').val();
         var refundShipping = $('#kueski_refund_shipping').is(':checked') ? 1 : 0;
         
@@ -64,18 +68,31 @@ jQuery().ready(function($){
             refund_shipping: refundShipping
         };
 
-        console.log(data);
-
         $.ajax({
             url: ajaxurl,
             method: 'POST', 
             data: data,
             success: function(response) {
-                console.log(response);
+                $('#kueski-loading-refund').removeClass('is-active');
+                if( response.success ){
+                    $('#kueski-refund-message').html(
+                        '<div class="notice notice-success"><p>'+response.data.message+'</p</div>'
+                    );
+                    setTimeout(() => {
+                        location.reload();
+                    }, 2000);
+                } else {
+                    $('#kueski-refund-message').html(
+                        '<div class="notice notice-error"><p>'+response.data.message+'</p</div>'
+                    );
+                }
                 
             },
             error: function(){
-                alert('Error en la petición');
+                $('#kueski-loading-refund').removeClass('is-active');
+                $('#kueski-refund-message').html(
+                    '<div class="notice notice-error"><p>Error inesperado</p</div>'
+                );
             }
         });
     });
