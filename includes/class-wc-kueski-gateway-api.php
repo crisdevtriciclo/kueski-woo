@@ -222,6 +222,7 @@ class WC_Kueski_Gateway_Api
             'amount' => $refund_amount,
             'reason' => 'merchant_refund'
         ));
+
         $user_agent = $this->getUserAgent();
 
         $headers = array(
@@ -255,14 +256,17 @@ class WC_Kueski_Gateway_Api
 
         try {
             $response = Requests::post($url, $headers, $payload, $options);
-            return json_decode( $response->body, true );            
+            WC_Kueski_Gateway_Helper::debug(
+                "Responseeee RefundOrder: " . $response->body
+                );
+            return json_decode( $response->body, true );
         } catch ( Exception $e) {
             $error_msg = $e->getMessage();
             WC_Kueski_Gateway_Helper::error(
                                     "Request RefundOrder: " . $error_msg.
                                     "\nPayment id: " . $payment_id
                                     );
-
+            
             $result = (object) array(
                 'status' => 'fail',
                 'message' => $error_msg

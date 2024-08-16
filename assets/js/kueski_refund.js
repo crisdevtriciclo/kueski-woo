@@ -64,16 +64,15 @@ jQuery().ready(function($){
             refund_shipping: refundShipping
         };
 
+        console.log(data);
+
         $.ajax({
             url: ajaxurl,
             method: 'POST', 
             data: data,
             success: function(response) {
-                if( response.data.message ){
-                    alert(response.data.message);
-                }else {
-                    alert('Error');
-                }
+                console.log(response);
+                
             },
             error: function(){
                 alert('Error en la petición');
