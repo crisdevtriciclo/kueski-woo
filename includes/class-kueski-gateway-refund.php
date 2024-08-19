@@ -57,7 +57,7 @@ class Kueski_Gateway_Refund
         $shipping_tax = $order->get_shipping_tax();
         $shipping_method = $order->get_shipping_method();
         $shipping_cost = $shipping_total + $shipping_tax;
-        $shipping_disabled = $shipping_refunded ? 'disabled' : '';
+        $shipping_disabled = ($shipping_refunded || $shipping_total <= 0) ? 'disabled' : '';
         $shipping_checked = $shipping_refunded ? 'checked' : '';
 
         ?>
