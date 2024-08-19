@@ -175,9 +175,9 @@ class Kueski_Gateway_Refund
             return;
         }
 
-        wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css?v=5');
+        wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css?v='.$this->settings['kp_version']);
 
-        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v=5',
+        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v='.$this->settings['kp_version'],
                                 array('jquery'), null, true);
         
         wp_localize_script('kueski_refund_script', 'kueski_refund_vars', array(
@@ -197,16 +197,22 @@ class Kueski_Gateway_Refund
         $refund_amount = (float) esc_attr($refund_amount);
         $payment_id = isset( $_POST['payment_id'] ) ? sanitize_text_field($_POST['payment_id']) : null;
         $payment_id = esc_attr($payment_id);
-
-        $response = $this->api->kueskiRefundOrder($payment_id, $refund_amount);
-        if( $response['status'] != 'success' ){
-            wp_send_json_error(array('message' => $response['data']['message']));
-        }
-
         $order_id = isset( $_POST['order_id'] ) ? sanitize_text_field($_POST['order_id']) : null;
         $order_id = esc_attr($order_id);
         $refund_shipping = isset( $_POST['refund_shipping'] ) ? sanitize_text_field($_POST['refund_shipping']) : null;
         $refund_shipping = esc_attr($refund_shipping);
+
+        Kueski_Gateway_Helper::debug(
+                    "\nRefund amount: " . $refund_amount .
+                    "\nRefund Order Id: " . $order_id .
+                    "\nRefund Payment Id: " . $refund_amount
+                );
+
+        // Kueski Pay refund
+        $response = $this->api->kueskiRefundOrder($payment_id, $refund_amount);
+        if( $response['status'] != 'success' ){
+            wp_send_json_error(array('message' => $response['data']['message']));
+        }
         
         $item_ids = isset( $_POST['item_ids'] ) ? array_map('intval', $_POST['item_ids']) : array();
         $quantities = isset( $_POST['quantities'] ) ? array_map('intval', $_POST['quantities']) : array();
