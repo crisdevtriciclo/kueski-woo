@@ -26,6 +26,12 @@ class Kueski_Gateway_Refund
     public function kueski_render_metabox_refund($post){
         $order = wc_get_order($post->ID);
 
+        $payment_title = $order->get_payment_method();
+        if( $payment_title != 'kueski-gateway' ){
+            echo wp_kses_post(__('La orden no fue realizada con Kueski Pay', 'kueski-gateway'));
+            return;
+        }
+
         $refunds = $order->get_refunds();
         $refunded_quantities = array();
         $shipping_refunded = false;
