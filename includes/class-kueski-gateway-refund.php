@@ -15,7 +15,7 @@ class Kueski_Gateway_Refund
     public function kueski_add_refund_metabox(){
         add_meta_box(
             'kueski-metabox-refund',
-            __( 'Kueski Refund', 'kueski-gateway' ),
+            __( 'Reembolso Kueski', 'kueski-gateway' ),
             array($this, 'kueski_render_metabox_refund'),
             'shop_order',
             'normal',

@@ -39,7 +39,15 @@ jQuery().ready(function($){
         }
 
         $('#kueski_refund_total').val(totalRefund);
+
+        if( totalRefund > 0 ){
+            $('#kueski_refund_button').prop('disabled', false);
+        }else{
+            $('#kueski_refund_button').prop('disabled', true);
+        }
     }
+    
+    $('#kueski_refund_button').prop('disabled', true);
 
     $('.kueski-refund-qty').on('input', updateRefundTotal);
     $('#kueski_refund_shipping').on('change', updateRefundTotal);
