@@ -1,6 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
-class WC_Kueski_Gateway_Order
+class Kueski_Gateway_Order
 {
 
     private $settings;
@@ -58,9 +58,9 @@ class WC_Kueski_Gateway_Order
             'order' => $data
         );
         
-        WC_Kueski_Gateway_Helper::debug(
+        Kueski_Gateway_Helper::debug(
             "Result payment data: ".
-            WC_Kueski_Gateway_Helper::serialize($order, true)
+            Kueski_Gateway_Helper::serialize($order, true)
         );
 
         return $order;
@@ -71,7 +71,7 @@ class WC_Kueski_Gateway_Order
         $order_id = method_exists($order, 'get_id') ? $order->get_id() : $order->id;
         
         $url = get_home_url();
-        $encrypted_order_id = WC_Kueski_Gateway_Encryptor::encryptData($order_id, $this->settings['client_id']);
+        $encrypted_order_id = Kueski_Gateway_Encryptor::encryptData($order_id, $this->settings['client_id']);
         $url = $url.'?kp-conciliation=true&order_id='.$encrypted_order_id;
         $nonce = wp_create_nonce('kp_in_cociliate');
         $nonced_url = add_query_arg('kp_in_cociliate_nonce', $nonce, $url);

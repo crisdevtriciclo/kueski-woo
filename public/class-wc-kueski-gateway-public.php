@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * 
  **/
 
-class WC_Kueski_Gateway_Public
+class Kueski_Gateway_Public
 {
     /**
      * The plugin ID.
@@ -41,7 +41,7 @@ class WC_Kueski_Gateway_Public
         $this->plugin_name = $plugin_name;
         $this->version = $version;
         $this->settings = $settings->get_settings();
-        $this->conciliator = new WC_Kueski_Gateway_Conciliator( $this->settings );
+        $this->conciliator = new Kueski_Gateway_Conciliator( $this->settings );
     }
 
     public function enqueue_block_scripts(){

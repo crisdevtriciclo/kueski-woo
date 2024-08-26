@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * Register all actions and filters for the plugin.
  **/
 
-class WC_Kueski_Gateway_Loader
+class Kueski_Gateway_Loader
 {
     /**
      * The array of actions registered with WordPress.

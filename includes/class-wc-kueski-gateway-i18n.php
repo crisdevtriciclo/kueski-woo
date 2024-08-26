@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * so that it is ready for translation.
  **/
 
-class WC_Kueski_Gateway_i18n
+class Kueski_Gateway_i18n
 {
 
     protected $locale;

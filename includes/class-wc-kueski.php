@@ -8,21 +8,21 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  *
  **/
 
-class WC_Kueski
+class Gateway_Kueski
 {
 
     /** 
      * Class loader to registering all hooks
      * 
      * @access   protected
-     * @var      WC_Kueski_Gateway_Loader $loader
+     * @var      Kueski_Gateway_Loader $loader
      */
     protected $loader;
     /** 
      * Class options which contains all the plugin settings
      * 
      * @access   protected
-     * @var      WC_Kueski_Gateway_Options $loader
+     * @var      Kueski_Gateway_Options $loader
      */
     protected $settings;
     /**
@@ -57,6 +57,7 @@ class WC_Kueski
         $this->define_admin_hooks();
         $this->define_public_hooks();
         $this->define_cron_jobs();
+        $this->define_refund_hooks();
     }
 
     private function load_dependencies()
@@ -73,14 +74,15 @@ class WC_Kueski
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-conciliator.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-cron-manager.php';
         require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-wc-kueski-gateway-rest-api.php';
+        require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-kueski-gateway-refund.php';
 
-        $this->loader = new WC_Kueski_Gateway_Loader();
-        $this->settings = new WC_Kueski_Gateway_Settings();
+        $this->loader = new Kueski_Gateway_Loader();
+        $this->settings = new Kueski_Gateway_Settings();
     }
 
     private function set_locale()
     {
-        $plugin_i18n = new WC_Kueski_Gateway_i18n();
+        $plugin_i18n = new Kueski_Gateway_i18n();
         $this->loader->add_action('plugins_loaded', $plugin_i18n, 'copy_plugin_locale_files');
         $this->loader->add_action('plugins_loaded', $plugin_i18n, 'load_plugin_textdomain');
         
@@ -88,10 +90,10 @@ class WC_Kueski
 
     private function define_admin_hooks()
     {
-        $plugin_admin = new WC_Kueski_Gateway_Admin($this->get_plugin_name(), $this->get_version());
+        $plugin_admin = new Kueski_Gateway_Admin($this->get_plugin_name(), $this->get_version());
         // Add Kueski to Payment Gateways
         $this->loader->add_filter('woocommerce_payment_gateways', $plugin_admin, 'wc_kueski_add_gateways');
-        $this->loader->add_action('plugins_loaded', $plugin_admin, 'wc_kueski_gateway_init', 11);
+        $this->loader->add_action('plugins_loaded', $plugin_admin, 'kueski_gateway_init', 11);
         $this->loader->add_filter('plugin_action_links_' . KUESKI_BASE_ORDER, $plugin_admin, 'kueski_links_below_title_begin');
 
         if (is_admin()) {
@@ -100,7 +102,7 @@ class WC_Kueski
     }
 
     private function define_public_hooks(){
-        $plugin_public = new WC_Kueski_Gateway_Public($this->get_plugin_name(), $this->get_version(), $this->get_settings());
+        $plugin_public = new Kueski_Gateway_Public($this->get_plugin_name(), $this->get_version(), $this->get_settings());
 
         //Block Widgets
         $this->loader->add_action('enqueue_block_assets', $plugin_public, 'enqueue_block_scripts');
@@ -118,7 +120,7 @@ class WC_Kueski
 
         add_action('init', function(){
             add_action('rest_api_init', function(){
-                $rest_api = new WC_Kueski_Gateway_RestApi($this->settings);
+                $rest_api = new Kueski_Gateway_RestApi($this->settings);
                 $rest_api->register_endpoints();
             });
         });
@@ -139,9 +141,19 @@ class WC_Kueski
             wp_schedule_event( time(), 'every_kueski_sync', 'isa_add_every_kueski_sync' );
         }
         add_action( 'isa_add_every_kueski_sync', function(){
-            $cron_manager = new WC_Kueski_Gateway_CronManager($this->get_plugin_name(), $this->get_version(), $this->get_settings());
+            $cron_manager = new Kueski_Gateway_CronManager($this->get_plugin_name(), $this->get_version(), $this->get_settings());
             $cron_manager->ordersSync();
         });
+    }
+
+    public function define_refund_hooks()
+    {
+        $plugin_refund = new Kueski_Gateway_Refund($this->get_settings());
+        if (is_admin()) {
+            $this->loader->add_action('add_meta_boxes', $plugin_refund, 'kueski_add_refund_metabox');
+            $this->loader->add_action('admin_enqueue_scripts', $plugin_refund, 'kueski_refund_enqueue_scripts');
+            $this->loader->add_action('wp_ajax_kueski_process_refund', $plugin_refund, 'kueski_process_refund_ajax');
+        }
     }
 
     public function run()

@@ -1,6 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
-class WC_Kueski_Gateway_RestApi
+class Kueski_Gateway_RestApi
 {
     
     private $settings;
@@ -9,7 +9,7 @@ class WC_Kueski_Gateway_RestApi
     public function __construct($settings)
     {
         $this->settings = $settings->get_settings();
-        $this->api = new WC_Kueski_Gateway_Api($this->settings);
+        $this->api = new Kueski_Gateway_Api($this->settings);
     }
 
     public function register_endpoints(){

@@ -1,6 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
-class WC_Kueski_Gateway_Conciliator
+class Kueski_Gateway_Conciliator
 {
     private $settings;
 
@@ -11,7 +11,7 @@ class WC_Kueski_Gateway_Conciliator
 
     public function conciliate($encoded_order_id, $order_status)
     {
-        $order_id = WC_Kueski_Gateway_Encryptor::decryptData($encoded_order_id, $this->settings['client_id']);
+        $order_id = Kueski_Gateway_Encryptor::decryptData($encoded_order_id, $this->settings['client_id']);
         $order = wc_get_order($order_id);
         
         if ($order) {

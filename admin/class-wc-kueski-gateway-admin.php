@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * 
  **/
 
-class WC_Kueski_Gateway_Admin
+class Kueski_Gateway_Admin
 {
     /**
      * The plugin ID.
@@ -37,13 +37,13 @@ class WC_Kueski_Gateway_Admin
      */
     function wc_kueski_add_gateways($gateways)
     {
-        $gateways[] = 'WC_Kueski_Gateway';
+        $gateways[] = 'Kueski_Gateway';
         return $gateways;
     }
     /**
      * Require Kueski Gateway Class
      */
-    function wc_kueski_gateway_init()
+    function kueski_gateway_init()
     {
         require_once KUESKI_PATH_ORDER . 'includes/class-wc-kueski-gateway.php';
     }
@@ -78,7 +78,7 @@ class WC_Kueski_Gateway_Admin
         }
         $payment_title = $order->get_payment_method();
         if( $payment_title != 'kueski-gateway' ){
-            echo wp_kses_post(__('Orden completada con otro método de pago', 'kueski-gateway'));
+            echo wp_kses_post(__('La orden no fue realizada con Kueski Pay', 'kueski-gateway'));
             return;
         }
         $payment_id = $order->get_meta('kp_payment_id');

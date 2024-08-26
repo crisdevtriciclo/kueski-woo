@@ -6,7 +6,7 @@
  * Description: Kueski plugin for WooCommerce
  * Author: Kueski
  * Author URI: https://www.kueski.com/
- * Version: 2.2.3
+ * Version: 2.3.0
  * License: GPL-2.0
  * Text Domain: kueski-gateway
  * Domain Path: /languages/
@@ -40,7 +40,7 @@ include(plugin_dir_path(__FILE__) . 'includes/class-wc-kueski.php');
 
 function kueskipay_gateway_run()
 {
-    $plugin = new WC_Kueski();
+    $plugin = new Gateway_Kueski();
     $plugin->run();
 }
 kueskipay_gateway_run();
@@ -73,8 +73,8 @@ function kueski_register_order_approval_payment_method_type()
     add_action(
         'woocommerce_blocks_payment_method_type_registration',
         function (Automattic\WooCommerce\Blocks\Payments\PaymentMethodRegistry $payment_method_registry) {
-            // Register an instance of WC_Kueski_Gateway_Blocks
-            $payment_method_registry->register(new WC_Kueski_Gateway_Blocks);
+            // Register an instance of Kueski_Gateway_Blocks
+            $payment_method_registry->register(new Kueski_Gateway_Blocks);
         }
     );
 }
