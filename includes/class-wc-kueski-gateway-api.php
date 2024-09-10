@@ -127,7 +127,10 @@ class Kueski_Gateway_Api
             $response = Requests::post($url, $headers, $post, $options);
             
             $status_code = $response->status_code;
-            return json_decode( $response->body );            
+            if( $status_code != 200 ){
+                Kueski_Gateway_Helper::error("Create Order - Status code: " . $status_code);
+            }
+            return json_decode( $response->body );
         } catch ( Exception $e) {
             $error_msg = $e->getMessage();
             Kueski_Gateway_Helper::error("Request CreateOrder: " . $error_msg);
