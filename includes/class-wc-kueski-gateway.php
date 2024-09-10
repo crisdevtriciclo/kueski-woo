@@ -173,18 +173,16 @@ class Kueski_Gateway extends WC_Payment_Gateway
                     "createOrder RAW RESPONSE ". 
                     Kueski_Gateway_Helper::serialize($payment)
                 );
-        
-        if($payment->status != "success" ){
-            wc_add_notice("Error de Kueski: ", $payment->data->errors);
-            Kueski_Gateway_Helper::error(
-                "Create Order: ".$payment->data
-            );
-            return array(
-                'result'   => 'failure',
-                'redirect' => '',
-            );
-        }
 
+        if( !isset($payment->status) || $payment->status != "success" ){
+            $error_message = isset($payment->data) ? $payment->data : __('Error de comunicación con Kueski Pay', 'kueski-gateway');
+            Kueski_Gateway_Helper::error(
+                "Create Order: ".
+                Kueski_Gateway_Helper::serialize($error_message)
+            );
+            throw new WC_Data_Exception('payment_error', __('Error de comunicación con Kueski Pay', 'kueski-gateway') );
+        }
+        
         //Set order status
         try{
             $order->update_meta_data('kp_payment_id', $payment->data->payment_id);
