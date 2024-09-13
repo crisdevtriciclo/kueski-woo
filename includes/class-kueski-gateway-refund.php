@@ -1,6 +1,8 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+use Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController;
+
 class Kueski_Gateway_Refund 
 {
     private $settings;
@@ -13,11 +15,15 @@ class Kueski_Gateway_Refund
     }
 
     public function kueski_add_refund_metabox(){
+        $screen = class_exists( '\Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController' ) && wc_get_container()->get( CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled()
+        ? wc_get_page_screen_id( 'shop-order' )
+        : 'shop_order';
+
         add_meta_box(
             'kueski-metabox-refund',
             __( 'Reembolso Kueski', 'kueski-gateway' ),
             array($this, 'kueski_render_metabox_refund'),
-            'shop_order',
+            $screen,
             'normal',
             'default'
         );
