@@ -44,8 +44,8 @@ class Kueski_Gateway_Payment
 
     public function __construct()
     {
-        if (defined('WC_KUESKI_VERSION')) {
-            $this->version = WC_KUESKI_VERSION;
+        if (defined('KUESKI_GATEWAY_VERSION')) {
+            $this->version = KUESKI_GATEWAY_VERSION;
         } else {
             $this->version = '1.0.0';
         }

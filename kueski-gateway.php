@@ -26,8 +26,8 @@ if (!function_exists('get_plugin_data')) {
     require_once(ABSPATH . 'wp-admin/includes/plugin.php');
 }
 
-if (!defined('WC_KUESKI_VERSION')) {
-    define('WC_KUESKI_VERSION', get_plugin_data(__FILE__)['Version']);
+if (!defined('KUESKI_GATEWAY_VERSION')) {
+    define('KUESKI_GATEWAY_VERSION', get_plugin_data(__FILE__)['Version']);
 }
 if (!defined('KUESKI_BASE_ORDER')) {
     define('KUESKI_BASE_ORDER', plugin_basename(__FILE__));
