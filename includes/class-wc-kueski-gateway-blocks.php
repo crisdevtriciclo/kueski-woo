@@ -47,6 +47,7 @@ final class Kueski_Gateway_Blocks extends AbstractPaymentMethodType {
         return [
             'title' => $this->gateway->title,
             'description' => $this->gateway->description,
+            'plugin_url' => plugin_dir_url(__DIR__),
         ];
     }
 
