@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  *
  **/
 
-class Gateway_Kueski
+class Kueski_Gateway_Payment
 {
 
     /** 

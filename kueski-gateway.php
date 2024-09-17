@@ -41,7 +41,7 @@ include(plugin_dir_path(__FILE__) . 'includes/class-wc-kueski.php');
 
 function kueskipay_gateway_run()
 {
-    $plugin = new Gateway_Kueski();
+    $plugin = new Kueski_Gateway_Payment();
     $plugin->run();
 }
 kueskipay_gateway_run();
