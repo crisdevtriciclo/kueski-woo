@@ -6,7 +6,7 @@
  * Description: Kueski plugin for WooCommerce
  * Author: Kueski
  * Author URI: https://www.kueski.com/
- * Version: 2.3.0
+ * Version: 2.3.1
  * License: GPL-2.0
  * Text Domain: kueski-gateway
  * Domain Path: /languages/
@@ -15,6 +15,7 @@
  * Requires PHP: 7.4
  * WC requires at least: 7.6
  * WC tested up to: 8.9.3
+ * WC custom order tables: yes
  */
 
 if ( !defined( 'ABSPATH' ) ) {
@@ -59,6 +60,14 @@ function kueski_cart_checkout_blocks_compatibility()
 
 add_action('before_woocommerce_init', 'kueski_cart_checkout_blocks_compatibility');
 add_action('woocommerce_blocks_loaded', 'kueski_register_order_approval_payment_method_type');
+
+add_action('before_woocommerce_init', function(){
+    if(class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class )){
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+            'custom_order_tables', __FILE__, true
+        );
+    }
+});
 
 function kueski_register_order_approval_payment_method_type()
 {

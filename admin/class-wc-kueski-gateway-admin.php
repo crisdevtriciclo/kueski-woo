@@ -8,6 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * 
  **/
 
+use Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController;
+
 class Kueski_Gateway_Admin
 {
     /**
@@ -58,13 +60,17 @@ class Kueski_Gateway_Admin
     }
 
     public function kp_add_meta_boxes(){
+        $screen = class_exists( '\Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController' ) && wc_get_container()->get( CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled()
+        ? wc_get_page_screen_id( 'shop-order' )
+        : 'shop_order';
+
         add_meta_box(
             'kp-metabox-payment-id',
             __( 'Kueski Information', 'kueski-gateway' ),
             array($this, 'metabox_payment_id'),
-            'shop_order',
+            $screen,
             'side',
-            'default'
+            'high'
         );
     }
 
