@@ -125,7 +125,7 @@ class Kueski_Gateway_Refund
                             >
                             <p><small class="kueski-refunded-qty">
                             
-                                <?php echo esc_html_e('Reembolsados: ') . esc_attr($refunded_quantity);?>
+                                <?php echo esc_html_e('Reembolsados: ', 'kueski-gateway') . esc_attr($refunded_quantity);?>
                             </small></p>
                         </td>
                         <td id="kueski-item-total-<?php echo esc_attr($item_id);?>">
