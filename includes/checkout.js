@@ -23,7 +23,6 @@ const KPContent = () => {
 };
 const Kueski_Gateway = {
     name: 'kueski-gateway',
-    // label: kp_label,
     label: Object( wp.element.createElement )(KPLabel, null),
     content: Object( window.wp.element.createElement )( KPContent, null ),
     edit: Object( window.wp.element.createElement )( KPContent, null ),
