@@ -30,7 +30,7 @@ class Kueski_Gateway_Conciliator
                     break;
             }
         } else {
-            wc_add_notice(__('Número de orden no encontrado.', 'tkueski-gateway'), 'error');
+            wc_add_notice(__('Número de orden no encontrado.', 'kueski-gateway'), 'error');
             $redirect_url = wc_get_cart_url();
             wp_redirect($redirect_url);
             exit();
