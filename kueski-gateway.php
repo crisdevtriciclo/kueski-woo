@@ -6,7 +6,7 @@
  * Description: Kueski plugin for WooCommerce
  * Author: Kueski
  * Author URI: https://www.kueski.com/
- * Version: 2.3.1
+ * Version: 2.3.2
  * License: GPL-2.0
  * Text Domain: kueski-gateway
  * Domain Path: /languages/
@@ -26,8 +26,8 @@ if (!function_exists('get_plugin_data')) {
     require_once(ABSPATH . 'wp-admin/includes/plugin.php');
 }
 
-if (!defined('WC_KUESKI_VERSION')) {
-    define('WC_KUESKI_VERSION', get_plugin_data(__FILE__)['Version']);
+if (!defined('KUESKI_GATEWAY_VERSION')) {
+    define('KUESKI_GATEWAY_VERSION', get_plugin_data(__FILE__)['Version']);
 }
 if (!defined('KUESKI_BASE_ORDER')) {
     define('KUESKI_BASE_ORDER', plugin_basename(__FILE__));
@@ -41,7 +41,7 @@ include(plugin_dir_path(__FILE__) . 'includes/class-wc-kueski.php');
 
 function kueskipay_gateway_run()
 {
-    $plugin = new Gateway_Kueski();
+    $plugin = new Kueski_Gateway_Payment();
     $plugin->run();
 }
 kueskipay_gateway_run();
