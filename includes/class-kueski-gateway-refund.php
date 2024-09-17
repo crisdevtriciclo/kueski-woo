@@ -104,11 +104,11 @@ class Kueski_Gateway_Refund
                     <tr>
                         <td class="column-primary">
                             <div class="kueski-order-item-thumbnail">
-                                <?php echo $thumbnail;?>
+                                <?php echo wp_kses_post($thumbnail);?>
                             </div>
                             <div class="kueski-order-item-name">
                                 <?php echo esc_html($product_name);?>
-                                <br><small><?php echo $product_sku; ?></small>
+                                <br><small><?php echo esc_attr($product_sku); ?></small>
                             </div>
                         </td>
                         <td><?php echo wc_price($unit_price);?></td>
