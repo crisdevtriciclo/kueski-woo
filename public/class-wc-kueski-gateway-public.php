@@ -221,12 +221,11 @@ class Kueski_Gateway_Public
 
     public function add_widget_init()
     {
-        $cdn = $this->settings['is_sandbox'] ? 'sandbox-' : '';
         $sandbox = $this->settings['is_sandbox'] ? '&sandbox=true' : '';
         $client_id = $this->settings['client_id'];
     ?>
         <script id="kpay-advertising-script"
-						src="https://<?php echo esc_attr($cdn); ?>cdn.kueskipay.com/widgets.js?authorization=<?php echo esc_attr($client_id.$sandbox); ?>&integration=woocommerce&version=v<?php echo esc_attr($this->version); ?>">
+						src="https://cdn.kueskipay.com/widgets.js?authorization=<?php echo esc_attr($client_id.$sandbox); ?>&integration=woocommerce&version=v<?php echo esc_attr($this->version); ?>">
 						</script>
 
         <script type="">
