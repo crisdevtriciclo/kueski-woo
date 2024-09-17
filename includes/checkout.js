@@ -11,7 +11,7 @@ const KPLabel = () => {
         wp.element.createElement('img', {
             src: kp_image_url, 
             alt:'ok',
-            style: {marginLeft: '5px', verticalAlign: 'middle'}
+            style: {marginLeft: '5px', verticalAlign: 'top'}
         }),
     );
 }
