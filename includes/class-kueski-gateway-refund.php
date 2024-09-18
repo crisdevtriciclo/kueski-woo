@@ -183,10 +183,15 @@ class Kueski_Gateway_Refund
     }
 
     public function kueski_refund_enqueue_scripts($hook){
-        if('post.php' !== $hook || 'shop_order' !== get_post_type()) {
+
+        $order_screens = ['woocommerce_page_wc-orders','shop_order'];
+        $screen = get_current_screen();
+        $screen_id = $screen->id;
+
+        if( !in_array($screen_id, $order_screens) ){
             return;
         }
-
+        
         wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css?v='.$this->settings['kp_version']);
 
         wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v='.$this->settings['kp_version'],
