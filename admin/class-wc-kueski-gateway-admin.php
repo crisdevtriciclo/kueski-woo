@@ -53,7 +53,7 @@ class Kueski_Gateway_Admin
     public function kueski_links_below_title_begin($links)
     {
         $url = esc_url(admin_url('admin.php?page=wc-settings&tab=checkout&section=kueski-gateway'));
-        $settings_link = "<a href='$url'>".__('Setting', 'kueski-gateway')."</a>";
+        $settings_link = "<a href='$url'>".__('Setting', 'kueskipay-gateway')."</a>";
 
         array_unshift($links,$settings_link);
         return $links;
@@ -66,7 +66,7 @@ class Kueski_Gateway_Admin
 
         add_meta_box(
             'kp-metabox-payment-id',
-            __( 'Kueski Information', 'kueski-gateway' ),
+            __( 'Kueski Information', 'kueskipay-gateway' ),
             array($this, 'metabox_payment_id'),
             $screen,
             'side',
@@ -84,11 +84,11 @@ class Kueski_Gateway_Admin
         }
         $payment_title = $order->get_payment_method();
         if( $payment_title != 'kueski-gateway' ){
-            echo wp_kses_post(__('La orden no fue realizada con Kueski Pay', 'kueski-gateway'));
+            echo wp_kses_post(__('La orden no fue realizada con Kueski Pay', 'kueskipay-gateway'));
             return;
         }
         $payment_id = $order->get_meta('kp_payment_id');
-        echo wp_kses_post( '<p><strong>'.__( 'Kueski Transaction ID', 'kueski-gateway' ).'</strong></p>' );
+        echo wp_kses_post( '<p><strong>'.__( 'Kueski Transaction ID', 'kueskipay-gateway' ).'</strong></p>' );
         echo wp_kses_post( $payment_id );
     }
     

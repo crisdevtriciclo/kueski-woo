@@ -40,11 +40,11 @@ class Kueski_Gateway extends WC_Payment_Gateway
     {
         $this->id                       = 'kueski-gateway';
         $this->icon                     = apply_filters('woocommerce_kueski_icon', plugins_url('images/kueski.png', plugin_dir_path(__FILE__)));
-        $this->method_title             = __('Kueski', 'kueski-gateway');
-        $this->method_description       = __('Kueski Gateway Description', 'kueski-gateway');
+        $this->method_title             = __('Kueski', 'kueskipay-gateway');
+        $this->method_description       = __('Kueski Gateway Description', 'kueskipay-gateway');
 
-        $this->title                    = __('Elige cuántas quincenas, sin tarjeta de crédito.', 'kueski-gateway');
-        $this->description              = __('<strong>Al pagar con kueski Pay</strong><ul style="margin-left:0;"><li style="list-style:disc !important">Compras ahora y terminas de pagar después</li><li style="list-style:disc !important">Eliges el número de quincenas</li><li style="list-style:disc !important">Puedes comprar en miles de comercios afiliados</li></ul>', 'kueski-gateway');
+        $this->title                    = __('Elige cuántas quincenas, sin tarjeta de crédito.', 'kueskipay-gateway');
+        $this->description              = __('<strong>Al pagar con kueski Pay</strong><ul style="margin-left:0;"><li style="list-style:disc !important">Compras ahora y terminas de pagar después</li><li style="list-style:disc !important">Eliges el número de quincenas</li><li style="list-style:disc !important">Puedes comprar en miles de comercios afiliados</li></ul>', 'kueskipay-gateway');
 
         self::$client_id                = (string) $this->get_option('client_id');
         self::$sandbox                  = $this->get_option('sandbox') == 'yes';
@@ -175,12 +175,12 @@ class Kueski_Gateway extends WC_Payment_Gateway
                 );
 
         if( !isset($payment->status) || $payment->status != "success" ){
-            $error_message = isset($payment->data) ? $payment->data : __('Error de comunicación con Kueski Pay', 'kueski-gateway');
+            $error_message = isset($payment->data) ? $payment->data : __('Error de comunicación con Kueski Pay', 'kueskipay-gateway');
             Kueski_Gateway_Helper::error(
                 "Create Order: ".
                 Kueski_Gateway_Helper::serialize($error_message)
             );
-            throw new WC_Data_Exception('payment_error', __('Error de comunicación con Kueski Pay', 'kueski-gateway') );
+            throw new WC_Data_Exception('payment_error', __('Error de comunicación con Kueski Pay', 'kueskipay-gateway') );
         }
         
         //Set order status
@@ -190,7 +190,7 @@ class Kueski_Gateway extends WC_Payment_Gateway
             Kueski_Gateway_Helper::debug($e->getMessage());
         }
         
-        $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'kueski-gateway' ));
+        $order->update_status('pending', __( 'Kueski: Waiting for payment.', 'kueskipay-gateway' ));
         
         return array(
             'result'   => 'success',

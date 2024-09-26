@@ -8,7 +8,7 @@
  * Author URI: https://www.kueski.com/
  * Version: 2.3.2
  * License: GPL-2.0
- * Text Domain: kueski-gateway
+ * Text Domain: kueskipay-gateway
  * Domain Path: /languages/
  * Requires at least: 6.1
  * Tested up to: 6.5
