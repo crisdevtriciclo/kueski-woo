@@ -130,7 +130,7 @@ class Kueski_Gateway_Payment
         add_filter( 'cron_schedules', function ( $schedules ) {
                 $schedules['every_kueski_sync'] = array(
                     'interval' => 300,
-                    'display'  => __( 'Once Every 5min', 'kueski-gateway'),
+                    'display'  => __( 'Once Every 5min', 'kueskipay-gateway'),
                 );
                 
                 return $schedules;

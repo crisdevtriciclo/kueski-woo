@@ -1,5 +1,5 @@
 const kp_settings = window.wc.wcSettings.getSetting( 'kueski-gateway_data', {} );
-const kp_label = window.wp.htmlEntities.decodeEntities( kp_settings.title ) || window.wp.i18n.__( 'Kueski Gateway', 'kueski-gateway' );
+const kp_label = window.wp.htmlEntities.decodeEntities( kp_settings.title ) || window.wp.i18n.__( 'Kueski Gateway', 'kueskipay-gateway' );
 const kp_image_url = kp_settings.plugin_url+'images/kueski.png';
 
 const KPLabel = () => {
