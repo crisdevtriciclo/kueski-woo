@@ -16,7 +16,7 @@ Choose how many fortnights to pay with Kueski Pay
 
 == Requirements ==
 
-* WordPress 6.0 or newer.
+* WordPress 6.2 or newer.
 * WooCommerce 7.6 or newer.
 * PHP 7.4 or newer is recommended.
 
