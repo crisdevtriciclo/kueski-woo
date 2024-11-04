@@ -4,7 +4,7 @@ Tags: woocommerce, kueski, ecommerce, e-commerce, payment gateway
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Choose how many fortnights to pay with Kueski Pay
 
 == Requirements ==
 
-* WordPress 6.0 or newer.
+* WordPress 6.2 or newer.
 * WooCommerce 7.6 or newer.
 * PHP 7.4 or newer is recommended.
 
