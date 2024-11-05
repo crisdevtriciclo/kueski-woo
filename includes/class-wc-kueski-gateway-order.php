@@ -210,6 +210,7 @@ class Kueski_Gateway_Order
             if (strlen($item->description) > 128) {
                 $item->description = substr($item->description, 0, 124) . '...';
             }
+            $item->description = trim( $item->description ) == '' ? $item->name : $item->description;
             $item->quantity = (int)$values['qty'];
             $item->price = $rounded_total;
             $item->currency = $currency;
