@@ -185,6 +185,30 @@ class Kueski_Gateway_Public
             $this->conciliator->conciliate($encoded_order_id, $order_status);
         }
     }
+
+    public function kueski_widget_enqueue_scripts()
+    {
+        $client_id = $this->settings['client_id'];
+        
+        $options = [
+            'authorization' => $client_id,
+            'integration' => 'woocommerce',
+            'version' => $this->version
+        ];
+
+        $script_url = add_query_arg(
+            $options,
+            'https://cdn.kueskipay.com/widgets.js'
+        );
+
+        wp_enqueue_script(
+            'kpay-advertising-scr',
+            $script_url,
+            [],
+            null,
+            true
+        );
+    }
     
     public function display_widget($price, $type = 'cart', $name = false)
     {
@@ -224,10 +248,10 @@ class Kueski_Gateway_Public
         $sandbox = $this->settings['is_sandbox'] ? '&sandbox=true' : '';
         $client_id = $this->settings['client_id'];
     ?>
-        <script id="kpay-advertising-script"
-						src="https://cdn.kueskipay.com/widgets.js?authorization=<?php echo esc_attr($client_id.$sandbox); ?>&integration=woocommerce&version=v<?php echo esc_attr($this->version); ?>">
-						</script>
-
+        <input type="hidden" 
+            id="kpay-advertising-script"
+            src="https://cdn.kueskipay.com/widgets.js?authorization=<?php echo esc_attr($client_id.$sandbox); ?>&integration=woocommerce&version=v<?php echo esc_attr($this->version); ?>"
+            >
         <script type="">
             addEventListener("DOMContentLoaded", function(){
                 setTimeout(function() {
