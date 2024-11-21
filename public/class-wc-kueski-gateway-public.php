@@ -201,13 +201,13 @@ class Kueski_Gateway_Public
             'https://cdn.kueskipay.com/widgets.js'
         );
 
-        wp_enqueue_script(
-            'kpay-advertising-scr',
-            $script_url,
-            [],
-            null,
-            true
-        );
+        // wp_enqueue_script(
+        //     'kpay-advertising-scr',
+        //     $script_url,
+        //     [],
+        //     null,
+        //     true
+        // );
     }
     
     public function display_widget($price, $type = 'cart', $name = false)
@@ -258,7 +258,11 @@ class Kueski_Gateway_Public
                     let kpayWidget = document.querySelector('kueskipay-widget');
                     let kpayScript = document.getElementById('kpay-advertising-script');
                     if( kpayWidget && kpayScript ){
-                        new KueskipayAdvertising().init();
+                        try {
+                            new KueskipayAdvertising().init();    
+                        } catch (error) {
+                            console.error('KueskipayAdvertising error ', error);
+                        }
                     }
                 }, 1000)
             });
