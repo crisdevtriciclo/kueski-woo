@@ -1,4 +1,6 @@
 *** Changelog ***
+= 2.3.7 - 2024-11-20 =
+* Load widget script using WP Scripts API
 = 2.3.5 - 2024-10-18 =
 * Udate plugin to require WordPress version 6.2 or higher
 = 2.3.3 - 2024-10-18 =

@@ -112,6 +112,8 @@ class Kueski_Gateway_Payment
         //Widgets
         $settings = $this->settings->get_settings();
         $position = isset($settings['product_widget_position']) ? $settings['product_widget_position'] : 'woocommerce_before_add_to_cart_form';
+        $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'kueski_widget_enqueue_scripts');
+        $this->loader->add_action('woocommerce_proceed_to_checkout', $plugin_public, 'display_widget_cart', 11);
         $this->loader->add_action($position, $plugin_public, 'display_widget_product', 11);
         $this->loader->add_action('woocommerce_proceed_to_checkout', $plugin_public, 'display_widget_cart', 11);
         $this->loader->add_action('wp_footer', $plugin_public, 'add_widget_init', 11);
