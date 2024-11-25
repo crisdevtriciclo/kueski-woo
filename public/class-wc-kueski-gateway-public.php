@@ -189,25 +189,16 @@ class Kueski_Gateway_Public
     public function kueski_widget_enqueue_scripts()
     {
         $client_id = $this->settings['client_id'];
-        
-        $options = [
-            'authorization' => $client_id,
-            'integration' => 'woocommerce',
-            'version' => $this->version
-        ];
 
-        $script_url = add_query_arg(
-            $options,
-            'https://cdn.kueskipay.com/widgets.js'
+        $script_url = 'https://cdn.kueskipay.com/widgets.js';
+
+        wp_enqueue_script(
+            'kpay-advertising-scr',
+            $script_url,
+            [],
+            null,
+            true
         );
-
-        // wp_enqueue_script(
-        //     'kpay-advertising-scr',
-        //     $script_url,
-        //     [],
-        //     null,
-        //     true
-        // );
     }
     
     public function display_widget($price, $type = 'cart', $name = false)
@@ -261,7 +252,7 @@ class Kueski_Gateway_Public
                         try {
                             new KueskipayAdvertising().init();    
                         } catch (error) {
-                            console.error('KueskipayAdvertising error ', error);
+                            console.error('Kueskipay Widget error: ', error.message);
                         }
                     }
                 }, 1000)
