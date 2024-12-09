@@ -1,4 +1,6 @@
 *** Changelog ***
+= 2.3.8 - 2024-12-09 =
+* Use preg_replace to clean text strings
 = 2.3.7 - 2024-11-20 =
 * Load widget script using WP Scripts API
 = 2.3.5 - 2024-10-18 =
