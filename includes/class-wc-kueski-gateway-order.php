@@ -183,30 +183,14 @@ class Kueski_Gateway_Order
                 $product = new WC_Product($values['product_id']);
                 $description = trim(wp_strip_all_tags($product->get_short_description()));
             }
+
             $item = new stdClass;
             $item->name = $values['name'];
             $item->description = !$description || empty($description) ? $values['name'] : $description;
-
-            $special_chars = '/[<>&\[\]]/';
-            if( preg_match( $special_chars, $item->description ) ){
-                $item->description = $values['name'];
-            }
-            $item->description = str_replace(
-                ['"',"\n", "\r", "  "],
-                '',
-                $item->description
-            );
-            $item->description = preg_replace(
-                '/\b\w+=/',
-                '',
-                $item->description
-            );
-            $item->description = str_replace(
-                array('á', 'Á', 'é', 'É', 'í', 'Í', 'ó', 'Ó', 'ú', 'Ú', 'ñ', 'Ñ'),
-                array('a', 'A', 'e', 'E', 'i', 'I', 'o', 'O', 'u', 'U', 'n', 'N'),
-                $item->description
-            );
-            $item->description = iconv("UTF-8", "ISO-8859-5//IGNORE", $item->description);
+            
+            $item->description = Kueski_Gateway_Helper::remove_emojis($item->description);
+            $item->description = Kueski_Gateway_Helper::clean_string($item->description);
+            
             if (strlen($item->description) > 128) {
                 $item->description = substr($item->description, 0, 124) . '...';
             }
