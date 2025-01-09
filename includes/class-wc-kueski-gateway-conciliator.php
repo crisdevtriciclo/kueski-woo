@@ -19,10 +19,17 @@ class Kueski_Gateway_Conciliator
         $payment_id = $order->get_meta('kp_payment_id');
         $response = $this->api->wp_orders_sync($payment_id);
         
-        $payment_status = $response['data'];
-        $status = $payment_status[$payment_id];
-
-        if( $status != $order_status ){
+        if($response['status'] === 'success'){
+            $payment_status = $response['data'];
+            $status = $payment_status[$payment_id];
+            if( $status != $order_status ){
+                Kueski_Gateway_Helper::debug(
+                    "Error: Conciliation status code mismatch: " .
+                    "Callback: " . $order_status . " Order:" . $status
+                    );
+                $this->goToCart();
+            }
+        }else{
             $this->goToCart();
         }
 
