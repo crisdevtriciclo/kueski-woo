@@ -3,17 +3,36 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class Kueski_Gateway_Conciliator
 {
     private $settings;
+    private $api;
 
     public function __construct($settings)
     {
         $this->settings = $settings;
+        $this->api = new Kueski_Gateway_Api($this->settings);
     }
 
     public function conciliate($encoded_order_id, $order_status)
     {
         $order_id = Kueski_Gateway_Encryptor::decryptData($encoded_order_id, $this->settings['client_id']);
         $order = wc_get_order($order_id);
+
+        $payment_id = $order->get_meta('kp_payment_id');
+        $response = $this->api->wp_orders_sync($payment_id);
         
+        if($response['status'] === 'success'){
+            $payment_status = $response['data'];
+            $status = $payment_status[$payment_id];
+            if( $status != $order_status ){
+                Kueski_Gateway_Helper::debug(
+                    "Error: Conciliation status code mismatch: " .
+                    "Callback: " . $order_status . " Order:" . $status
+                    );
+                $this->goToCart();
+            }
+        }else{
+            $this->goToCart();
+        }
+
         if ($order) {
             switch ($order_status) {
                 case 'success':

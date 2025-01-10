@@ -169,7 +169,10 @@ class Kueski_Gateway_Public
 
     public function kueski_conciliation_endpoint()
     {
-
+        if( ! isset($_GET[ 'kp_in_cociliate_nonce' ]) ){
+            return;
+        }
+        
         if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET[ 'kp_in_cociliate_nonce' ] ) ), 'kp_in_cociliate' ) ) {
             return;
         }
