@@ -1,4 +1,6 @@
 *** Changelog ***
+= 2.3.10 - 2024-12-09 =
+* Show the correct error message when creating an order 
 = 2.3.8 - 2024-12-09 =
 * Use preg_replace to clean text strings
 = 2.3.7 - 2024-11-20 =
