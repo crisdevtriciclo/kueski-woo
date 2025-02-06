@@ -175,12 +175,13 @@ class Kueski_Gateway extends WC_Payment_Gateway
                 );
 
         if( !isset($payment->status) || $payment->status != "success" ){
-            $error_message = isset($payment->data) ? $payment->data : __('Error de comunicación con Kueski Pay', 'kueskipay-gateway');
+            $error_response = isset($payment->data) ? $payment->data : __('Error inesperado Kueski Pay', 'kueskipay-gateway');
             Kueski_Gateway_Helper::error(
                 "Create Order: ".
-                Kueski_Gateway_Helper::serialize($error_message)
+                Kueski_Gateway_Helper::serialize($error_response)
             );
-            throw new WC_Data_Exception('payment_error', __('Error de comunicación con Kueski Pay', 'kueskipay-gateway') );
+            $error_message = Kueski_Gateway_Helper::get_error_message($payment);
+            throw new WC_Data_Exception('payment_error', __($error_message, 'kueskipay-gateway') );
         }
         
         //Set order status

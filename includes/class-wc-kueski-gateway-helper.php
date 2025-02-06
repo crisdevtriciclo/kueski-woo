@@ -54,6 +54,19 @@ class Kueski_Gateway_Helper
         return version_compare($wp_version, '6.0', '>=');
     }
 
+    static public function get_error_message( $response ){
+
+        if( isset( $response->message ) ){
+            return $response->message;
+        }
+
+        if(isset( $response->data->message )){
+            return $response->data->message;
+        }
+
+        return __('Error de comunicación con Kueski Pay', 'kueskipay-gateway');
+    }
+
     static public function clean_string($string){
 
         $string = html_entity_decode( $string );
