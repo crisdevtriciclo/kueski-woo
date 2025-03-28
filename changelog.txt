@@ -1,4 +1,6 @@
 *** Changelog ***
+= 2.3.11 - 2025-03-28 =
+* Update Image and URL to register new merchant
 = 2.3.10 - 2024-12-09 =
 * Show the correct error message when creating an order 
 = 2.3.8 - 2024-12-09 =
