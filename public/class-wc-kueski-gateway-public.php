@@ -77,8 +77,6 @@ class Kueski_Gateway_Public
 
             if ( $cart_block_name === $block['blockName'] ) {
                 $banner_content = '
-                    <div class="row">
-                    <div class="col-md-12 woo-kueskipay-widget">
                     <kueskipay-widget
                          data-kpay-widget-theme="blocks"
                          data-kpay-widget-type="cart"
@@ -87,8 +85,6 @@ class Kueski_Gateway_Public
                          data-kpay-widget-text-align="'.$text_aling_cart.'"
                          >
                     </kueskipay-widget>
-                    </div>
-                    </div>
                     ';
                 $block_content .= $banner_content;
             }
@@ -101,8 +97,6 @@ class Kueski_Gateway_Public
 
             if ( $product_block_name === $block['blockName'] ) {
                 $banner_content = '
-                    <div class="row">
-                    <div class="col-md-12 woo-kueskipay-widget">
                     <kueskipay-widget
                          data-kpay-widget-theme="blocks"
                          data-kpay-widget-type="product"
@@ -111,8 +105,6 @@ class Kueski_Gateway_Public
                          data-kpay-widget-text-align="'.$product_text_aling.'"
                          >
                     </kueskipay-widget>
-                    </div>
-                    </div>
                     ';
                 $block_content .= $banner_content;
             }
@@ -202,6 +194,7 @@ class Kueski_Gateway_Public
             null,
             true
         );
+        
     }
     
     public function display_widget($price, $type = 'cart', $name = false)
@@ -217,8 +210,6 @@ class Kueski_Gateway_Public
         $font_size = $this->settings['font_size'];
         
 ?> 
-        <div class="row">
-            <div class="col-md-12 woo-kueskipay-widget">
                 <kueskipay-widget 
                     data-kpay-widget-theme="classic"
                     data-kpay-widget-amount="<?php echo esc_attr($price); ?>" 
@@ -232,8 +223,6 @@ class Kueski_Gateway_Public
                 }
                 ?>
                 ></kueskipay-widget>
-            </div>
-        </div>
     <?php
     }
 
