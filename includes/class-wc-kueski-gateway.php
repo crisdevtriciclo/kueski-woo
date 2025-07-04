@@ -81,6 +81,17 @@ class Kueski_Gateway extends WC_Payment_Gateway
         add_action('woocommerce_update_options_payment_gateways_' . $this->id, array($this, 'process_admin_options'));
     }
 
+    public function get_icon() {
+        $icon_url = $this->icon;
+        if ( $icon_url ) {
+            $icon_html = '<img src="' . esc_url( $icon_url ) . '" alt="' . esc_attr( $this->get_title() ) . '" id="kueski-classic-payment-logo"  />';
+        } else {
+            $icon_html = '';
+        }
+        
+        return apply_filters( 'woocommerce_gateway_icon', $icon_html, $this->id );
+    }
+
     public function is_available()
     {
         $available = false;
