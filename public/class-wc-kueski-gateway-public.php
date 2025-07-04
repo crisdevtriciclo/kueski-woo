@@ -194,7 +194,13 @@ class Kueski_Gateway_Public
             null,
             true
         );
-        
+
+        wp_enqueue_style(
+            'kueski-gateway-style',
+            plugins_url('../assets/css/kueski_style.css', __FILE__),
+            array(),
+            $this->version
+        );
     }
     
     public function display_widget($price, $type = 'cart', $name = false)
