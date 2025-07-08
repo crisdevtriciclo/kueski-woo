@@ -1,4 +1,6 @@
 *** Changelog ***
+= 2.3.12 - 2025-07-23 =
+* Fix checkout image styles
 = 2.3.11 - 2025-03-28 =
 * Update Image and URL to register new merchant
 = 2.3.10 - 2024-12-09 =

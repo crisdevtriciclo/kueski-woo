@@ -10,8 +10,13 @@ const KPLabel = () => {
         wp.element.createElement('span', {}, kp_label),
         wp.element.createElement('img', {
             src: kp_image_url, 
-            alt:'ok',
-            style: {marginLeft: '5px', verticalAlign: 'top'}
+            alt:'Kueski Pay',
+            id: 'kueski-payment-logo',
+            className: 'kueski-payment-logo',
+            style: {
+                marginLeft: '5px', 
+                verticalAlign: 'top',
+            }
         }),
     );
 }
