@@ -90,23 +90,44 @@ class Kueski_Gateway_Order
     {
         $details = array();
         $decimals = $this->settings['decimals'];
-        $total = $order->get_total() - $order->get_shipping_total();
-        $rounded_total = $this->get_rounded_total_in_order($order, $total);
+        
+        // Método simplificado: usar datos directos de WooCommerce
+        $order_subtotal = $order->get_subtotal(); // Total de items sin impuestos
+        $order_tax = $order->get_total_tax();     // Total de impuestos
+        $shipping = $order->get_shipping_total(); // Envío
+        $total_discount = $order->get_total_discount(); // Descuentos reales
+        
+        // Si get_subtotal() no está disponible, calcular manualmente
+        if (!$order_subtotal) {
+            $order_subtotal = 0;
+            foreach ($order->get_items() as $item) {
+                $order_subtotal += $item->get_subtotal();
+            }
+        }
 
         $details = array(
-            'order_tax'         => round($rounded_total['tax'], $decimals),
-            'shipping'          => round($order->get_shipping_total(), $decimals),
-            'discounts'         => 0,
-            'total_item_amount' => round($rounded_total['total'], $decimals),
-            'items'             => $this->get_line_items_from_order($order, $total),
+            'order_tax'         => round($order_tax, $decimals),
+            'shipping'          => round($shipping, $decimals),
+            'discounts'         => round($total_discount, $decimals),
+            'total_item_amount' => round($order_subtotal, $decimals),
+            'items'             => $this->get_line_items_from_order($order, $order_subtotal),
         );
-        $details['order_total'] = round( $details['total_item_amount'] + $details['order_tax'] + $details['shipping'] - $details['discounts'], $decimals );
+        
+        // Calcular total
+        $details['order_total'] = round( 
+            $details['total_item_amount'] + 
+            $details['order_tax'] + 
+            $details['shipping'] - 
+            $details['discounts'], 
+            $decimals 
+        );
 
-
-        // Compare WC totals with what Kueski will calculate to see if they match.
+        // Verificar contra el total real de WooCommerce
         $wc_order_total = round( $order->get_total(), $decimals );
         if ( (float) $wc_order_total !== (float) $details['order_total'] ) {
-            $details['discounts'] += round( $details['order_total'], $decimals ) - $wc_order_total;
+            // Ajustar diferencia en descuentos
+            $difference = $details['order_total'] - $wc_order_total;
+            $details['discounts'] += $difference;
             $details['discounts'] = round( $details['discounts'], $decimals );
             $details['order_total'] = $wc_order_total;
         }
