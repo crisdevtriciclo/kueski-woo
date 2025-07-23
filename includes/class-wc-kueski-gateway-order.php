@@ -28,6 +28,11 @@ class Kueski_Gateway_Order
         
         $details = $this->get_details_from_order($order);
 
+        Kueski_Gateway_Helper::debug(
+            "Order Details: ".
+            Kueski_Gateway_Helper::serialize($details, true)
+        );
+
         $data = array(
             'description' => 'Orden Nro ' . $order_id,
             'order_id' => (string) $order_id,
@@ -39,7 +44,7 @@ class Kueski_Gateway_Order
                     'subtotal' => (float)$details['total_item_amount'],
                     'shipping' => (float)$details['shipping'],
                     'tax' => (float)$details['order_tax'],
-                    'handling_fee' => (float)$details['discounts'],
+                    'handling_fee' => (float)$details['handling_fee'],
                     'discount' => (float)$details['discounts']
                 )
             ),
@@ -95,7 +100,14 @@ class Kueski_Gateway_Order
         $order_subtotal = $order->get_subtotal(); // Total de items sin impuestos
         $order_tax = $order->get_total_tax();     // Total de impuestos
         $shipping = $order->get_shipping_total(); // Envío
-        $total_discount = $order->get_total_discount(); // Descuentos reales
+        $total_discount = -round($order->get_total_discount(), $this->settings['decimals']); // Descuentos reales convertidos a negativo
+
+        Kueski_Gateway_Helper::debug(
+            "Total discount: ".
+            $total_discount
+        );
+
+        $handling_fee = 0;
         
         // Si get_subtotal() no está disponible, calcular manualmente
         if (!$order_subtotal) {
@@ -108,7 +120,8 @@ class Kueski_Gateway_Order
         $details = array(
             'order_tax'         => round($order_tax, $decimals),
             'shipping'          => round($shipping, $decimals),
-            'discounts'         => round($total_discount, $decimals),
+            'discounts'         => $total_discount,
+            'handling_fee'     => round($handling_fee, $decimals),
             'total_item_amount' => round($order_subtotal, $decimals),
             'items'             => $this->get_line_items_from_order($order, $order_subtotal),
         );
