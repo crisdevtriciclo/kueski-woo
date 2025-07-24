@@ -42,7 +42,7 @@ class Kueski_Gateway_Order
                     'shipping' => (float)$details['shipping'],
                     'tax' => (float)$details['order_tax'],
                     'handling_fee' => (float)$details['handling_fee'],
-                    'discount' => $details['discounts'] // Mantener como está, ya está redondeado
+                    'discount' => $details['discounts']
                 )
             ),
             "items" => $details['items'],
@@ -93,8 +93,8 @@ class Kueski_Gateway_Order
     {
         $details = array();
         $decimals = $this->settings['decimals'];
-        
-        // Método simplificado: usar datos directos de WooCommerce
+
+        // Obtener datos de la orden
         $order_total = $order->get_total();
         $order_subtotal = $order->get_subtotal();
         $order_tax = $order->get_total_tax();
