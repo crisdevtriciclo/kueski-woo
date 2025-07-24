@@ -25,13 +25,11 @@ class Kueski_Gateway_Order
             return false;
         }
 
-        
         $details = $this->get_details_from_order($order);
 
-        Kueski_Gateway_Helper::debug(
-            "Order Details: ".
-            Kueski_Gateway_Helper::serialize($details, true)
-        );
+        if ($details['discounts'] > 0) {
+            $details['discounts'] = -abs($details['discounts']);
+        }
 
         $data = array(
             'description' => 'Orden Nro ' . $order_id,
@@ -45,7 +43,7 @@ class Kueski_Gateway_Order
                     'shipping' => (float)$details['shipping'],
                     'tax' => (float)$details['order_tax'],
                     'handling_fee' => (float)$details['handling_fee'],
-                    'discount' => (float)$details['discounts']
+                    'discount' => $details['discounts'] // Mantener como está, ya está redondeado
                 )
             ),
         );
@@ -97,15 +95,11 @@ class Kueski_Gateway_Order
         $decimals = $this->settings['decimals'];
         
         // Método simplificado: usar datos directos de WooCommerce
-        $order_subtotal = $order->get_subtotal(); // Total de items sin impuestos
-        $order_tax = $order->get_total_tax();     // Total de impuestos
-        $shipping = $order->get_shipping_total(); // Envío
-        $total_discount = -round($order->get_total_discount(), $this->settings['decimals']); // Descuentos reales convertidos a negativo
-
-        Kueski_Gateway_Helper::debug(
-            "Total discount: ".
-            $total_discount
-        );
+        $order_total = $order->get_total();
+        $order_subtotal = $order->get_subtotal();
+        $order_tax = $order->get_total_tax();
+        $shipping = $order->get_shipping_total();
+        $total_discount = $order->get_total_discount();
 
         $handling_fee = 0;
         
@@ -117,17 +111,9 @@ class Kueski_Gateway_Order
             }
         }
 
-        $details = array(
-            'order_tax'         => round($order_tax, $decimals),
-            'shipping'          => round($shipping, $decimals),
-            'discounts'         => $total_discount,
-            'handling_fee'     => round($handling_fee, $decimals),
-            'total_item_amount' => round($order_subtotal, $decimals),
-            'items'             => $this->get_line_items_from_order($order, $order_subtotal),
-        );
-        
+
         // Calcular total
-        $details['order_total'] = round( 
+        $calculated_total = round( 
             $details['total_item_amount'] + 
             $details['order_tax'] + 
             $details['shipping'] - 
@@ -136,14 +122,42 @@ class Kueski_Gateway_Order
         );
 
         // Verificar contra el total real de WooCommerce
-        $wc_order_total = round( $order->get_total(), $decimals );
-        if ( (float) $wc_order_total !== (float) $details['order_total'] ) {
-            // Ajustar diferencia en descuentos
-            $difference = $details['order_total'] - $wc_order_total;
-            $details['discounts'] += $difference;
-            $details['discounts'] = round( $details['discounts'], $decimals );
-            $details['order_total'] = $wc_order_total;
+        $wc_order_total = round($order_total, $decimals);
+        Kueski_Gateway_Helper::debug("WooCommerce Order Total: " . $wc_order_total);
+        Kueski_Gateway_Helper::debug("Calculated Order Total: " . $calculated_total);
+        if ((float)$wc_order_total !== (float)$calculated_total) {
+            $difference = $calculated_total - $wc_order_total;
+            Kueski_Gateway_Helper::debug("Difference in calculated total: " . $difference);
+            // $details['discounts'] += $difference;
+            // $details['discounts'] = round($details['discounts'], $decimals);
+            // $calculated_total = $wc_order_total;
         }
+
+        // Kueski_Gateway_Helper::debug("WooCommerce Order Total: " . $wc_order_total);
+        // Kueski_Gateway_Helper::debug("Calculated Order Total: " . $details['order_total']);
+
+        // if ( (float) $wc_order_total !== (float) $details['order_total'] ) {
+        //     // Ajustar diferencia en descuentos
+        //     $difference = $details['order_total'] - $wc_order_total;
+        //     $details['discounts'] += $difference;
+        //     $details['discounts'] = round( $details['discounts'], $decimals );
+        //     $details['order_total'] = $wc_order_total;
+        // }
+
+
+
+
+        $details = array(
+            'order_tax'         => round($order_tax, $decimals),
+            'shipping'          => round($shipping, $decimals),
+            'discounts'         => round($total_discount, $decimals),
+            'handling_fee'     => round($handling_fee, $decimals),
+            'total_item_amount' => round($order_subtotal, $decimals),
+            'order_total'      => round($order_total, $decimals),
+            'items'             => $this->get_line_items_from_order($order, $order_subtotal),
+        );
+        
+        
         
         return $details;
     }
