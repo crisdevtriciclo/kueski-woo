@@ -34,7 +34,6 @@ class Kueski_Gateway_Order
         $data = array(
             'description' => 'Orden Nro ' . $order_id,
             'order_id' => (string) $order_id,
-            "items" => $details['items'],
             "amount" => array(
                 'total' => (float)$details['order_total'],
                 "currency" => $currency,
@@ -46,6 +45,7 @@ class Kueski_Gateway_Order
                     'discount' => $details['discounts'] // Mantener como está, ya está redondeado
                 )
             ),
+            "items" => $details['items'],
         );
 
         $shipping_address = $this->getShippingAddress( $order );
@@ -100,20 +100,20 @@ class Kueski_Gateway_Order
         $order_tax = $order->get_total_tax();
         $shipping = $order->get_shipping_total();
         $total_discount = $order->get_total_discount();
-
         $handling_fee = 0;
-        
+
         // Si get_subtotal() no está disponible, calcular manualmente
         if (!$order_subtotal) {
+            Kueski_Gateway_Helper::debug("Calculating order subtotal manually.");
             $order_subtotal = 0;
             foreach ($order->get_items() as $item) {
                 $order_subtotal += $item->get_subtotal();
             }
         }
 
-        
         // Calcular total
         $calculated_total = round( 
+            round($handling_fee, $decimals) +
             round($order_subtotal, $decimals) + 
             round($order_tax, $decimals) + 
             round($shipping, $decimals) - 
@@ -122,17 +122,11 @@ class Kueski_Gateway_Order
         );
 
         // Verificar contra el total real de WooCommerce
-        // $wc_order_total = round( $order->get_total(), $decimals );
-
-        Kueski_Gateway_Helper::debug("WooCommerce Order Total: " . $order_total);
-        Kueski_Gateway_Helper::debug("Calculated Order Total: " . $calculated_total);
-
         if ((float)$order_total !== (float)$calculated_total) {
-            $difference = $calculated_total - $order_total;
+            $difference = (float)$calculated_total - (float)$order_total;
+            $total_discount = (float)$difference + (float)$total_discount;
             Kueski_Gateway_Helper::debug("Difference in calculated total: " . $difference);
-            // $details['discounts'] += $difference;
-            // $details['discounts'] = round($details['discounts'], $decimals);
-            // $calculated_total = $wc_order_total;
+            Kueski_Gateway_Helper::debug("New discount: " . $total_discount);
         }
 
         $details = array(
