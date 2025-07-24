@@ -111,41 +111,29 @@ class Kueski_Gateway_Order
             }
         }
 
-
+        
         // Calcular total
         $calculated_total = round( 
-            $details['total_item_amount'] + 
-            $details['order_tax'] + 
-            $details['shipping'] - 
-            $details['discounts'], 
+            round($order_subtotal, $decimals) + 
+            round($order_tax, $decimals) + 
+            round($shipping, $decimals) - 
+            round($total_discount, $decimals), 
             $decimals 
         );
 
         // Verificar contra el total real de WooCommerce
-        $wc_order_total = round($order_total, $decimals);
-        Kueski_Gateway_Helper::debug("WooCommerce Order Total: " . $wc_order_total);
+        // $wc_order_total = round( $order->get_total(), $decimals );
+
+        Kueski_Gateway_Helper::debug("WooCommerce Order Total: " . $order_total);
         Kueski_Gateway_Helper::debug("Calculated Order Total: " . $calculated_total);
-        if ((float)$wc_order_total !== (float)$calculated_total) {
-            $difference = $calculated_total - $wc_order_total;
+
+        if ((float)$order_total !== (float)$calculated_total) {
+            $difference = $calculated_total - $order_total;
             Kueski_Gateway_Helper::debug("Difference in calculated total: " . $difference);
             // $details['discounts'] += $difference;
             // $details['discounts'] = round($details['discounts'], $decimals);
             // $calculated_total = $wc_order_total;
         }
-
-        // Kueski_Gateway_Helper::debug("WooCommerce Order Total: " . $wc_order_total);
-        // Kueski_Gateway_Helper::debug("Calculated Order Total: " . $details['order_total']);
-
-        // if ( (float) $wc_order_total !== (float) $details['order_total'] ) {
-        //     // Ajustar diferencia en descuentos
-        //     $difference = $details['order_total'] - $wc_order_total;
-        //     $details['discounts'] += $difference;
-        //     $details['discounts'] = round( $details['discounts'], $decimals );
-        //     $details['order_total'] = $wc_order_total;
-        // }
-
-
-
 
         $details = array(
             'order_tax'         => round($order_tax, $decimals),
@@ -156,8 +144,6 @@ class Kueski_Gateway_Order
             'order_total'      => round($order_total, $decimals),
             'items'             => $this->get_line_items_from_order($order, $order_subtotal),
         );
-        
-        
         
         return $details;
     }
