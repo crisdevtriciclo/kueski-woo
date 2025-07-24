@@ -142,36 +142,6 @@ class Kueski_Gateway_Order
         return $details;
     }
 
-    protected function get_rounded_total_in_order($order, $ototal)
-    {
-        $decimals = $this->settings['decimals'];
-        $total = 0;
-        $total_tax = 0;
-        foreach ($order->get_items() as $cart_item_key => $values) {
-            $amount     =  round($values['line_subtotal'] / $values['qty'], $decimals);
-            $total      += round($amount * $values['qty'], $decimals);
-            $total_tax  += round($values['line_subtotal_tax'], $decimals);
-        }
-        $discount_total = ($total + $total_tax) - $ototal;
-        $dtotal = $discount_total * (1.0 - $total_tax / $total);
-        $dtax = $discount_total * ($total_tax / $total);
-        $rounded_total = 0;
-        $rounded_total_tax = 0;
-        foreach ($order->get_items() as $cart_item_key => $values) {
-            $d  = $dtotal * ($values['line_subtotal'] / $total);
-            $amount             =  $values['line_subtotal'];
-            $amount             -= $d;
-            $amount             =  round($amount / $values['qty'], $decimals);
-            $rounded_total      += round($amount * $values['qty'], $decimals);
-
-            $d = $total_tax > 0 ? ($dtax * ($values['line_subtotal_tax'] / $total_tax)) : 0.0;
-            $amount             = $values['line_subtotal_tax'];
-            $amount             -= $d;
-            $rounded_total_tax  += round($amount, $decimals);
-        }
-        return array('total' => $rounded_total, 'tax' => $rounded_total_tax);
-    }
-
     protected function get_line_items_from_order($order, $ototal)
     {
         $decimals = $this->settings['decimals'];
