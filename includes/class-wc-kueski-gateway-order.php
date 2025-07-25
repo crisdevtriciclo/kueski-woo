@@ -5,12 +5,24 @@ class Kueski_Gateway_Order
 
     private $settings;
 
+    /**
+     * Constructor for Kueski Gateway Order class
+     *
+     * @param array $settings The gateway settings configuration
+     */
     public function __construct($settings)
     {
         $this->settings = $settings;
     }
 
 
+    /**
+     * Creates the order payload for Kueski payment processing
+     *
+     * @param WC_Order $order The WooCommerce order object
+     * @param array $merchant_data Merchant configuration data including limits
+     * @return array|false The formatted order payload or false if validation fails
+     */
     public function getOrderPayload($order, $merchant_data)
     {
         $order_id = method_exists($order, 'get_id') ? $order->get_id() : $order->id;
@@ -25,13 +37,15 @@ class Kueski_Gateway_Order
             return false;
         }
 
-        
         $details = $this->get_details_from_order($order);
+
+        if ($details['discounts'] > 0) {
+            $details['discounts'] = -abs($details['discounts']);
+        }
 
         $data = array(
             'description' => 'Orden Nro ' . $order_id,
             'order_id' => (string) $order_id,
-            "items" => $details['items'],
             "amount" => array(
                 'total' => (float)$details['order_total'],
                 "currency" => $currency,
@@ -39,10 +53,11 @@ class Kueski_Gateway_Order
                     'subtotal' => (float)$details['total_item_amount'],
                     'shipping' => (float)$details['shipping'],
                     'tax' => (float)$details['order_tax'],
-                    'handling_fee' => (float)$details['discounts'],
-                    'discount' => (float)$details['discounts']
+                    'handling_fee' => (float)$details['handling_fee'],
+                    'discount' => $details['discounts']
                 )
             ),
+            "items" => $details['items'],
         );
 
         $shipping_address = $this->getShippingAddress( $order );
@@ -66,6 +81,12 @@ class Kueski_Gateway_Order
         return $order;
     }
 
+    /**
+     * Creates callback URLs for different payment states
+     *
+     * @param WC_Order $order The WooCommerce order object
+     * @return array Array containing callback URLs for success, reject, canceled, and failed states
+     */
     public function create_callbacks($order)
     {
         $order_id = method_exists($order, 'get_id') ? $order->get_id() : $order->id;
@@ -86,64 +107,72 @@ class Kueski_Gateway_Order
         return $callbacks;
     }
 
+    /**
+     * Extracts and calculates order details including totals, taxes, shipping, and discounts
+     *
+     * @param WC_Order $order The WooCommerce order object
+     * @return array Array containing calculated order details (totals, taxes, shipping, discounts, items)
+     */
     protected function get_details_from_order($order)
     {
         $details = array();
         $decimals = $this->settings['decimals'];
-        $total = $order->get_total() - $order->get_shipping_total();
-        $rounded_total = $this->get_rounded_total_in_order($order, $total);
+
+        $order_total = $order->get_total();
+        $order_subtotal = $order->get_subtotal();
+        $order_tax = $order->get_total_tax();
+        $shipping = $order->get_shipping_total();
+        $total_discount = $order->get_total_discount();
+        $handling_fee = 0;
+
+
+        /** If the get_subtotal() method is not available, calculate the subtotal manually. */
+        if (!$order_subtotal) {
+            Kueski_Gateway_Helper::debug("Calculating order subtotal manually.");
+            $order_subtotal = 0;
+            foreach ($order->get_items() as $item) {
+                $order_subtotal += $item->get_subtotal();
+            }
+        }
+
+        /** Calculate total **/
+        $calculated_total = round( 
+            round($handling_fee, $decimals) +
+            round($order_subtotal, $decimals) + 
+            round($order_tax, $decimals) + 
+            round($shipping, $decimals) - 
+            round($total_discount, $decimals), 
+            $decimals 
+        );
+
+        // Verify against the actual WooCommerce total
+        if ((float)$order_total !== (float)$calculated_total) {
+            $difference = (float)$calculated_total - (float)$order_total;
+            $total_discount = (float)$difference + (float)$total_discount;
+            Kueski_Gateway_Helper::debug("Difference in calculated total: " . $difference);
+            Kueski_Gateway_Helper::debug("New discount: " . $total_discount);
+        }
 
         $details = array(
-            'order_tax'         => round($rounded_total['tax'], $decimals),
-            'shipping'          => round($order->get_shipping_total(), $decimals),
-            'discounts'         => 0,
-            'total_item_amount' => round($rounded_total['total'], $decimals),
-            'items'             => $this->get_line_items_from_order($order, $total),
+            'order_tax'         => round($order_tax, $decimals),
+            'shipping'          => round($shipping, $decimals),
+            'discounts'         => round($total_discount, $decimals),
+            'handling_fee'     => round($handling_fee, $decimals),
+            'total_item_amount' => round($order_subtotal, $decimals),
+            'order_total'      => round($order_total, $decimals),
+            'items'             => $this->get_line_items_from_order($order, $order_subtotal),
         );
-        $details['order_total'] = round( $details['total_item_amount'] + $details['order_tax'] + $details['shipping'] - $details['discounts'], $decimals );
-
-
-        // Compare WC totals with what Kueski will calculate to see if they match.
-        $wc_order_total = round( $order->get_total(), $decimals );
-        if ( (float) $wc_order_total !== (float) $details['order_total'] ) {
-            $details['discounts'] += round( $details['order_total'], $decimals ) - $wc_order_total;
-            $details['discounts'] = round( $details['discounts'], $decimals );
-            $details['order_total'] = $wc_order_total;
-        }
         
         return $details;
     }
 
-    protected function get_rounded_total_in_order($order, $ototal)
-    {
-        $decimals = $this->settings['decimals'];
-        $total = 0;
-        $total_tax = 0;
-        foreach ($order->get_items() as $cart_item_key => $values) {
-            $amount     =  round($values['line_subtotal'] / $values['qty'], $decimals);
-            $total      += round($amount * $values['qty'], $decimals);
-            $total_tax  += round($values['line_subtotal_tax'], $decimals);
-        }
-        $discount_total = ($total + $total_tax) - $ototal;
-        $dtotal = $discount_total * (1.0 - $total_tax / $total);
-        $dtax = $discount_total * ($total_tax / $total);
-        $rounded_total = 0;
-        $rounded_total_tax = 0;
-        foreach ($order->get_items() as $cart_item_key => $values) {
-            $d  = $dtotal * ($values['line_subtotal'] / $total);
-            $amount             =  $values['line_subtotal'];
-            $amount             -= $d;
-            $amount             =  round($amount / $values['qty'], $decimals);
-            $rounded_total      += round($amount * $values['qty'], $decimals);
-
-            $d = $total_tax > 0 ? ($dtax * ($values['line_subtotal_tax'] / $total_tax)) : 0.0;
-            $amount             = $values['line_subtotal_tax'];
-            $amount             -= $d;
-            $rounded_total_tax  += round($amount, $decimals);
-        }
-        return array('total' => $rounded_total, 'tax' => $rounded_total_tax);
-    }
-
+    /**
+     * Extracts line items from the order and formats them for Kueski API
+     *
+     * @param WC_Order $order The WooCommerce order object
+     * @param float $ototal The order total for discount calculations
+     * @return array Array of formatted line items with name, description, quantity, price, currency, and SKU
+     */
     protected function get_line_items_from_order($order, $ototal)
     {
         $decimals = $this->settings['decimals'];
@@ -206,6 +235,12 @@ class Kueski_Gateway_Order
         return $items;
     }
 
+    /**
+     * Extracts and formats shipping address from the order
+     *
+     * @param WC_Order $order The WooCommerce order object
+     * @return stdClass|false Formatted shipping address object or false if validation fails
+     */
     private function getShippingAddress($order) {
         $address_kueski = new stdClass;
         $address_kueski->name = new stdClass;
@@ -232,6 +267,12 @@ class Kueski_Gateway_Order
         return $address_kueski;
     }
 
+    /**
+     * Recursively validates all properties of an object to ensure they are not null or empty
+     *
+     * @param stdClass $address The address object to validate
+     * @return bool True if all properties are valid, false otherwise
+     */
     private function validate_object_properties($address) {
         $is_valid = true;
 
@@ -252,6 +293,13 @@ class Kueski_Gateway_Order
         return $is_valid;
     }
 
+    /**
+     * Validates a single property of an object to ensure it's not null or empty
+     *
+     * @param stdClass $object The object containing the property
+     * @param string $key The property key to validate
+     * @return bool True if the property is valid (not null or empty), false otherwise
+     */
     private function validate_property($object, $key){
         $value = $object->$key;
 
