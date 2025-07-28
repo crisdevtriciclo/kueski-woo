@@ -17,8 +17,9 @@ jQuery().ready(function($){
         $('.kueski-refund-qty').each(function(){
             var quantity = $(this).val();
             var price = $(this).data('item-price');
+            var tax = $(this).data('item-tax');
             var itemId = $(this).data('item-id');
-            var itemTotal = quantity * price;
+            var itemTotal = quantity * (price + tax);
 
             if(quantity > 0){
                 itemIds.push(itemId);
