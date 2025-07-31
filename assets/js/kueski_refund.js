@@ -6,14 +6,17 @@ jQuery().ready(function($){
     function formatPrice(price){
         return new Intl.NumberFormat('es-MX', {
             style: 'currency',
-            currency: 'MXN'
-        }).format(price);
+            currency: 'MXN',
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }).format(price.toFixed(2));
     }
 
     function updateRefundTotal(){
         var totalRefund = 0;
         itemIds = [];
         quantities = {};
+        console.log('-----------------------------');
         $('.kueski-refund-qty').each(function(){
             var quantity = $(this).val();
             var price = $(this).data('item-price');
@@ -21,15 +24,29 @@ jQuery().ready(function($){
             var tax = $(this).data('item-tax');
             var total_tax = $(this).data('item-total-tax');
             var itemId = $(this).data('item-id');
-            
-            var itemTotal = quantity * (total_price + total_tax);
+
+            var total_row = parseFloat($(this).data('item-total-row').toFixed(2));
+            var total_refunded = parseFloat($(this).data('item-refunded').toFixed(2));
+            var itemTotal = parseFloat((quantity * (total_price + total_tax)).toFixed(2));
 
             if(quantity > 0){
                 itemIds.push(itemId);
                 quantities[itemId] = quantity;
             }
 
-            $('#kueski-item-total-'+itemId).text( formatPrice(itemTotal) );
+            var refunded_and_total = (total_refunded + itemTotal);
+            console.log('total_row:', total_row, 'total_refunded:', total_refunded, 'itemTotal:', itemTotal);
+            console.log('Refunded and Total for item ' + itemId + ':', refunded_and_total);
+
+            var difference = parseFloat((total_row - refunded_and_total).toFixed(6));
+            console.log('Difference for item ' + itemId + ':', difference);
+
+            if (Math.abs(difference) > 0 && Math.abs(difference) < 1) {
+                itemTotal -= Math.abs(difference);
+            }
+
+            let formatedTotal = formatPrice(itemTotal);
+            $('#kueski-item-total-'+itemId).text( formatedTotal );
 
             totalRefund += itemTotal;
         });
@@ -41,6 +58,8 @@ jQuery().ready(function($){
                 totalRefund += shippingCost;
             }
         }
+
+        totalRefund = parseFloat(totalRefund.toFixed(2)).toFixed(2);
 
         $('#kueski_refund_total').val(totalRefund);
 

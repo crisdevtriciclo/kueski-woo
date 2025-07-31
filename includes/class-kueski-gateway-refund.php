@@ -51,6 +51,19 @@ class Kueski_Gateway_Refund
             foreach( $refund->get_items() as $refunded_item_id => $refunded_item) {
                 $product_id = $refunded_item->get_product_id();
                 $refunded_quantity = abs($refunded_item->get_quantity());
+                $refunded_amount = $refunded_item->get_total();
+                $refunded_amount_with_tax = $refunded_amount + $refunded_item->get_total_tax();
+                $all_refunded_amounts = array();
+                foreach ($refunds as $refund) {
+                    foreach ($refund->get_items() as $refunded_item) {
+                        $refunded_amount = $refunded_item->get_total();
+                        $all_refunded_amounts[] = $refunded_amount;
+                    }
+                }
+                echo '<p>' . esc_html__('Todos los montos reembolsados: ', 'kueskipay-gateway') . implode(', ', array_map('wc_price', $all_refunded_amounts)) . '</p>';
+                echo '<p>' . esc_html__('Cantidad reembolsada (con impuestos): ', 'kueskipay-gateway') . wc_price($refunded_amount_with_tax) . '</p>';
+
+                echo '<p>' . esc_html__('Cantidad reembolsada: ', 'kueskipay-gateway') . wc_price($refunded_amount) . '</p>';
 
                 if(isset( $refunded_quantities[$product_id] )){
                     $refunded_quantities[$product_id] += $refunded_quantity;
@@ -130,6 +143,7 @@ class Kueski_Gateway_Refund
                     $total = $item->get_total();
                     $discount = $subtotal - $total;
                     $price = $qty > 0 ? $subtotal / $qty : 0;
+                    $total_row = $total + $tax;
 
                     $total_price = $qty > 0 ? $total / $qty : 0;
                     $total_price = round($total_price, 5);
@@ -138,6 +152,7 @@ class Kueski_Gateway_Refund
 
                     $calculated_total = $total_price * $qty;
                     $calculated_total = round($calculated_total, 2);
+                    $total = round($total, 2);
 
                     echo '<br>';
                     echo 'subtotal: ' . wc_price($subtotal) . '<br>';
@@ -159,6 +174,9 @@ class Kueski_Gateway_Refund
                     $refunded_quantity = isset($refunded_quantities[$product_id]) ? $refunded_quantities[$product_id] : 0;
                     $available_refund_qty = $quantity - $refunded_quantity;
                     $disabled = $available_refund_qty <= 0 ? 'disabled' : '';
+
+                    $calculated_refunded_amount = $refunded_quantity * ($total_price + $total_tax);
+                    echo '<p>' . esc_html__('Monto calculado reembolsado: ', 'kueskipay-gateway') . wc_price($calculated_refunded_amount) . '</p>';
 
                     $refunded_total = $order->get_total_refunded();
                     ?>
@@ -185,6 +203,8 @@ class Kueski_Gateway_Refund
                                     data-item-tax="<?php echo esc_attr($tax); ?>"
                                     data-item-total-price="<?php echo esc_attr($total_price); ?>"
                                     data-item-total-tax="<?php echo esc_attr($total_tax); ?>"
+                                    data-item-total-row="<?php echo esc_attr($total_row); ?>"
+                                    data-item-refunded="<?php echo esc_attr($calculated_refunded_amount); ?>"
                                     class="kueski-refund-qty"
                                     <?php echo esc_attr($disabled);?>
                             >
@@ -225,7 +245,7 @@ class Kueski_Gateway_Refund
             <label for="kueski_refund_total">
                 <?php echo esc_html_e('Total a reembolsar:', 'kueskipay-gateway');?>
             </label>
-            <input type="number" id="kueski_refund_total" name="kueski_refund_total" value="0" min="0" max="<?php echo esc_attr($remaining_amount);?>">
+            <input type="text" id="kueski_refund_total" name="kueski_refund_total" value="0" min="0">
         </div>
         <div id="kueski-refund-message"></div>
         <div class="kueski-order-refund-summary">
