@@ -1,122 +1,208 @@
 jQuery().ready(function($){
 
-    var itemIds = [];
-    var quantities = {};
+    // Constants
+    const SELECTORS = {
+        refundQty: '.kueski-refund-qty',
+        refundShipping: '#kueski_refund_shipping',
+        refundTotal: '#kueski_refund_total',
+        refundButton: '#kueski_refund_button',
+        refundPaymentId: '#kueski_refund_payment_id',
+        refundMessage: '#kueski-refund-message',
+        loadingRefund: '#kueski-loading-refund',
+        postId: 'input[name="post_ID"]'
+    };
 
-    function formatPrice(price){
-        return new Intl.NumberFormat('es-MX', {
-            style: 'currency',
-            currency: 'MXN',
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        }).format(price.toFixed(2));
+    const CURRENCY_FORMAT = {
+        style: 'currency',
+        currency: 'MXN',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    };
+
+    // State
+    let refundState = {
+        itemIds: [],
+        quantities: {}
+    };
+
+    /**
+     * Formats a price value to Mexican currency format
+     * @param {number} price - The price to format
+     * @returns {string} Formatted price string
+     */
+    function formatPrice(price) {
+        return new Intl.NumberFormat('es-MX', CURRENCY_FORMAT).format(parseFloat(price.toFixed(2)));
     }
 
-    function updateRefundTotal(){
-        var totalRefund = 0;
-        itemIds = [];
-        quantities = {};
-        $('.kueski-refund-qty').each(function(){
-            var quantity = $(this).val();
-            var total_price = $(this).data('item-total-price');
-            var total_tax = $(this).data('item-total-tax');
-            var itemId = $(this).data('item-id');
+    /**
+     * Calculates item total with precision handling
+     * @param {Object} itemData - Item data object
+     * @returns {number} Calculated item total
+     */
+    function calculateItemTotal(itemData) {
+        const { quantity, totalPrice, totalTax, totalRow, totalRefunded } = itemData;
+        let itemTotal = parseFloat((quantity * (totalPrice + totalTax)).toFixed(2));
+        
+        const refundedAndTotal = totalRefunded + itemTotal;
+        const difference = parseFloat((totalRow - refundedAndTotal).toFixed(6));
 
-            var total_row = parseFloat($(this).data('item-total-row').toFixed(2));
-            var total_refunded = parseFloat($(this).data('item-refunded').toFixed(2));
-            var itemTotal = parseFloat((quantity * (total_price + total_tax)).toFixed(2));
+        // Adjust for rounding differences
+        if (Math.abs(difference) > 0 && Math.abs(difference) < 1) {
+            itemTotal -= Math.abs(difference);
+        }
 
-            if(quantity > 0){
-                itemIds.push(itemId);
-                quantities[itemId] = quantity;
+        return itemTotal;
+    }
+
+    /**
+     * Calculates shipping cost if applicable
+     * @returns {number} Shipping cost or 0
+     */
+    function calculateShippingCost() {
+        const $shippingCheckbox = $(SELECTORS.refundShipping);
+        
+        if (!$shippingCheckbox.is(':checked')) {
+            return 0;
+        }
+
+        const shippingRefunded = $shippingCheckbox.data('shipping-refunded');
+        if (shippingRefunded) {
+            return 0;
+        }
+
+        return parseFloat($shippingCheckbox.data('shipping-cost')) || 0;
+    }
+
+    /**
+     * Updates the refund button state based on total amount
+     * @param {number} totalRefund - Total refund amount
+     */
+    function updateRefundButtonState(totalRefund) {
+        $(SELECTORS.refundButton).prop('disabled', totalRefund <= 0);
+    }
+
+    /**
+     * Main function to update refund total calculation
+     */
+    function updateRefundTotal() {
+        let totalRefund = 0;
+        refundState.itemIds = [];
+        refundState.quantities = {};
+
+        // Calculate items total
+        $(SELECTORS.refundQty).each(function() {
+            const $item = $(this);
+            const quantity = parseInt($item.val()) || 0;
+            const itemId = $item.data('item-id');
+
+            if (quantity > 0) {
+                refundState.itemIds.push(itemId);
+                refundState.quantities[itemId] = quantity;
             }
 
-            var refunded_and_total = (total_refunded + itemTotal);
-            var difference = parseFloat((total_row - refunded_and_total).toFixed(6));
+            const itemData = {
+                quantity: quantity,
+                totalPrice: parseFloat($item.data('item-total-price')) || 0,
+                totalTax: parseFloat($item.data('item-total-tax')) || 0,
+                totalRow: parseFloat($item.data('item-total-row')) || 0,
+                totalRefunded: parseFloat($item.data('item-refunded')) || 0
+            };
 
-            if (Math.abs(difference) > 0 && Math.abs(difference) < 1) {
-                itemTotal -= Math.abs(difference);
-            }
-
-            totalRefund += itemTotal;
+            totalRefund += calculateItemTotal(itemData);
         });
 
-        if( $('#kueski_refund_shipping').is(':checked') ){
-            var shippingRefunded = $('#kueski_refund_shipping').data('shipping-refunded');
-            if( !shippingRefunded ){
-                var shippingCost = $('#kueski_refund_shipping').data('shipping-cost');
-                totalRefund += shippingCost;
-            }
-        }
+        // Add shipping cost
+        totalRefund += calculateShippingCost();
 
-        totalRefund = parseFloat(totalRefund.toFixed(2)).toFixed(2);
-
-        $('#kueski_refund_total').val(totalRefund);
-
-        if( totalRefund > 0 ){
-            $('#kueski_refund_button').prop('disabled', false);
-        }else{
-            $('#kueski_refund_button').prop('disabled', true);
-        }
+        // Format and update UI
+        totalRefund = parseFloat(totalRefund.toFixed(2));
+        $(SELECTORS.refundTotal).val(totalRefund.toFixed(2));
+        updateRefundButtonState(totalRefund);
     }
     
-    $('#kueski_refund_button').prop('disabled', true);
+    /**
+     * Creates the AJAX data object for refund request
+     * @returns {Object} AJAX data object
+     */
+    function createRefundData() {
+        const refundAmount = $(SELECTORS.refundTotal).val();
+        const paymentId = $(SELECTORS.refundPaymentId).val();
+        const refundShipping = $(SELECTORS.refundShipping).is(':checked') ? 1 : 0;
+        const orderId = $(SELECTORS.postId).val();
 
-    $('.kueski-refund-qty').on('input', updateRefundTotal);
-    $('#kueski_refund_shipping').on('change', updateRefundTotal);
-
-    $('#kueski_refund_button').on('click', function(e) {
-        e.preventDefault();
-
-        var refundAmount = $('#kueski_refund_total').val();
-        if(refundAmount <= 0){
-            return;
-        }
-        $('#kueski-loading-refund').addClass('is-active');
-        $('#kueski-refund-message').html('');
-
-        var paymentId = $('#kueski_refund_payment_id').val();
-        var refundShipping = $('#kueski_refund_shipping').is(':checked') ? 1 : 0;
-        
-        var data = {
+        return {
             action: 'kueski_process_refund',
             refund_amount: refundAmount,
             payment_id: paymentId,
             kueski_refund_nonce: kueski_refund_vars.kueski_refund_nonce,
-            order_id: $('input[name="post_ID"]').val(),
-            item_ids: itemIds,
-            quantities: quantities,
+            order_id: orderId,
+            item_ids: refundState.itemIds,
+            quantities: refundState.quantities,
             refund_shipping: refundShipping
         };
+    }
 
-        console.log('Refund Data:', data);
+    /**
+     * Shows a message in the refund message container
+     * @param {string} message - Message to display
+     * @param {string} type - Message type ('success' or 'error')
+     */
+    function showRefundMessage(message, type = 'success') {
+        const messageClass = type === 'success' ? 'notice-success' : 'notice-error';
+        const messageHtml = `<div class="notice ${messageClass}"><p>${message}</p></div>`;
+        $(SELECTORS.refundMessage).html(messageHtml);
+    }
+
+    /**
+     * Handles the refund button click event
+     * @param {Event} e - Click event
+     */
+    function handleRefundClick(e) {
+        e.preventDefault();
+
+        const refundAmount = parseFloat($(SELECTORS.refundTotal).val());
+        if (refundAmount <= 0) {
+            return;
+        }
+
+        // Show loading state
+        $(SELECTORS.loadingRefund).addClass('is-active');
+        $(SELECTORS.refundMessage).html('');
+
+        const refundData = createRefundData();
+        console.log('Refund Data:', refundData);
 
         $.ajax({
             url: ajaxurl,
-            method: 'POST', 
-            data: data,
+            method: 'POST',
+            data: refundData,
             success: function(response) {
-                $('#kueski-loading-refund').removeClass('is-active');
-                if( response.success ){
-                    $('#kueski-refund-message').html(
-                        '<div class="notice notice-success"><p>'+response.data.message+'</p</div>'
-                    );
-                    setTimeout(() => {
-                        location.reload();
-                    }, 2000);
-                } else {
-                    $('#kueski-refund-message').html(
-                        '<div class="notice notice-error"><p>'+response.data.message+'</p</div>'
-                    );
-                }
+                $(SELECTORS.loadingRefund).removeClass('is-active');
                 
+                if (response.success) {
+                    showRefundMessage(response.data.message, 'success');
+                    setTimeout(() => location.reload(), 2000);
+                } else {
+                    showRefundMessage(response.data.message, 'error');
+                }
             },
-            error: function(){
-                $('#kueski-loading-refund').removeClass('is-active');
-                $('#kueski-refund-message').html(
-                    '<div class="notice notice-error"><p>Error inesperado</p</div>'
-                );
+            error: function() {
+                $(SELECTORS.loadingRefund).removeClass('is-active');
+                showRefundMessage('Error inesperado', 'error');
             }
         });
-    });
+    }
+
+    // Initialize
+    function init() {
+        $(SELECTORS.refundButton).prop('disabled', true);
+        
+        // Event listeners
+        $(SELECTORS.refundQty).on('input', updateRefundTotal);
+        $(SELECTORS.refundShipping).on('change', updateRefundTotal);
+        $(SELECTORS.refundButton).on('click', handleRefundClick);
+    }
+
+    // Start the application
+    init();
 });
