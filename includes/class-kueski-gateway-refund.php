@@ -128,7 +128,6 @@ class Kueski_Gateway_Refund
                     $subtotal = $item->get_subtotal();
                     $total = $item->get_total();
                     $discount = $subtotal - $total;
-                    // $price = $qty > 0 ? $subtotal / $qty : 0;
                     $total_row = $total + $tax;
 
                     $total_price = $qty > 0 ? $total / $qty : 0;
@@ -219,7 +218,7 @@ class Kueski_Gateway_Refund
             <label for="kueski_refund_total">
                 <?php echo esc_html_e('Total a reembolsar:', 'kueskipay-gateway');?>
             </label>
-            <input type="text" id="kueski_refund_total" name="kueski_refund_total" value="0" min="0">
+            <input type="text" id="kueski_refund_total" name="kueski_refund_total" value="0" readonly>
         </div>
         <div id="kueski-refund-message"></div>
         <div class="kueski-order-refund-summary">
