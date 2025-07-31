@@ -16,12 +16,9 @@ jQuery().ready(function($){
         var totalRefund = 0;
         itemIds = [];
         quantities = {};
-        console.log('-----------------------------');
         $('.kueski-refund-qty').each(function(){
             var quantity = $(this).val();
-            var price = $(this).data('item-price');
             var total_price = $(this).data('item-total-price');
-            var tax = $(this).data('item-tax');
             var total_tax = $(this).data('item-total-tax');
             var itemId = $(this).data('item-id');
 
@@ -35,18 +32,11 @@ jQuery().ready(function($){
             }
 
             var refunded_and_total = (total_refunded + itemTotal);
-            console.log('total_row:', total_row, 'total_refunded:', total_refunded, 'itemTotal:', itemTotal);
-            console.log('Refunded and Total for item ' + itemId + ':', refunded_and_total);
-
             var difference = parseFloat((total_row - refunded_and_total).toFixed(6));
-            console.log('Difference for item ' + itemId + ':', difference);
 
             if (Math.abs(difference) > 0 && Math.abs(difference) < 1) {
                 itemTotal -= Math.abs(difference);
             }
-
-            let formatedTotal = formatPrice(itemTotal);
-            $('#kueski-item-total-'+itemId).text( formatedTotal );
 
             totalRefund += itemTotal;
         });
@@ -98,6 +88,8 @@ jQuery().ready(function($){
             quantities: quantities,
             refund_shipping: refundShipping
         };
+
+        console.log('Refund Data:', data);
 
         $.ajax({
             url: ajaxurl,

@@ -60,10 +60,6 @@ class Kueski_Gateway_Refund
                         $all_refunded_amounts[] = $refunded_amount;
                     }
                 }
-                echo '<p>' . esc_html__('Todos los montos reembolsados: ', 'kueskipay-gateway') . implode(', ', array_map('wc_price', $all_refunded_amounts)) . '</p>';
-                echo '<p>' . esc_html__('Cantidad reembolsada (con impuestos): ', 'kueskipay-gateway') . wc_price($refunded_amount_with_tax) . '</p>';
-
-                echo '<p>' . esc_html__('Cantidad reembolsada: ', 'kueskipay-gateway') . wc_price($refunded_amount) . '</p>';
 
                 if(isset( $refunded_quantities[$product_id] )){
                     $refunded_quantities[$product_id] += $refunded_quantity;
@@ -89,17 +85,9 @@ class Kueski_Gateway_Refund
         $coupons = $order->get_used_coupons();
         $coupons_list = !empty($coupons) ? implode(', ', $coupons) : __('No hay cupones aplicados', 'kueskipay-gateway');
         if (!empty($coupons)) {
-            echo '<p><strong>' . esc_html__('Cupones aplicados:', 'kueskipay-gateway') . '</strong></p>';
-            echo '<ul>';
             foreach ($coupons as $coupon_code) {
                 $coupon = new WC_Coupon($coupon_code);
-                $coupon_amount = $coupon->get_amount();
-                $discount_type = $coupon->get_discount_type();
-                echo '<li>' . esc_html($coupon_code) . ' - ' . wc_price($coupon_amount) . ' (' . esc_html($discount_type) . ')</li>';
             }
-            echo '</ul>';
-        } else {
-            echo '<p>' . esc_html__('No hay cupones aplicados', 'kueskipay-gateway') . '</p>';
         }
 
         // Calculate total amount applied by coupons
@@ -108,7 +96,6 @@ class Kueski_Gateway_Refund
             $coupon = new WC_Coupon($coupon_code);
             $coupon_total += $coupon->get_amount();
         }
-        echo '<p><strong>' . esc_html__('Total descuento por cupones:', 'kueskipay-gateway') . '</strong> ' . wc_price($coupon_total) . '</p>';
 
         ?>
         <table class="kueski-list-table widefat fixed striped">
@@ -116,18 +103,17 @@ class Kueski_Gateway_Refund
                 <tr>
                     <th><?php esc_html_e('Producto', 'kueskipay-gateway') ?></th>
                     <th><?php esc_html_e('Precio', 'kueskipay-gateway') ?></th>
-                    <th><?php esc_html_e('Impuestos', 'kueskipay-gateway') ?></th>
                     <th><?php esc_html_e('Cantidad', 'kueskipay-gateway') ?></th>
                     <th><?php esc_html_e('Cantidad a reembolsar', 'kueskipay-gateway') ?></th>
                     <th><?php esc_html_e('Total', 'kueskipay-gateway') ?></th>
+                    <th><?php esc_html_e('Descuento', 'kueskipay-gateway') ?></th>
+                    <th><?php esc_html_e('Impuestos', 'kueskipay-gateway') ?></th>
                 </tr>
             </thead>
             <tbody>
                 <?php 
                 foreach($order->get_items() as $item_id => $item) {
                     $product_id = $item['product_id'];
-
-                    
                     $product = $item->get_product();
                     if( $product && $product->exists() ) {
                         $product_sku = $product->get_sku() ? $product->get_sku() : '';
@@ -142,7 +128,7 @@ class Kueski_Gateway_Refund
                     $subtotal = $item->get_subtotal();
                     $total = $item->get_total();
                     $discount = $subtotal - $total;
-                    $price = $qty > 0 ? $subtotal / $qty : 0;
+                    // $price = $qty > 0 ? $subtotal / $qty : 0;
                     $total_row = $total + $tax;
 
                     $total_price = $qty > 0 ? $total / $qty : 0;
@@ -153,17 +139,6 @@ class Kueski_Gateway_Refund
                     $calculated_total = $total_price * $qty;
                     $calculated_total = round($calculated_total, 2);
                     $total = round($total, 2);
-
-                    echo '<br>';
-                    echo 'subtotal: ' . wc_price($subtotal) . '<br>';
-                    echo 'total: ' . wc_price($total) . '<br>';
-                    echo 'discount: ' . wc_price($discount) . '<br>';
-                    echo 'price: ' . wc_price($price) . '<br>';
-                    echo 'tax: ' . wc_price($tax) . '<br>';
-                    echo 'total price: ' . $total_price . '<br>';
-                    echo 'total tax: ' . wc_price($total_tax) . '<br>';
-                    echo 'calculated total: ' . $calculated_total . '<br>';
-                    echo '==============';
 
                     $product_name = $item->get_name();
                     $quantity = $item->get_quantity();
@@ -176,8 +151,6 @@ class Kueski_Gateway_Refund
                     $disabled = $available_refund_qty <= 0 ? 'disabled' : '';
 
                     $calculated_refunded_amount = $refunded_quantity * ($total_price + $total_tax);
-                    echo '<p>' . esc_html__('Monto calculado reembolsado: ', 'kueskipay-gateway') . wc_price($calculated_refunded_amount) . '</p>';
-
                     $refunded_total = $order->get_total_refunded();
                     ?>
                     <tr>
@@ -191,7 +164,7 @@ class Kueski_Gateway_Refund
                             </div>
                         </td>
                         <td><?php echo wc_price($unit_price);?></td>
-                        <td><?php echo wc_price($tax);?></td>
+                        
                         <td>
                             <?php echo esc_attr($quantity);?>
                         </td>
@@ -199,8 +172,6 @@ class Kueski_Gateway_Refund
                             <input type="number" name="kueski_quantity[<?php echo esc_attr($item_id);?>]"
                                     value="0" min="0" max="<?php echo esc_attr($available_refund_qty);?>" 
                                     data-item-id="<?php echo esc_attr($item_id);?>"
-                                    data-item-price="<?php echo esc_attr($unit_price); ?>"
-                                    data-item-tax="<?php echo esc_attr($tax); ?>"
                                     data-item-total-price="<?php echo esc_attr($total_price); ?>"
                                     data-item-total-tax="<?php echo esc_attr($total_tax); ?>"
                                     data-item-total-row="<?php echo esc_attr($total_row); ?>"
@@ -209,13 +180,14 @@ class Kueski_Gateway_Refund
                                     <?php echo esc_attr($disabled);?>
                             >
                             <p><small class="kueski-refunded-qty">
-                            
                                 <?php echo esc_html_e('Reembolsados: ', 'kueskipay-gateway') . esc_attr($refunded_quantity);?>
                             </small></p>
                         </td>
                         <td id="kueski-item-total-<?php echo esc_attr($item_id);?>">
-                            <?php echo wc_price(0);?>
+                            <?php echo wc_price($total);?>
                         </td>
+                        <td><?php echo wc_price($discount); ?></td>
+                        <td><?php echo wc_price($tax);?></td>
                     </tr>
                     <?php
                 }
@@ -227,6 +199,8 @@ class Kueski_Gateway_Refund
                             <br><small><?php echo esc_attr($shipping_method);?></small>
                         </div>
                     </td>
+                    <td></td>
+                    <td></td>
                     <td></td>
                     <td></td>
                     <td>
@@ -289,7 +263,7 @@ class Kueski_Gateway_Refund
         
         wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css?v='.$this->settings['kp_version']);
 
-        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v2='.$this->settings['kp_version'],
+        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v='.$this->settings['kp_version'],
                                 array('jquery'), null, true);
         
         wp_localize_script('kueski_refund_script', 'kueski_refund_vars', array(
