@@ -196,16 +196,30 @@ class Kueski_Gateway_Api
 
         $cache_id = 'mp_me_' . md5($client_id);
 
+        Kueski_Gateway_Helper::debug(
+            "Cache id:\n".
+            $cache_id
+        );
+
         if (!$force_reload) {
             //Check for valid cache data
+            Kueski_Gateway_Helper::debug(
+                "Check cache"
+            );
             $metadata = $this->wp_get_metadata(0, $cache_id);
             if( $metadata !== false ){
                 if( isset($metadata['status']) ){
+                    Kueski_Gateway_Helper::debug(
+                        "Metadata is in cache"
+                    );
                     return $metadata;
                 }
             }
         }
         try {
+            Kueski_Gateway_Helper::debug(
+                "Get from validate keys"
+            );
             $response = $this->wp_validate_keys();
             $this->wp_set_metadata(0, $cache_id, $response);
         } catch (Exception $e) {

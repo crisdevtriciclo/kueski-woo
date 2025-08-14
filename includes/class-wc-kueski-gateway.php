@@ -101,6 +101,18 @@ class Kueski_Gateway extends WC_Payment_Gateway
             return true;
         }
 
+        if(!is_checkout()){
+            return false;
+        }
+
+        Kueski_Gateway_Helper::debug(
+            "==================="
+        );
+        $guest_id = WC()->session->get_customer_id();
+        Kueski_Gateway_Helper::debug(
+            "Guest id: " . $guest_id
+        );
+
         if ( $this->settings['enabled'] != 'yes') {
             Kueski_Gateway_Helper::error(
                 "Not available: Plugin is disabled"
@@ -122,6 +134,9 @@ class Kueski_Gateway extends WC_Payment_Gateway
             $max_amount =  (float)$merchant_data['data']['merchant_limits']['max_amount'];
             
             if( $ordertotal == 0 ){
+                Kueski_Gateway_Helper::error(
+                    "Not available: Order total is zero"
+                );
                 return true;
             }
             
@@ -137,6 +152,10 @@ class Kueski_Gateway extends WC_Payment_Gateway
                 Kueski_Gateway_Helper::serialize($merchant_data)
             );
         }
+
+        Kueski_Gateway_Helper::debug(
+            "==================="
+        );
         
         return $available;
     }
