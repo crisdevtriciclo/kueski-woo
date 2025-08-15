@@ -78,11 +78,14 @@ class Kueski_Gateway_Api
             if( $response->status_code == 200 ){
                 return json_decode($response->body, true);
             }else{
-                return false;
+                return json_decode($response->body, true);
             }
         } catch (Exception $e){
             Kueski_Gateway_Helper::error('Validate Keys:' . $e->getMessage());
-            return false;
+            return [
+                'status' => 'fail', 
+                'message' => $e->getMessage()
+            ];
         }
 
         return false;
@@ -196,11 +199,6 @@ class Kueski_Gateway_Api
 
         $cache_id = 'mp_me_' . md5($client_id);
 
-        Kueski_Gateway_Helper::debug(
-            "Cache id:\n".
-            $cache_id
-        );
-
         if (!$force_reload) {
             //Check for valid cache data
             Kueski_Gateway_Helper::debug(
@@ -220,13 +218,28 @@ class Kueski_Gateway_Api
             Kueski_Gateway_Helper::debug(
                 "Get from validate keys"
             );
-            $response = $this->wp_validate_keys();
-            $this->wp_set_metadata(0, $cache_id, $response);
+            $guest_id = WC()->session->get_customer_id();
+            Kueski_Gateway_Helper::debug(
+                "Guest id: " . $guest_id
+            );
+            Kueski_Gateway_Helper::debug(
+                "Cache id:\n".
+                $cache_id
+            );
+            $metadata = $this->wp_validate_keys();
+            if( isset($metadata['status']) && $metadata['status'] == 'success' ){
+                $this->wp_set_metadata(0, $cache_id, $metadata);
+            }else{
+                $this->wp_set_metadata(0, $cache_id, false);
+            }
         } catch (Exception $e) {
-            return false;
+            return [
+                'status' => 'fail', 
+                'message' => $e->getMessage()
+            ];
         }
-
-        return $response;
+        
+        return $metadata;
     }
 
     public function kueskiRefundOrder($payment_id, $refund_amount)

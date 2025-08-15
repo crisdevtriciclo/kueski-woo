@@ -108,10 +108,6 @@ class Kueski_Gateway extends WC_Payment_Gateway
         Kueski_Gateway_Helper::debug(
             "==================="
         );
-        $guest_id = WC()->session->get_customer_id();
-        Kueski_Gateway_Helper::debug(
-            "Guest id: " . $guest_id
-        );
 
         if ( $this->settings['enabled'] != 'yes') {
             Kueski_Gateway_Helper::error(
@@ -127,37 +123,59 @@ class Kueski_Gateway extends WC_Payment_Gateway
             return false;
         }
 
-        $merchant_data = $this->api->get_merchant_data();
-        if (WC()->cart && $merchant_data['status'] == "success") {
-            $ordertotal = (float)wp_kses_data( WC()->cart->get_cart_contents_total() );
-            $min_amount = (float)$merchant_data['data']['merchant_limits']['min_amount'];
-            $max_amount =  (float)$merchant_data['data']['merchant_limits']['max_amount'];
-            
-            if( $ordertotal == 0 ){
-                Kueski_Gateway_Helper::error(
-                    "Not available: Order total is zero"
-                );
-                return true;
-            }
-            
-            $supported_currency = in_array(get_woocommerce_currency(), $this->supported_currencies);
-            $available = $ordertotal >= $min_amount
-                        && $ordertotal <= $max_amount
-                        && $supported_currency;
+        // Validate currency
+        $supported_currency = in_array(get_woocommerce_currency(), $this->supported_currencies);
+        if( !$supported_currency ){
+            Kueski_Gateway_Helper::error(
+                "Not available: Currency not supported: ".get_woocommerce_currency()
+            );
+            return false;
         }
 
-        if( $available === false && is_checkout() ){
+        // Validate merchant data
+        $merchant_data = $this->api->get_merchant_data();
+        if($merchant_data['status'] != "success"){
             Kueski_Gateway_Helper::error(
-                "Not available: Error en merchant data".
-                Kueski_Gateway_Helper::serialize($merchant_data)
+                "Not available: " . $merchant_data['message']
             );
+            return false;
         }
+
+        Kueski_Gateway_Helper::error(
+            "Merchant data received: ".
+            Kueski_Gateway_Helper::serialize($merchant_data)
+        );
+        Kueski_Gateway_Helper::error(
+            "API key valid; validate limits"
+        );
+
+        $ordertotal =  WC()->cart ? (float)wp_kses_data( WC()->cart->get_cart_contents_total() ) : 0;
+        $min_amount = (float)$merchant_data['data']['merchant_limits']['min_amount'];
+        $max_amount =  (float)$merchant_data['data']['merchant_limits']['max_amount'];
+
+        if( $ordertotal == 0 ){
+            Kueski_Gateway_Helper::error(
+                "Not available: Order total is zero"
+            );
+            return false;
+        }
+        
+        if( $ordertotal < $min_amount || $ordertotal > $max_amount ){
+            Kueski_Gateway_Helper::error(
+                "Not available: Order total ($ordertotal) is outside merchant limits ($min_amount - $max_amount)"
+            );
+            return false;
+        }
+
+        Kueski_Gateway_Helper::debug(
+            "Order total is within limits. Gateway is available."
+        );
 
         Kueski_Gateway_Helper::debug(
             "==================="
         );
-        
-        return $available;
+
+        return true;
     }
 
     public function client_key_invalid_message() {
