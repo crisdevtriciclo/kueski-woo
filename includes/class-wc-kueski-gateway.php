@@ -96,18 +96,29 @@ class Kueski_Gateway extends WC_Payment_Gateway
     {
         $available = false;
 
-        if( is_admin() )
-        {
-            return true;
-        }
-
-        if(!is_checkout()){
-            return false;
-        }
-
         Kueski_Gateway_Helper::debug(
             "==================="
         );
+        Kueski_Gateway_Helper::debug(
+            "Init is available"
+        );
+
+        if( is_admin() )
+        {
+            Kueski_Gateway_Helper::debug(
+                "Is admin"
+            );
+            return true;
+        }
+
+        // if(!is_checkout()){
+        //     Kueski_Gateway_Helper::debug(
+        //         "Is not checkout"
+        //     );
+        //     return false;
+        // }
+
+        
 
         if ( $this->settings['enabled'] != 'yes') {
             Kueski_Gateway_Helper::error(
