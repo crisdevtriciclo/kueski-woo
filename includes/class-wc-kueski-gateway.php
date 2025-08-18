@@ -96,29 +96,10 @@ class Kueski_Gateway extends WC_Payment_Gateway
     {
         $available = false;
 
-        Kueski_Gateway_Helper::debug(
-            "==================="
-        );
-        Kueski_Gateway_Helper::debug(
-            "Init is available"
-        );
-
         if( is_admin() )
         {
-            Kueski_Gateway_Helper::debug(
-                "Is admin"
-            );
             return true;
         }
-
-        // if(!is_checkout()){
-        //     Kueski_Gateway_Helper::debug(
-        //         "Is not checkout"
-        //     );
-        //     return false;
-        // }
-
-        
 
         if ( $this->settings['enabled'] != 'yes') {
             Kueski_Gateway_Helper::error(
@@ -152,14 +133,6 @@ class Kueski_Gateway extends WC_Payment_Gateway
             return false;
         }
 
-        Kueski_Gateway_Helper::error(
-            "Merchant data received: ".
-            Kueski_Gateway_Helper::serialize($merchant_data)
-        );
-        Kueski_Gateway_Helper::error(
-            "API key valid; validate limits"
-        );
-
         $ordertotal =  WC()->cart ? (float)wp_kses_data( WC()->cart->get_cart_contents_total() ) : 0;
         $min_amount = (float)$merchant_data['data']['merchant_limits']['min_amount'];
         $max_amount =  (float)$merchant_data['data']['merchant_limits']['max_amount'];
@@ -177,14 +150,6 @@ class Kueski_Gateway extends WC_Payment_Gateway
             );
             return false;
         }
-
-        Kueski_Gateway_Helper::debug(
-            "Order total is within limits. Gateway is available."
-        );
-
-        Kueski_Gateway_Helper::debug(
-            "==================="
-        );
 
         return true;
     }

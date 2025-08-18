@@ -201,15 +201,9 @@ class Kueski_Gateway_Api
 
         if (!$force_reload) {
             //Check for valid cache data
-            Kueski_Gateway_Helper::debug(
-                "Check cache"
-            );
             $metadata = $this->wp_get_metadata(0, $cache_id);
             if( $metadata !== false ){
                 if( isset($metadata['status']) ){
-                    Kueski_Gateway_Helper::debug(
-                        "Metadata is in cache"
-                    );
                     return $metadata;
                 }
             }
@@ -314,7 +308,7 @@ class Kueski_Gateway_Api
 
     public function wp_set_metadata($order_id, $key, $value){
         $hash = $order_id . '-' . $key;
-        set_transient($hash, $value, 600);
+        set_transient($hash, $value, 12 * HOUR_IN_SECONDS);
     }
 
     public function wp_get_metadata($order_id, $key){
