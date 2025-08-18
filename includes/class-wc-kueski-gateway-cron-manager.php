@@ -13,9 +13,6 @@ class Kueski_Gateway_CronManager
         $this->plugin_version = $version;
         $this->settings = $settings->get_settings();
         $this->api = new Kueski_Gateway_Api($this->settings);
-        Kueski_Gateway_Helper::debug(
-            "In cron manager constructor 2"
-        );
     }
     
     public function ordersSync(){
@@ -27,9 +24,6 @@ class Kueski_Gateway_CronManager
         );
         $orders = wc_get_orders( $args );
         if( count( $orders ) == 0){
-            Kueski_Gateway_Helper::debug(
-                "no hay ordenes"
-            );
             return;
         }
 
@@ -61,9 +55,6 @@ class Kueski_Gateway_CronManager
                 $order_id  = $order->get_id();
                 $payment_id = $order_collection[$order_id];
                 $status = $payment_status[$payment_id];
-                Kueski_Gateway_Helper::debug(
-                    "Processing order_id: {$order_id}, payment_id: {$payment_id}, status: {$status}"
-                );
                 switch ( $status ) {
                     case 'canceled':
                     case 'reject':

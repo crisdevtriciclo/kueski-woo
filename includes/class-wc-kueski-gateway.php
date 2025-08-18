@@ -133,7 +133,8 @@ class Kueski_Gateway extends WC_Payment_Gateway
             return false;
         }
 
-        $ordertotal =  WC()->cart ? (float)wp_kses_data( WC()->cart->get_cart_contents_total() ) : 0;
+        $cart_total = WC()->cart ? WC()->cart->get_total('') : 0;
+        $ordertotal = (float)$cart_total;
         $min_amount = (float)$merchant_data['data']['merchant_limits']['min_amount'];
         $max_amount =  (float)$merchant_data['data']['merchant_limits']['max_amount'];
 

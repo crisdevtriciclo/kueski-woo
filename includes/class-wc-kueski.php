@@ -78,7 +78,6 @@ class Kueski_Gateway_Payment
 
         $this->loader = new Kueski_Gateway_Loader();
         $this->settings = new Kueski_Gateway_Settings();
-        $this->helper = new Kueski_Gateway_Helper();
     }
 
     private function set_locale()
