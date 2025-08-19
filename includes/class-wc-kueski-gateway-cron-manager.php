@@ -43,7 +43,7 @@ class Kueski_Gateway_CronManager
         }
         $payment_ids = implode(',', $payments);
         $response = $this->api->wp_orders_sync($payment_ids);
-        Kueski_Gateway_Helper::error(
+        Kueski_Gateway_Helper::debug(
             "Order sync response: ".
             Kueski_Gateway_Helper::serialize($response)
         );
