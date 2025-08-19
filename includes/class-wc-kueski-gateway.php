@@ -117,7 +117,9 @@ class Kueski_Gateway extends WC_Payment_Gateway
 
         $merchant_data = $this->api->get_merchant_data();
         if (WC()->cart && $merchant_data['status'] == "success") {
-            $ordertotal = (float)wp_kses_data( WC()->cart->get_cart_contents_total() );
+            $cart_total = (float)wp_kses_data( WC()->cart->get_cart_contents_total() );
+            $shipping_total = (float)wp_kses_data( WC()->cart->get_shipping_total() );
+            $ordertotal = $cart_total + $shipping_total;
             $min_amount = (float)$merchant_data['data']['merchant_limits']['min_amount'];
             $max_amount =  (float)$merchant_data['data']['merchant_limits']['max_amount'];
             
@@ -126,6 +128,18 @@ class Kueski_Gateway extends WC_Payment_Gateway
             }
             
             $supported_currency = in_array(get_woocommerce_currency(), $this->supported_currencies);
+            if( !$supported_currency ){
+                Kueski_Gateway_Helper::error(
+                    "Not available: Currency not supported: ".get_woocommerce_currency()
+                );
+                return false;
+            }
+            if( $ordertotal < $min_amount || $ordertotal > $max_amount ){
+                Kueski_Gateway_Helper::error(
+                    "Not available: Order total ($ordertotal) is outside merchant limits ($min_amount - $max_amount)"
+                );
+                return false;
+            }
             $available = $ordertotal >= $min_amount
                         && $ordertotal <= $max_amount
                         && $supported_currency;

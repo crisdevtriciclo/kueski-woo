@@ -43,6 +43,10 @@ class Kueski_Gateway_CronManager
         }
         $payment_ids = implode(',', $payments);
         $response = $this->api->wp_orders_sync($payment_ids);
+        Kueski_Gateway_Helper::debug(
+            "Order sync response: ".
+            Kueski_Gateway_Helper::serialize($response)
+        );
 
         if($response['status'] == 'success')
         {
@@ -62,7 +66,7 @@ class Kueski_Gateway_CronManager
                         break;
                 }
 
-                if( $status == 'approved'){
+                if( $status == 'approved' || $status == 'success'){
                     $order->add_order_note( __( 'Kueski: Payment approved.', 'kueskipay-gateway' ) );
                     $order->payment_complete();
                 }else{

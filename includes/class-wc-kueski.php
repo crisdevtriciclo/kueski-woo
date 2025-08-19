@@ -134,7 +134,6 @@ class Kueski_Gateway_Payment
                     'interval' => 300,
                     'display'  => __( 'Once Every 5min', 'kueskipay-gateway'),
                 );
-                
                 return $schedules;
             }
         );
@@ -142,6 +141,7 @@ class Kueski_Gateway_Payment
         if ( ! wp_next_scheduled( 'isa_add_every_kueski_sync' ) ) {
             wp_schedule_event( time(), 'every_kueski_sync', 'isa_add_every_kueski_sync' );
         }
+
         add_action( 'isa_add_every_kueski_sync', function(){
             $cron_manager = new Kueski_Gateway_CronManager($this->get_plugin_name(), $this->get_version(), $this->get_settings());
             $cron_manager->ordersSync();
