@@ -4,6 +4,8 @@ use WpOrg\Requests\Requests;
 
 class Kueski_Gateway_Api
 {
+    const CACHE_LIFETIME_SUCCESS = 43200;
+    const CACHE_LIFETIME_ERROR = 600;
     const URL_PRODUCTION = "https://woocommerce-middleware-go.production-pay.kueski.com/";
     const URL_SANDBOX = "https://woocommerce-middleware-go.staging-pay.kueski.codes/";
 
@@ -28,6 +30,7 @@ class Kueski_Gateway_Api
     public function is_api_key_valid($force_reload = false)
     {
         $merchant_data = $this->get_merchant_data($force_reload);
+
         if (!$merchant_data) {
             return false;
         }
@@ -194,9 +197,8 @@ class Kueski_Gateway_Api
         ) {
             return false;
         }
-        $response = array();
+        
         $client_id = $this->settings['client_id'];
-
         $cache_id = 'mp_me_' . md5($client_id);
 
         if (!$force_reload) {
@@ -212,10 +214,6 @@ class Kueski_Gateway_Api
             Kueski_Gateway_Helper::debug(
                 "Get from validate keys"
             );
-            $guest_id = WC()->session->get_customer_id();
-            Kueski_Gateway_Helper::debug(
-                "Guest id: " . $guest_id
-            );
             Kueski_Gateway_Helper::debug(
                 "Cache id:\n".
                 $cache_id
@@ -224,7 +222,7 @@ class Kueski_Gateway_Api
             if( isset($metadata['status']) && $metadata['status'] == 'success' ){
                 $this->wp_set_metadata(0, $cache_id, $metadata);
             }else{
-                $this->wp_set_metadata(0, $cache_id, false);
+                $this->wp_set_metadata(0, $cache_id, $metadata, self::CACHE_LIFETIME_ERROR);
             }
         } catch (Exception $e) {
             return [
@@ -306,9 +304,16 @@ class Kueski_Gateway_Api
         return $result;
     }
 
-    public function wp_set_metadata($order_id, $key, $value){
+    /**
+     * Stores metadata in cache with configurable expiration time.
+     * @param int $order_id
+     * @param string $key
+     * @param mixed $value
+     * @param int $expiration Optional. Cache lifetime in seconds. Default is 12 hours.
+     */
+    public function wp_set_metadata($order_id, $key, $value, $expiration = self::CACHE_LIFETIME_SUCCESS){
         $hash = $order_id . '-' . $key;
-        set_transient($hash, $value, 12 * HOUR_IN_SECONDS);
+        set_transient($hash, $value, $expiration);
     }
 
     public function wp_get_metadata($order_id, $key){
