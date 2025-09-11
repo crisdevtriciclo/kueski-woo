@@ -219,9 +219,6 @@ class Kueski_Gateway_Api
                 $cache_id
             );
             $metadata = $this->wp_validate_keys();
-            Kueski_Gateway_Helper::debug(
-                "Metadata response:\n" . Kueski_Gateway_Helper::serialize($metadata)
-            );
             if( isset($metadata['status']) && $metadata['status'] == 'success' ){
                 $this->wp_set_metadata(0, $cache_id, $metadata);
             }else{
