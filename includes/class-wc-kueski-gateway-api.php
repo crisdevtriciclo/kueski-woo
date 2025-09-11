@@ -4,8 +4,8 @@ use WpOrg\Requests\Requests;
 
 class Kueski_Gateway_Api
 {
-    const CACHE_LIFETIME_SUCCESS = 43200; //12 hours
-    const CACHE_LIFETIME_ERROR = 600; //10 minutes
+    const CACHE_LIFETIME_SUCCESS = 43200;
+    const CACHE_LIFETIME_ERROR = 600;
     const URL_PRODUCTION = "https://woocommerce-middleware-go.production-pay.kueski.com/";
     const URL_SANDBOX = "https://woocommerce-middleware-go.staging-pay.kueski.codes/";
 
@@ -57,7 +57,6 @@ class Kueski_Gateway_Api
     }
 
     public function wp_validate_keys(){
-        Kueski_Gateway_Helper::debug("Starting wp_validate_keys method");
         $base_url = $this->getUrl() . "api/v1/merchant/validate-keys?api_key=" . $this->settings['client_id'];
         $user_agent = $this->getUserAgent();
         $kp_identifier = $this->getKpIdentifier();
@@ -309,11 +308,11 @@ class Kueski_Gateway_Api
     }
 
     /**
-     * Guarda metadata en caché con tiempo de expiración configurable.
+     * Stores metadata in cache with configurable expiration time.
      * @param int $order_id
      * @param string $key
      * @param mixed $value
-     * @param int $expiration Opcional. Tiempo de vida del caché en segundos. Por defecto, 12 horas.
+     * @param int $expiration Optional. Cache lifetime in seconds. Default is 12 hours.
      */
     public function wp_set_metadata($order_id, $key, $value, $expiration = self::CACHE_LIFETIME_SUCCESS){
         $hash = $order_id . '-' . $key;

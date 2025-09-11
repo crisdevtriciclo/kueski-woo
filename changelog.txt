@@ -1,4 +1,6 @@
 *** Changelog ***
+= 2.3.16 - 2025-09-11 =
+* Caching failed validate keys response
 = 2.3.15 - 2025-08-18 =
 * Improve logs for Sync process
 = 2.3.14 - 2025-07-28 =
