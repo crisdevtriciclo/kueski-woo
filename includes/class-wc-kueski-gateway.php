@@ -160,8 +160,8 @@ class Kueski_Gateway extends WC_Payment_Gateway
     }
 
     protected function run_admin_validators()
-    {
-        $is_available = $this->api->wp_validate_keys();
+    {   
+        $is_available = $this->api->is_api_key_valid();
         if( !$is_available ){
             add_action('admin_notices', array($this, 'client_key_invalid_message'));
         }   
