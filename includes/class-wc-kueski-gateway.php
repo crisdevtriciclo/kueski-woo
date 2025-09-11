@@ -72,7 +72,6 @@ class Kueski_Gateway extends WC_Payment_Gateway
         $section = esc_attr($section);
         
         if ( is_admin() && $section !== null && $this->id == $section ) {
-            $this->run_admin_validators();
             $this->init_form_fields();
         }
 
@@ -95,7 +94,6 @@ class Kueski_Gateway extends WC_Payment_Gateway
     public function is_available()
     {
         $available = false;
-
         if( is_admin() )
         {
             return true;
@@ -153,18 +151,6 @@ class Kueski_Gateway extends WC_Payment_Gateway
         }
         
         return $available;
-    }
-
-    public function client_key_invalid_message() {
-        echo '<div class="error"><p><strong>Kueski Desactivado: </strong>El Public Key es inválido</p></div>';
-    }
-
-    protected function run_admin_validators()
-    {   
-        $is_available = $this->api->is_api_key_valid();
-        if( !$is_available ){
-            add_action('admin_notices', array($this, 'client_key_invalid_message'));
-        }   
     }
 
     public function process_admin_options()
