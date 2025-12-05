@@ -39,6 +39,7 @@ class Kueski_Gateway extends WC_Payment_Gateway
     public function __construct()
     {
         $this->id                       = 'kueski-gateway';
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Using woocommerce prefix for gateway integration
         $this->icon                     = apply_filters('woocommerce_kueski_icon', plugins_url('images/kueski.png', plugin_dir_path(__FILE__)));
         $this->method_title             = __('Kueski', 'kueskipay-gateway');
         $this->method_description       = __('Kueski Gateway Description', 'kueskipay-gateway');
@@ -68,8 +69,8 @@ class Kueski_Gateway extends WC_Payment_Gateway
         $this->api = new Kueski_Gateway_Api($settings);
         $this->order = new Kueski_Gateway_Order($settings);
         
-        $section = isset( $_GET['section'] ) ? sanitize_text_field($_GET['section']) : null;
-        $section = esc_attr($section);
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Safe: Only used for conditional form field initialization in admin context
+        $section = isset( $_GET['section'] ) ? sanitize_text_field( wp_unslash( $_GET['section'] ) ) : null;
         
         if ( is_admin() && $section !== null && $this->id == $section ) {
             $this->init_form_fields();
@@ -88,6 +89,7 @@ class Kueski_Gateway extends WC_Payment_Gateway
             $icon_html = '';
         }
         
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Standard WooCommerce gateway hook
         return apply_filters( 'woocommerce_gateway_icon', $icon_html, $this->id );
     }
 
@@ -192,7 +194,7 @@ class Kueski_Gateway extends WC_Payment_Gateway
                 Kueski_Gateway_Helper::serialize($error_response)
             );
             $error_message = Kueski_Gateway_Helper::get_error_message($payment);
-            throw new WC_Data_Exception('payment_error', __($error_message, 'kueskipay-gateway') );
+            throw new WC_Data_Exception('payment_error', esc_html( $error_message ) );
         }
         
         //Set order status
