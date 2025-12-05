@@ -273,18 +273,18 @@ class Kueski_Gateway_Refund
 
     public function kueski_process_refund_ajax() {
         // Validate nonce
-        if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ 'kueski_refund_nonce' ] ) ), 'kueski_process_refund_nonce' ) ) {
+        if ( ! isset( $_POST['kueski_refund_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['kueski_refund_nonce'] ) ), 'kueski_process_refund_nonce' ) ) {
             wp_send_json_error(array('message' => 'Nonce verification failed.'));
             wp_die();
         }
 
-        $refund_amount = isset( $_POST['refund_amount'] ) ? sanitize_text_field($_POST['refund_amount']) : null;
+        $refund_amount = isset( $_POST['refund_amount'] ) ? sanitize_text_field( wp_unslash( $_POST['refund_amount'] ) ) : null;
         $refund_amount = (float) esc_attr($refund_amount);
-        $payment_id = isset( $_POST['payment_id'] ) ? sanitize_text_field($_POST['payment_id']) : null;
+        $payment_id = isset( $_POST['payment_id'] ) ? sanitize_text_field( wp_unslash( $_POST['payment_id'] ) ) : null;
         $payment_id = esc_attr($payment_id);
-        $order_id = isset( $_POST['order_id'] ) ? sanitize_text_field($_POST['order_id']) : null;
+        $order_id = isset( $_POST['order_id'] ) ? sanitize_text_field( wp_unslash( $_POST['order_id'] ) ) : null;
         $order_id = esc_attr($order_id);
-        $refund_shipping = isset( $_POST['refund_shipping'] ) ? sanitize_text_field($_POST['refund_shipping']) : null;
+        $refund_shipping = isset( $_POST['refund_shipping'] ) ? sanitize_text_field( wp_unslash( $_POST['refund_shipping'] ) ) : null;
         $refund_shipping = esc_attr($refund_shipping);
 
         Kueski_Gateway_Helper::debug(
