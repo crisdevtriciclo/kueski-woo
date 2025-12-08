@@ -25,7 +25,7 @@ $kueskipay_product_widget_position = array(
 );
 
 $kueskipay_font_size = array("12" => "12", "14" => "14", "16" => "16");
-$kueskipay_text_aling = array("left" => "Izquierda", "right" => "Derecha", "center" => "Centro");
+$kueskipay_text_align = array("left" => "Izquierda", "right" => "Derecha", "center" => "Centro");
 $kueskipay_img_src = plugins_url('images/KP_WooCommerce_banner.jpg', dirname(__FILE__, 1));
 $kueskipay_form_link = 'https://www.kueskipay.com/registro-comercios?utm_source=slsfrc&utm_medium=o_web&utm_campaign=woocommerce';
 return array(
@@ -78,7 +78,7 @@ return array(
     'text_align' => array(
         'title' => __('Alineación del widget de producto.', 'kueskipay-gateway'),
         'type' => 'select',
-        'options' => $kueskipay_text_aling,
+        'options' => $kueskipay_text_align,
         'description' => __('Selecciona la alineación del texto.', 'kueskipay-gateway'),
     ),
     'product_widget_position' => array(
@@ -108,7 +108,7 @@ return array(
     'text_align_cart' => array(
         'title' => __('Alineación del widget de carrito', 'kueskipay-gateway'),
         'type' => 'select',
-        'options' => $kueskipay_text_aling,
+        'options' => $kueskipay_text_align,
         'description' => __('Selecciona la alineación del texto.', 'kueskipay-gateway'),
     ),
     'cart_widget_block' => array(
