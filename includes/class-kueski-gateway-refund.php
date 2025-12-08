@@ -162,7 +162,7 @@ class Kueski_Gateway_Refund
                                 <br><small><?php echo esc_html($product_sku); ?></small>
                             </div>
                         </td>
-                        <td><?php echo wc_price($unit_price);?></td>
+                        <td><?php echo wp_kses_post( wc_price($unit_price) );?></td>
                         
                         <td>
                             <?php echo esc_attr($quantity);?>
@@ -179,14 +179,14 @@ class Kueski_Gateway_Refund
                                     <?php echo esc_attr($disabled);?>
                             >
                             <p><small class="kueski-refunded-qty">
-                                <?php echo esc_html_e('Reembolsados: ', 'kueskipay-gateway') . esc_attr($refunded_quantity);?>
+                                <?php echo esc_html__('Reembolsados: ', 'kueskipay-gateway') . esc_attr($refunded_quantity);?>
                             </small></p>
                         </td>
                         <td id="kueski-item-total-<?php echo esc_attr($item_id);?>">
-                            <?php echo wc_price($total);?>
+                            <?php echo wp_kses_post( wc_price($total) );?>
                         </td>
-                        <td><?php echo wc_price($discount); ?></td>
-                        <td><?php echo wc_price($tax);?></td>
+                        <td><?php echo wp_kses_post( wc_price($discount) ); ?></td>
+                        <td><?php echo wp_kses_post( wc_price($tax) );?></td>
                     </tr>
                     <?php
                 }
@@ -194,7 +194,7 @@ class Kueski_Gateway_Refund
                 <tr class="shipping">
                     <td class="column-primary">
                         <div class="kueski-order-item-name">
-                            <?php echo esc_html_e('Envío:', 'kueskipay-gateway')?>
+                            <?php esc_html_e('Envío:', 'kueskipay-gateway')?>
                             <br><small><?php echo esc_attr($shipping_method);?></small>
                         </div>
                     </td>
@@ -203,42 +203,42 @@ class Kueski_Gateway_Refund
                     <td></td>
                     <td></td>
                     <td>
-                        <label for="kueski_refund_shipping"><?php echo esc_html_e('Reembolsar envío', 'kueskipay-gateway');?></label>
+                        <label for="kueski_refund_shipping"><?php esc_html_e('Reembolsar envío', 'kueskipay-gateway');?></label>
                         <input type="checkbox" <?php echo esc_attr($shipping_checked); ?> <?php echo esc_attr($shipping_disabled); ?> 
                             id="kueski_refund_shipping" value="1" data-shipping-cost="<?php echo esc_attr($shipping_cost);?>"
                             data-shipping-refunded="<?php echo esc_attr($shipping_refunded); ?>"
                             >
                     </td>
-                    <td><?php echo wc_price($shipping_cost);?></td>
+                    <td><?php echo wp_kses_post( wc_price($shipping_cost) );?></td>
                 </tr>
             </tbody>
         </table>
         <div class="kueski-order-refund-total">
             <input type="hidden" id="kueski_refund_payment_id" value="<?php echo esc_attr( $payment_id );?>">
             <label for="kueski_refund_total">
-                <?php echo esc_html_e('Total a reembolsar:', 'kueskipay-gateway');?>
+                <?php esc_html_e('Total a reembolsar:', 'kueskipay-gateway');?>
             </label>
             <input type="text" id="kueski_refund_total" name="kueski_refund_total" value="0" readonly>
         </div>
         <div id="kueski-refund-message"></div>
         <div class="kueski-order-refund-summary">
             
-            <p><strong><?php echo esc_html_e('Subtotal de artículos: ', 'kueskipay-gateway');?></strong><?php echo wc_price($order->get_subtotal());?></p>
-            <p><strong><?php echo esc_html_e('Cupón(es): ', 'kueskipay-gateway');?></strong>-<?php echo wc_price($order->get_discount_total());?></p>
-            <p><strong><?php echo esc_html_e('Envío: ', 'kueskipay-gateway');?></strong><?php echo wc_price($order->get_shipping_total());?></p>
-            <p><strong><?php echo esc_html_e('Impuestos: ', 'kueskipay-gateway');?></strong><?php echo wc_price($order->get_total_tax());?></p>
-            <p><strong><?php echo esc_html_e('Total del pedido: ', 'kueskipay-gateway');?></strong><?php echo wc_price($order->get_total());?></p>
+            <p><strong><?php esc_html_e('Subtotal de artículos: ', 'kueskipay-gateway');?></strong><?php echo wp_kses_post( wc_price($order->get_subtotal()) );?></p>
+            <p><strong><?php esc_html_e('Cupón(es): ', 'kueskipay-gateway');?></strong>-<?php echo wp_kses_post( wc_price($order->get_discount_total()) );?></p>
+            <p><strong><?php esc_html_e('Envío: ', 'kueskipay-gateway');?></strong><?php echo wp_kses_post( wc_price($order->get_shipping_total()) );?></p>
+            <p><strong><?php esc_html_e('Impuestos: ', 'kueskipay-gateway');?></strong><?php echo wp_kses_post( wc_price($order->get_total_tax()) );?></p>
+            <p><strong><?php esc_html_e('Total del pedido: ', 'kueskipay-gateway');?></strong><?php echo wp_kses_post( wc_price($order->get_total()) );?></p>
             
             <hr>
 
-            <p class="kueski-refunded-amount"><strong><?php echo esc_html_e('Total reembolsado: ', 'kueskipay-gateway');?></strong><?php echo wc_price($refunded_total);?></p>
+            <p class="kueski-refunded-amount"><strong><?php esc_html_e('Total reembolsado: ', 'kueskipay-gateway');?></strong><?php echo wp_kses_post( wc_price($refunded_total) );?></p>
             <?php if($shipping_refunded):?>
-                <p><strong><?php echo esc_html_e('Envío reembolsado', 'kueskipay-gateway');?></strong></p>
+                <p><strong><?php esc_html_e('Envío reembolsado', 'kueskipay-gateway');?></strong></p>
             <?php endif;?>
 
-            <p><strong><?php echo esc_html_e('Monto restante: ', 'kueskipay-gateway');?></strong><?php echo wc_price($remaining_amount);?></p>
+            <p><strong><?php esc_html_e('Monto restante: ', 'kueskipay-gateway');?></strong><?php echo wp_kses_post( wc_price($remaining_amount) );?></p>
             <hr>
-            <h3><?php echo esc_html_e('Realizar reembolso', 'kueskipay-gateway');?></h3>
+            <h3><?php esc_html_e('Realizar reembolso', 'kueskipay-gateway');?></h3>
             <div id="kueski-loading-refund" class="spinner"></div>
             <div class="kueski-refund-actions">
                 <button type="button" class="button button-primary" id="kueski_refund_button">Aceptar</button>
@@ -260,10 +260,10 @@ class Kueski_Gateway_Refund
             return;
         }
         
-        wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css?v='.$this->settings['kp_version']);
+        wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css', array(), $this->settings['kp_version']);
 
-        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v='.$this->settings['kp_version'],
-                                array('jquery'), null, true);
+        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js',
+                                array('jquery'), $this->settings['kp_version'], true);
         
         wp_localize_script('kueski_refund_script', 'kueski_refund_vars', array(
             'kueski_refund_nonce' => wp_create_nonce('kueski_process_refund_nonce')
@@ -273,18 +273,18 @@ class Kueski_Gateway_Refund
 
     public function kueski_process_refund_ajax() {
         // Validate nonce
-        if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ 'kueski_refund_nonce' ] ) ), 'kueski_process_refund_nonce' ) ) {
+        if ( ! isset( $_POST['kueski_refund_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['kueski_refund_nonce'] ) ), 'kueski_process_refund_nonce' ) ) {
             wp_send_json_error(array('message' => 'Nonce verification failed.'));
             wp_die();
         }
 
-        $refund_amount = isset( $_POST['refund_amount'] ) ? sanitize_text_field($_POST['refund_amount']) : null;
+        $refund_amount = isset( $_POST['refund_amount'] ) ? sanitize_text_field( wp_unslash( $_POST['refund_amount'] ) ) : null;
         $refund_amount = (float) esc_attr($refund_amount);
-        $payment_id = isset( $_POST['payment_id'] ) ? sanitize_text_field($_POST['payment_id']) : null;
+        $payment_id = isset( $_POST['payment_id'] ) ? sanitize_text_field( wp_unslash( $_POST['payment_id'] ) ) : null;
         $payment_id = esc_attr($payment_id);
-        $order_id = isset( $_POST['order_id'] ) ? sanitize_text_field($_POST['order_id']) : null;
+        $order_id = isset( $_POST['order_id'] ) ? sanitize_text_field( wp_unslash( $_POST['order_id'] ) ) : null;
         $order_id = esc_attr($order_id);
-        $refund_shipping = isset( $_POST['refund_shipping'] ) ? sanitize_text_field($_POST['refund_shipping']) : null;
+        $refund_shipping = isset( $_POST['refund_shipping'] ) ? sanitize_text_field( wp_unslash( $_POST['refund_shipping'] ) ) : null;
         $refund_shipping = esc_attr($refund_shipping);
 
         Kueski_Gateway_Helper::debug(

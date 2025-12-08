@@ -169,13 +169,13 @@ class Kueski_Gateway_Public
             return;
         }
 
-        $conciliation = isset( $_GET['kp-conciliation'] ) ? sanitize_text_field($_GET['kp-conciliation']) : null;
+        $conciliation = isset( $_GET['kp-conciliation'] ) ? sanitize_text_field( wp_unslash( $_GET['kp-conciliation'] ) ) : null;
         $conciliation = esc_attr($conciliation);
 
         if($conciliation){
-            $encoded_order_id = isset($_GET['order_id']) ? sanitize_text_field($_GET['order_id']) : null;
+            $encoded_order_id = isset($_GET['order_id']) ? sanitize_text_field( wp_unslash( $_GET['order_id'] ) ) : null;
             $encoded_order_id = esc_attr($encoded_order_id);
-            $order_status = isset($_GET['payment_status']) ? sanitize_text_field($_GET['payment_status']) : null;
+            $order_status = isset($_GET['payment_status']) ? sanitize_text_field( wp_unslash( $_GET['payment_status'] ) ) : null;
             $order_status = esc_attr($order_status);
             $this->conciliator->conciliate($encoded_order_id, $order_status);
         }
@@ -191,7 +191,7 @@ class Kueski_Gateway_Public
             'kpay-advertising-scr',
             $script_url,
             [],
-            null,
+            $this->version,
             true
         );
 

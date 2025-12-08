@@ -25,22 +25,24 @@ class Kueski_Gateway_Helper
     }
     
     static public function serialize( &$data, $return_log = true){
-        return print_r($data, $return_log);
+        // Used only for debugging/logging purposes, not displayed to users
+        return print_r($data, $return_log); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
     }
 
     static public function is_mobile(){
         if ( function_exists('wp_is_mobile') ) {
             return wp_is_mobile();
         }
-        if ( empty( $_SERVER['HTTP_USER_AGENT'] ) ) {
+        $user_agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+        if ( empty( $user_agent ) ) {
             $is_mobile = false;
-        } elseif ( strpos( $_SERVER['HTTP_USER_AGENT'], 'Mobile' ) !== false // many mobile devices (all iPhone, iPad, etc.)
-            || strpos( $_SERVER['HTTP_USER_AGENT'], 'Android' ) !== false
-            || strpos( $_SERVER['HTTP_USER_AGENT'], 'Silk/' ) !== false
-            || strpos( $_SERVER['HTTP_USER_AGENT'], 'Kindle' ) !== false
-            || strpos( $_SERVER['HTTP_USER_AGENT'], 'BlackBerry' ) !== false
-            || strpos( $_SERVER['HTTP_USER_AGENT'], 'Opera Mini' ) !== false
-            || strpos( $_SERVER['HTTP_USER_AGENT'], 'Opera Mobi' ) !== false ) {
+        } elseif ( strpos( $user_agent, 'Mobile' ) !== false // many mobile devices (all iPhone, iPad, etc.)
+            || strpos( $user_agent, 'Android' ) !== false
+            || strpos( $user_agent, 'Silk/' ) !== false
+            || strpos( $user_agent, 'Kindle' ) !== false
+            || strpos( $user_agent, 'BlackBerry' ) !== false
+            || strpos( $user_agent, 'Opera Mini' ) !== false
+            || strpos( $user_agent, 'Opera Mobi' ) !== false ) {
                 $is_mobile = true;
         } else {
             $is_mobile = false;

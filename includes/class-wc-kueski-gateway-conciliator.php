@@ -51,7 +51,7 @@ class Kueski_Gateway_Conciliator
         } else {
             wc_add_notice(__('Número de orden no encontrado.', 'kueskipay-gateway'), 'error');
             $redirect_url = wc_get_cart_url();
-            wp_redirect($redirect_url);
+            wp_safe_redirect($redirect_url);
             exit();
         }
     }
@@ -66,7 +66,7 @@ class Kueski_Gateway_Conciliator
             $order->update_status( 'completed', __( 'Kueski: Order processed.', 'kueskipay-gateway' ) );
         }
         $order_received_url = $order->get_checkout_order_received_url();
-        wp_redirect($order_received_url);
+        wp_safe_redirect($order_received_url);
         exit;
     }
 
@@ -96,7 +96,7 @@ class Kueski_Gateway_Conciliator
 
     private function goToCart(){
         $redirect_url = wc_get_cart_url();
-        wp_redirect($redirect_url);
+        wp_safe_redirect($redirect_url);
         exit();
     }
 
