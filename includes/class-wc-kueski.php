@@ -84,8 +84,6 @@ class Kueski_Gateway_Payment
     {
         $plugin_i18n = new Kueski_Gateway_i18n();
         $this->loader->add_action('plugins_loaded', $plugin_i18n, 'copy_plugin_locale_files');
-        $this->loader->add_action('plugins_loaded', $plugin_i18n, 'load_plugin_textdomain');
-        
     }
 
     private function define_admin_hooks()
