@@ -349,7 +349,7 @@ class Kueski_Gateway_Api
     }
 
     public function getUserAgent(){
-        $user_agent = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field($_SERVER['HTTP_USER_AGENT']) : null;
+        $user_agent = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : null;
         $user_agent = esc_attr($user_agent);
         return $user_agent;
     }
