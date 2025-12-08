@@ -260,10 +260,10 @@ class Kueski_Gateway_Refund
             return;
         }
         
-        wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css?v='.$this->settings['kp_version']);
+        wp_enqueue_style('kueski_refund_style', plugin_dir_url(__FILE__).'../assets/css/kueski_refund.css', array(), $this->settings['kp_version']);
 
-        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js?v='.$this->settings['kp_version'],
-                                array('jquery'), null, true);
+        wp_enqueue_script('kueski_refund_script', plugin_dir_url(__FILE__).'../assets/js/kueski_refund.js',
+                                array('jquery'), $this->settings['kp_version'], true);
         
         wp_localize_script('kueski_refund_script', 'kueski_refund_vars', array(
             'kueski_refund_nonce' => wp_create_nonce('kueski_process_refund_nonce')
