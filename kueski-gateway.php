@@ -6,12 +6,12 @@
  * Description: Kueski plugin for WooCommerce
  * Author: Kueski
  * Author URI: https://www.kueski.com/
- * Version: 2.3.16
+ * Version: 2.4.0
  * License: GPL-2.0
  * Text Domain: kueskipay-gateway
  * Domain Path: /languages/
  * Requires at least: 6.2
- * Tested up to: 6.6
+ * Tested up to: 6.9
  * Requires PHP: 7.4
  * WC requires at least: 7.6
  * WC tested up to: 8.9.3
