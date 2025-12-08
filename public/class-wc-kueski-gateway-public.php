@@ -191,7 +191,7 @@ class Kueski_Gateway_Public
             'kpay-advertising-scr',
             $script_url,
             [],
-            null,
+            $this->version,
             true
         );
 
