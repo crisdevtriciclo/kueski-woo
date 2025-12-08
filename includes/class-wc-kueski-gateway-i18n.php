@@ -13,6 +13,7 @@ class Kueski_Gateway_i18n
     protected $locale;
     public function __construct()
     {
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Standard WordPress plugin_locale filter
         $this->locale = apply_filters('plugin_locale', get_locale(), 'kueskipay-gateway');
     }
 
