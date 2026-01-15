@@ -127,30 +127,6 @@ class Kueski_Gateway_Order
         $total_discount = $order->get_total_discount();
         $handling_fee = 0;
 
-        // $order_subtotal = 220.00;
-
-        $order_total = 4330.53;
-        $order_subtotal = 4011.13;
-        $order_tax = $order->get_total_tax();
-        $shipping = 125;
-        $total_discount = $order->get_total_discount();
-
-        Kueski_Gateway_Helper::debug("Total discount: " . $total_discount);
-
-        // Obtener fees extras de la orden
-        // $extra_fees = $order->get_fees();
-        // $total_extra_fees = 0;
-
-        // Kueski_Gateway_Helper::debug("Processing extra fees for order.");
-        // if (!empty($extra_fees)) {
-        //     foreach ($extra_fees as $fee) {
-        //         $total_extra_fees += (float) $fee->get_total();
-        //         Kueski_Gateway_Helper::debug("Extra fee found: " . $fee->get_name() . " - Amount: " . $fee->get_total());
-        //     }
-        //     $handling_fee = $total_extra_fees;
-        //     Kueski_Gateway_Helper::debug("Total extra fees: " . $total_extra_fees);
-        // }
-
         /** If the get_subtotal() method is not available, calculate the subtotal manually. */
         if (!$order_subtotal) {
             Kueski_Gateway_Helper::debug("Calculating order subtotal manually.");
@@ -170,27 +146,21 @@ class Kueski_Gateway_Order
             $decimals 
         );
 
-        Kueski_Gateway_Helper::debug("Order total from WooCommerce: " . $order_total);
-        Kueski_Gateway_Helper::debug("Calculated total: " . $calculated_total);
         $difference = (float)$order_total - (float)$calculated_total;
-        Kueski_Gateway_Helper::debug("Difference: " . $difference . " (is " . ($difference > 0 ? "positive" : ($difference < 0 ? "negative" : "zero")) . ")");
-        
+
+        // Verify against the actual WooCommerce total and adjust accordingly
+        // If difference is negative: there is a discount that wasn't accounted for
+        // If difference is positive: there is an additional fee that wasn't accounted for
         if ((float)$order_total !== (float)$calculated_total) {
             $difference = (float)$order_total - (float)$calculated_total;
 
             if ($difference < 0) {
-                Kueski_Gateway_Helper::debug("Difference is negative: " . $difference);
                 $total_discount = abs((float)$difference) + (float)$total_discount;
-                Kueski_Gateway_Helper::debug("Updated total discount: " . $total_discount);
             }
-
+            
             if ($difference > 0) {
-                Kueski_Gateway_Helper::debug("Difference is positive: " . $difference);
                 $handling_fee = $difference;
             }
-
-            Kueski_Gateway_Helper::debug("Difference in calculated total: " . $difference);
-            Kueski_Gateway_Helper::debug("New discount: " . $total_discount);
         }
 
         $details = array(
