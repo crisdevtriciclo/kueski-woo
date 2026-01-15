@@ -125,7 +125,6 @@ class Kueski_Gateway_Order
         $total_discount = $order->get_total_discount();
         $handling_fee = 0;
 
-
         /** If the get_subtotal() method is not available, calculate the subtotal manually. */
         if (!$order_subtotal) {
             Kueski_Gateway_Helper::debug("Calculating order subtotal manually.");
@@ -145,12 +144,19 @@ class Kueski_Gateway_Order
             $decimals 
         );
 
-        // Verify against the actual WooCommerce total
+        // Verify against the actual WooCommerce total and adjust accordingly
+        // If difference is negative: there is a discount that wasn't accounted for
+        // If difference is positive: there is an additional fee that wasn't accounted for
         if ((float)$order_total !== (float)$calculated_total) {
-            $difference = (float)$calculated_total - (float)$order_total;
-            $total_discount = (float)$difference + (float)$total_discount;
-            Kueski_Gateway_Helper::debug("Difference in calculated total: " . $difference);
-            Kueski_Gateway_Helper::debug("New discount: " . $total_discount);
+            $difference = (float)$order_total - (float)$calculated_total;
+
+            if ($difference < 0) {
+                $total_discount = abs((float)$difference) + (float)$total_discount;
+            }
+
+            if ($difference > 0) {
+                $handling_fee = $difference;
+            }
         }
 
         $details = array(
