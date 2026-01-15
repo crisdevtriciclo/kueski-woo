@@ -144,8 +144,6 @@ class Kueski_Gateway_Order
             $decimals 
         );
 
-        $difference = (float)$order_total - (float)$calculated_total;
-
         // Verify against the actual WooCommerce total and adjust accordingly
         // If difference is negative: there is a discount that wasn't accounted for
         // If difference is positive: there is an additional fee that wasn't accounted for
