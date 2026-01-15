@@ -129,17 +129,17 @@ class Kueski_Gateway_Order
 
         // $order_subtotal = 220.00;
 
-        // $order_total = 4330.53;
-        // $order_subtotal = 4511.13;
-        // $order_tax = $order->get_total_tax();
-        // $shipping = 125;
-        // $total_discount = $order->get_total_discount();
+        $order_total = 4330.53;
+        $order_subtotal = 4011.13;
+        $order_tax = $order->get_total_tax();
+        $shipping = 125;
+        $total_discount = $order->get_total_discount();
 
         Kueski_Gateway_Helper::debug("Total discount: " . $total_discount);
 
         // Obtener fees extras de la orden
-        $extra_fees = $order->get_fees();
-        $total_extra_fees = 0;
+        // $extra_fees = $order->get_fees();
+        // $total_extra_fees = 0;
 
         // Kueski_Gateway_Helper::debug("Processing extra fees for order.");
         // if (!empty($extra_fees)) {
@@ -174,27 +174,7 @@ class Kueski_Gateway_Order
         Kueski_Gateway_Helper::debug("Calculated total: " . $calculated_total);
         $difference = (float)$order_total - (float)$calculated_total;
         Kueski_Gateway_Helper::debug("Difference: " . $difference . " (is " . ($difference > 0 ? "positive" : ($difference < 0 ? "negative" : "zero")) . ")");
-
-
-        // if ($difference < 0) {
-        //     Kueski_Gateway_Helper::debug("Difference is negative: " . $difference);
-        //     $total_discount = abs((float)$difference) + (float)$total_discount;
-        //     Kueski_Gateway_Helper::debug("Updated total discount: " . $total_discount);
-        // }
-
-        // if ($difference > 0) {
-        //     Kueski_Gateway_Helper::debug("Difference is positive: " . $difference);
-
-        // }
-
-        // Verify against the actual WooCommerce total
-        // if ((float)$order_total !== (float)$calculated_total) {
-        //     $difference = (float)$calculated_total - (float)$order_total;
-        //     $total_discount = (float)$difference + (float)$total_discount;
-        //     Kueski_Gateway_Helper::debug("Difference in calculated total: " . $difference);
-        //     Kueski_Gateway_Helper::debug("New discount: " . $total_discount);
-        // }
-
+        
         if ((float)$order_total !== (float)$calculated_total) {
             $difference = (float)$order_total - (float)$calculated_total;
 
@@ -206,7 +186,7 @@ class Kueski_Gateway_Order
 
             if ($difference > 0) {
                 Kueski_Gateway_Helper::debug("Difference is positive: " . $difference);
-
+                $handling_fee = $difference;
             }
 
             Kueski_Gateway_Helper::debug("Difference in calculated total: " . $difference);
