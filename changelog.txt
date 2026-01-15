@@ -1,4 +1,8 @@
 *** Changelog ***
+= 2.4.1 - 2026-01-14 =
+* Add discount and fee calculation
+= 2.4.0 - 2025-12-08 =
+* Add WordPress 6.9 compatibility
 = 2.3.16 - 2025-09-11 =
 * Caching failed validate keys response
 = 2.3.15 - 2025-08-18 =
