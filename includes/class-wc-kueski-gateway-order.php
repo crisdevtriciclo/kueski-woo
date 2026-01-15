@@ -39,8 +39,6 @@ class Kueski_Gateway_Order
 
         $details = $this->get_details_from_order($order);
 
-        Kueski_Gateway_Helper::debug("Discounts value: " . $details['discounts'] . " (is " . ($details['discounts'] > 0 ? "positive" : ($details['discounts'] < 0 ? "negative" : "zero")) . ")");
-
         if ($details['discounts'] > 0) {
             $details['discounts'] = -abs($details['discounts']);
         }
@@ -157,7 +155,7 @@ class Kueski_Gateway_Order
             if ($difference < 0) {
                 $total_discount = abs((float)$difference) + (float)$total_discount;
             }
-            
+
             if ($difference > 0) {
                 $handling_fee = $difference;
             }
